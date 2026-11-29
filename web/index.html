@@ -427,7 +427,7 @@ const ft=k=>(financeTranslations[currentLang]||financeTranslations.bn)[k]||finan
 function applyFinanceLanguage(){
  const t=financeTranslations[currentLang]||financeTranslations.bn;
  $('financeTabLabel')?.replaceChildren(document.createTextNode(t.tab));
- $('financeConfirmYes').textContent=currentLang==='bn'?'হ্যাঁ':'Yes';$('financeConfirmNo').textContent=currentLang==='bn'?'না':'No';
+ if($('financeConfirmYes'))$('financeConfirmYes').textContent=currentLang==='bn'?'হ্যাঁ':'Yes';if($('financeConfirmNo'))$('financeConfirmNo').textContent=currentLang==='bn'?'না':'No';
  $('finance').querySelector('h2').textContent=t.title;
  $('finance').querySelector(':scope > p.muted').textContent=t.intro;
  const labels={accountType:'accountType',accountName:'accountName',accountBranch:'branch',accountNumber:'accountNo',accountOpening:'opening',movementType:'action',movementAmount:'amount',movementCharge:'charge',movementFrom:'from',movementTo:'to',movementReference:'txn',movementDate:'date',loanLender:'provider',loanPurpose:'purpose',loanPrincipal:'principal',loanDate:'received',loanRate:'rate',loanNote:'note',loanAccount:'credited',repaymentLoan:'loan',repaymentPrincipal:'principalPaid',repaymentInterest:'interestPaid',repaymentDate:'payDate',repaymentAccount:'paidFrom',dpsInstitution:'institution',dpsType:'depositType',dpsFrequency:'frequency',dpsAmount:'depositAmount',dpsTerm:'term',dpsRate:'profitRate',dpsStartDate:'start',dpsMaturityDate:'maturity',dpsAccount:'payFrom',dpsNote:'remarks',emiLoan:'loan',emiAmount:'emiAmount',emiCount:'emiCount',emiFirstDate:'firstDue',emiPaymentPlan:'emiPlan',emiPaymentAccount:'paymentAccount',emiPaymentDate:'paymentDate'};
