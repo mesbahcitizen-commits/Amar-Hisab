@@ -741,7 +741,7 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventLis
 // Daily Quran / prayer companion shared by Android and Desktop.
 (()=>{
  const el=id=>document.getElementById(id),KEY='amarHisab_islamic_v2';
- let data={};try{data=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('amarHisab_islamic_v1')||'{}')}catch(e){}
+ let data={};try{data=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('amarHisab_islamic_v2')||localStorage.getItem('amarHisab_islamic_v1')||'{}')}catch(e){}
  const city=data.city||'Dhaka',prefs={prayer:true,iftar:true,sehri:true,...data.alerts},sounds={prayer:'bell',iftar:'chime',sehri:'birds',...data.sounds},savedCount=Number(data.count||0);let count=savedCount;
  const bn=()=>currentLang==='bn',tr=(b,e)=>bn()?b:e,esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const save=()=>localStorage.setItem(KEY,JSON.stringify({city:el('islamicCity').value||city,alerts:prefs,sounds,count}));
