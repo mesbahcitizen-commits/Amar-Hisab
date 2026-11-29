@@ -1,6 +1,11 @@
 package com.example.amarhisab;
 
 import android.app.Activity;
+import android.app.AlarmManager;
+import android.Manifest;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.provider.Settings;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
@@ -68,10 +73,38 @@ public class MainActivity extends Activity {
       }
     });
     setContentView(webView);
+    requestNotificationPermission();
     webView.loadUrl("file:///android_asset/index.html");
   }
 
+  private void requestNotificationPermission() {
+    if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+      requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 9102);
+    }
+  }
+
   private class AndroidBridge {
+    @JavascriptInterface
+    public void scheduleAlarms(String json) {
+      AlarmScheduler.schedule(MainActivity.this, json == null ? "[]" : json);
+    }
+
+    @JavascriptInterface
+    public void requestExactAlarmAccess() {
+      runOnUiThread(() -> {
+        if (Build.VERSION.SDK_INT >= 31) {
+          AlarmManager manager = (AlarmManager) getSystemService(ALARM_SERVICE);
+          if (manager != null && !manager.canScheduleExactAlarms()) {
+            try {
+              Intent intent = new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM);
+              intent.setData(Uri.parse("package:" + getPackageName()));
+              startActivity(intent);
+            } catch (Exception ignored) { }
+          }
+        }
+      });
+    }
+
     @JavascriptInterface
     public void saveFile(String name, String mimeType, String base64) {
       try {
@@ -143,6 +176,11 @@ public class MainActivity extends Activity {
       pendingFileName = null;
       pendingMimeType = null;
     }
+  }
+
+  @Override protected void onResume() {
+    super.onResume();
+    AlarmScheduler.restore(this);
   }
 
   @Override public void onBackPressed() {
