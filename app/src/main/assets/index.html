@@ -860,30 +860,18 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventLis
 async function loadSurah(){
  const n=Number(el('islamicSurah').value)||1;el('islamicQuranStatus').textContent=tr('আরবি ও বাংলা অর্থ লোড হচ্ছে…','Loading Arabic and Bangla translation…');
  try{const [a,b]=await Promise.all([api('https://api.alquran.cloud/v1/surah/'+n+'/quran-uthmani'),api('https://api.alquran.cloud/v1/surah/'+n+'/bn.bengali')]);el('islamicAyahs').innerHTML=a.ayahs.map((v,i)=>'<div class="islamic-ayah"><div class="islamic-arabic">'+esc(v.text)+' <small>('+v.numberInSurah+')</small></div><div class="islamic-translation">'+esc(b.ayahs[i]?.text||'')+'</div></div>').join('');el('islamicQuranStatus').textContent=a.englishName+' • '+a.ayahs.length+' '+tr('আয়াত','verses')}catch(e){el('islamicQuranStatus').textContent=tr('কুরআনের আরবি ও বাংলা অর্থ লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।','Quran Arabic and Bangla translation could not load. Check internet.')}
- try{
-  const response=await fetch('https://quranapi.pages.dev/api/audio/'+n+'.json');
-  if(!response.ok)throw Error('Audio list unavailable');
-  const audioData=await response.json();
-  const reciters=[
-   {id:'1',name:'Mishary Rashid Al Afasy'},
-   {id:'2',name:'Abu Bakr Al Shatri'},
-   {id:'3',name:'Nasser Al Qatami'},
-   {id:'4',name:'Yasser Al Dosari'},
-   {id:'5',name:'Hani Ar Rifai'}
-  ];
-  const options=reciters.map(r=>({name:r.name,url:audioData[r.id]?.url||audioData[r.id]?.originalUrl||('https://github.com/The-Quran-Project/Quran-Audio-Chapters/raw/refs/heads/main/Data/'+r.id+'/'+n+'.mp3')}));
-  el('islamicReciter').innerHTML=options.map(x=>'<option value="'+esc(x.url)+'">'+esc(x.name)+'</option>').join('');
-  el('islamicAudio').src=options[0].url;
-  el('islamicReciter').onchange=()=>{el('islamicAudio').src=el('islamicReciter').value;el('islamicAudio').load()};
-  el('islamicQuranStatus').textContent+=' • '+tr('৫ জন কারির তিলাওয়াত নির্বাচন করুন','Choose from 5 reciters');
- }catch(e){
-  const reciters=[['Mishary Rashid Al Afasy',1],['Abu Bakr Al Shatri',2],['Nasser Al Qatami',3],['Yasser Al Dosari',4],['Hani Ar Rifai',5]];
-  const options=reciters.map(([name,id])=>({name,url:'https://github.com/The-Quran-Project/Quran-Audio-Chapters/raw/refs/heads/main/Data/'+id+'/'+n+'.mp3'}));
-  el('islamicReciter').innerHTML=options.map(x=>'<option value="'+esc(x.url)+'">'+esc(x.name)+'</option>').join('');
-  el('islamicAudio').src=options[0].url;
-  el('islamicReciter').onchange=()=>{el('islamicAudio').src=el('islamicReciter').value;el('islamicAudio').load()};
-  el('islamicQuranStatus').textContent+=' • '+tr('৫ জন কারির অডিও লিংক দেওয়া হয়েছে; ইন্টারনেট প্রয়োজন','5 reciter audio links available; internet required');
- }
+ const pad=String(n).padStart(3,'0');
+ const reciters=[
+  {name:'Mishary Rashid Alafasy',url:'https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/'+n+'.mp3'},
+  {name:'Abdur Rahman Al-Sudais',url:'https://server11.mp3quran.net/sds/'+pad+'.mp3'},
+  {name:'Maher Al-Muaiqly',url:'https://server12.mp3quran.net/maher/'+pad+'.mp3'},
+  {name:'Saad Al-Ghamdi',url:'https://cdn.mp3quran.net/audio/saad-ghamdi/r1/'+pad+'.mp3'},
+  {name:'Abdur Rahman Al-Ossi',url:'https://cdn.mp3quran.net/audio/abdulrahman-oosi/r1/'+pad+'.mp3'}
+ ];
+ el('islamicReciter').innerHTML=reciters.map(x=>'<option value="'+esc(x.url)+'">'+esc(x.name)+'</option>').join('');
+ el('islamicAudio').src=reciters[0].url;
+ el('islamicReciter').onchange=()=>{el('islamicAudio').src=el('islamicReciter').value;el('islamicAudio').load()};
+ el('islamicQuranStatus').textContent+=' • '+tr('৫ জন নির্ধারিত কারির তিলাওয়াত নির্বাচন করুন','Choose from the 5 selected reciters');
 }
  const duas=[
 ['رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ','হে আমাদের রব! দুনিয়া ও আখিরাতে কল্যাণ দিন এবং আগুনের শাস্তি থেকে রক্ষা করুন।','সূরা আল-বাকারা ২:২০১'],
