@@ -926,14 +926,14 @@ function renderDuas(){el('islamicDuaList').innerHTML=duas.map((d,i)=>'<div class
  const kind=el(id).value;
  const audioSources={
   adhan1:'https://upload.wikimedia.org/wikipedia/commons/e/e7/Adhan.ogg',
-  adhan2:'https://archive.org/download/adhan.recordings.from.doha.qatar/Adhan_Doha_Qatar_01_Fajr_Adhan.mp3',
-  adhan3:'https://archive.org/download/adhan.recordings.from.doha.qatar/Adhan_Doha_Qatar_02_Dhuhr_Adhan.mp3',
+  adhan2:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Beautiful_adhan.ogg',
+  adhan3:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Muslim_calling_to_prayer.ogg',
   bird1:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Birds_chirping_in_a_garden.ogg',
   bird2:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Bird_call_with_so-called_separated_chirps.ogg',
   bird3:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Budgerigar_chirping.ogg',
-  ring1:'https://sfxmint.com/dl/office-ringtone-06.mp3',
-  ring2:'https://sfxmint.com/dl/office-ringtone-12.mp3',
-  ring3:'https://sfxmint.com/dl/office-ringtone-13.mp3'
+  ring1:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Ringingsound.wav',
+  ring2:'https://commons.wikimedia.org/wiki/Special:Redirect/file/US_ringback_tone.ogg',
+  ring3:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Telephone.ogg'
  };
  const url=audioSources[kind];if(!url){el('islamicAlertStatus').textContent=tr('অডিও নির্বাচন পাওয়া যায়নি।','Audio selection not found.');return}
  try{window.__hisabPreviewAudio=window.__hisabPreviewAudio||new Audio();window.__hisabPreviewAudio.pause();window.__hisabPreviewAudio.src=url;window.__hisabPreviewAudio.currentTime=0;window.__hisabPreviewAudio.play().then(()=>{el('islamicAlertStatus').textContent=tr('নির্বাচিত আসল অডিও বাজছে।','Playing selected audio preview.')}).catch(()=>{el('islamicAlertStatus').textContent=tr('অডিও চালু হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।','Audio could not play. Check internet connection.')})}catch(e){el('islamicAlertStatus').textContent=tr('অডিও প্রিভিউ চালু করা যায়নি।','Audio preview is unavailable.')}
