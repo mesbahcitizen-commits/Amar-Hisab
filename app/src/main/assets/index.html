@@ -599,7 +599,7 @@ function renderHome(){
   const visual=categoryVisuals[name]||['●','#64748b'],label=categoryLabel(name);
   return '<button type="button" class="home-category-card'+(selectedHomeCategory===name?' selected':'')+'" data-home-category="'+String(name).replaceAll('&','&amp;').replaceAll('"','&quot;')+'"><span class="home-category-icon" style="background:'+visual[1]+'">'+visual[0]+'</span><span class="home-category-copy"><strong>'+label+'</strong><small>'+label+(isEn?' expenses':'-এর হিসাব')+'</small></span><span class="home-category-arrow">›</span></button>';
  }).join('');
- const month=today.slice(0,7);
+ const month=$('homeMonthPicker').value||today.slice(0,7);
  const monthRows=entries.filter(x=>String(x.date||'').startsWith(month));
  const income=monthRows.filter(x=>x.type==='income').reduce((n,x)=>n+Number(x.amount||0),0);
  const expense=monthRows.filter(x=>x.type==='expense').reduce((n,x)=>n+Number(x.amount||0),0);
