@@ -1,8 +1,8 @@
 {
-  "name": "amar-hisab-desktop",
+  "name": "hisab-duniya-akhirat-desktop",
   "version": "2.1.1",
-  "description": "Amar Hisab personal finance desktop app",
-  "author": "Amar Hisab",
+  "description": "Hisab – Duniya & Akhirat | হিসাব — দুনিয়া ও আখিরাত",
+  "author": "Hisab – Duniya & Akhirat",
   "license": "UNLICENSED",
   "main": "main.js",
   "scripts": {
@@ -15,7 +15,7 @@
   },
   "build": {
     "appId": "com.amarhisab.desktop",
-    "productName": "Amar Hisab",
+    "productName": "Hisab – Duniya & Akhirat",
     "directories": {
       "output": "release",
       "buildResources": "build"
@@ -36,14 +36,14 @@
           ]
         }
       ],
-      "artifactName": "Amar-Hisab-Setup-${version}.${ext}"
+      "artifactName": "Hisab-Duniya-Akhirat-Setup-${version}.${ext}"
     },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Amar Hisab"
+      "shortcutName": "Hisab – Duniya & Akhirat"
     }
   }
 }
