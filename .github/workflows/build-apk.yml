@@ -31,7 +31,7 @@ jobs:
           nav = html.find('class="main-nav"')
           header_end = html.find('</header>')
           main = html.find('<main')
-          summary = html.find('<section class="cards"')
+          summary_match = re.search(r'<section\\s+class="cards(?:\\s|\")', html)\n          summary = summary_match.start() if summary_match else -1
           assert 0 <= header_end < nav < main <= summary, 'Shortcut navigation must appear at the top, immediately after the header'
           for tab in ('home', 'report', 'finance', 'settings', 'about'):
               count = len(re.findall(r'data-tab="' + tab + r'"', html))
