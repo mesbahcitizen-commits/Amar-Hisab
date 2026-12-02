@@ -23,9 +23,9 @@ function createWindow() {
     : path.join(__dirname, '..', 'web', 'index.html');
 
   win.loadFile(indexPath).catch((error) => {
-    console.error('Unable to load Amar Hisab:', error);
+    console.error('Unable to load Hisab – Duniya & Akhirat:', error);
     dialog.showErrorBox(
-      'Amar Hisab could not start',
+      'Hisab – Duniya & Akhirat could not start',
       `The application files could not be found.\n\nExpected: ${indexPath}\n\n${error.message}`
     );
   });
