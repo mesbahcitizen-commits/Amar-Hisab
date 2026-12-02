@@ -1,7 +1,7 @@
 {
-  "name": "Amar Hisab",
-  "short_name": "Amar Hisab",
-  "description": "Personal income and expense tracker",
+  "name": "Hisab – Duniya & Akhirat",
+  "short_name": "Hisab",
+  "description": "হিসাব — দুনিয়া ও আখিরাত | দুনিয়ার হিসাব, আখিরাতের প্রস্তুতি",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
