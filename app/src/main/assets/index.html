@@ -874,8 +874,9 @@ const specialReciterOptions={
 const specialEveryAyahFolders={'everyayah-alafasy':'Alafasy_128kbps','everyayah-husary':'Husary_128kbps','everyayah-shatri':'Abu_Bakr_Ash-Shaatree_128kbps','everyayah-basit':'Abdul_Basit_Murattal_192kbps'};
 function updateSpecialReciterOptions(key){
  const select=el('specialReadingReciter');if(!select)return;
- const options=specialReciterOptions[key]||specialReciterOptions.kursi;
+ const previous=select.value;const options=specialReciterOptions[key]||specialReciterOptions.kursi;
  select.innerHTML=options.map(o=>'<option value="'+o.value+'">'+o.label+'</option>').join('');
+ if(options.some(o=>o.value===previous))select.value=previous;
 }
 async function loadSpecialReading(key){
  const item=specialReadings[key];if(!item)return;currentSpecialReading=key;
