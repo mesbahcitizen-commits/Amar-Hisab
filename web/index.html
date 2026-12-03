@@ -776,36 +776,43 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventLis
 const specialReadings={kursi:{surah:2,start:255,end:255,title:'আয়াতুল কুরসি'},hashr:{surah:59,start:22,end:24,title:'সূরা হাশরের শেষ ৩ আয়াত'},waqiah:{surah:56,start:1,end:10,title:'সূরা ওয়াকিয়ার প্রথম ১০ আয়াত'},baqarah:{surah:2,start:152,end:157,title:'সূরা বাকারার ১৫২–১৫৭ আয়াত'},ahzab:{surah:33,start:35,end:35,title:'সূরা আহযাবের ৩৫ নম্বর আয়াত'},yasin:{surah:36,start:1,end:12,title:'সূরা ইয়াসিনের ১–১২ নম্বর আয়াত'}};
 let specialAudioQueue=[],specialAudioIndex=0,currentSpecialReading='kursi';
 const specialReciterOptions={
- ahzab:[{value:'ar.alafasy',label:'Mishary Rashid Alafasy'},{value:'ar.mahermuaiqly',label:'Maher Al-Muaiqly'},{value:'soundcloud-egzon-ahzab',label:'Egzon Ibrahimi (SoundCloud)'}]
+ kursi:[{value:'everyayah-alafasy',label:'Mishary Rashid Alafasy'},{value:'everyayah-husary',label:'Mahmoud Khalil Al-Husary'},{value:'everyayah-shatri',label:'Abu Bakr Al-Shatri'}],
+ hashr:[{value:'everyayah-shatri',label:'Abu Bakr Al-Shatri'},{value:'everyayah-basit',label:'Abdul Basit Abdul Samad'},{value:'everyayah-husary',label:'Mahmoud Khalil Al-Husary'}],
+ waqiah:[{value:'everyayah-alafasy',label:'Mishary Rashid Alafasy'},{value:'everyayah-shatri',label:'Abu Bakr Al-Shatri'},{value:'everyayah-basit',label:'Abdul Basit Abdul Samad'}],
+ baqarah:[{value:'everyayah-alafasy',label:'Mishary Rashid Alafasy'},{value:'everyayah-husary',label:'Mahmoud Khalil Al-Husary'},{value:'everyayah-shatri',label:'Abu Bakr Al-Shatri'}],
+ ahzab:[{value:'soundcloud-egzon-ahzab',label:'Egzon Ibrahimi'},{value:'everyayah-alafasy',label:'Mishary Rashid Alafasy'},{value:'everyayah-shatri',label:'Abu Bakr Al-Shatri'}],
+ yasin:[{value:'everyayah-alafasy',label:'Mishary Rashid Alafasy'},{value:'everyayah-basit',label:'Abdul Basit Abdul Samad'},{value:'everyayah-shatri',label:'Abu Bakr Al-Shatri'}]
 };
+const specialEveryAyahFolders={'everyayah-alafasy':'Alafasy_128kbps','everyayah-husary':'Husary_128kbps','everyayah-shatri':'Abu_Bakr_Ash-Shaatree_128kbps','everyayah-basit':'Abdul_Basit_Murattal_192kbps'};
 function updateSpecialReciterOptions(key){
  const select=el('specialReadingReciter');if(!select)return;
- const previous=select.value;
- const options=specialReciterOptions[key]||[{value:'ar.alafasy',label:'Mishary Rashid Alafasy'},{value:'ar.abdurrahmaansudais',label:'Abdur Rahman Al-Sudais'},{value:'ar.mahermuaiqly',label:'Maher Al-Muaiqly'}];
+ const options=specialReciterOptions[key]||specialReciterOptions.kursi;
  select.innerHTML=options.map(o=>'<option value="'+o.value+'">'+o.label+'</option>').join('');
- if(options.some(o=>o.value===previous))select.value=previous;
 }
 async function loadSpecialReading(key){
  const item=specialReadings[key];if(!item)return;currentSpecialReading=key;
  updateSpecialReciterOptions(key);
  const status=el('specialReadingStatus'),out=el('specialReadingOutput'),audio=el('specialReadingAudio'),embed=el('specialReadingAudioEmbed');
- status.textContent=tr('আরবি পাঠ ও বাংলা অর্থ লোড হচ্ছে…','Loading Arabic text and Bangla meaning…');out.innerHTML='';audio.pause();audio.removeAttribute('src');audio.load();audio.classList.remove('hidden');embed.classList.add('hidden');embed.innerHTML='';specialAudioQueue=[];
+ status.textContent=tr('আরবি পাঠ ও বাংলা অর্থ লোড হচ্ছে…','Loading Arabic text and Bangla translation…');out.innerHTML='';audio.pause();audio.removeAttribute('src');audio.load();audio.classList.remove('hidden');embed.classList.add('hidden');embed.innerHTML='';specialAudioQueue=[];
  try{
   const [ar,bn]=await Promise.all([api('https://api.alquran.cloud/v1/surah/'+item.surah+'/quran-uthmani'),api('https://api.alquran.cloud/v1/surah/'+item.surah+'/bn.bengali')]);
   const verses=ar.ayahs.filter(v=>v.numberInSurah>=item.start&&v.numberInSurah<=item.end);
   out.innerHTML=verses.map(v=>{const t=bn.ayahs.find(x=>x.numberInSurah===v.numberInSurah);return '<div class="islamic-ayah"><div class="islamic-arabic">'+esc(v.text)+' <small>('+v.numberInSurah+')</small></div><div class="islamic-translation">'+esc(t?.text||'')+'</div></div>'}).join('');
-  const reciter=el('specialReadingReciter')?.value||'ar.alafasy';
+  const reciter=el('specialReadingReciter')?.value||'everyayah-alafasy';
   if(key==='ahzab'&&reciter==='soundcloud-egzon-ahzab'){
    audio.classList.add('hidden');embed.classList.remove('hidden');
    const track='https://soundcloud.com/aakasha-jabeen-610217206/surat-al-ahzab-35-by-egzon-1';
    const widget='https://w.soundcloud.com/player/?url='+encodeURIComponent(track)+'&auto_play=false&hide_related=true&show_comments=false&visual=true';
    embed.innerHTML='<iframe title="Egzon Ibrahimi — Surah Al-Ahzab 35" width="100%" height="166" scrolling="no" frameborder="0" allow="autoplay" src="'+widget+'"></iframe><small>তিলাওয়াত: Egzon Ibrahimi • অডিও: SoundCloud</small>';
   }else{
-   specialAudioQueue=verses.map(v=>'https://cdn.islamic.network/quran/audio/128/'+reciter+'/'+v.number+'.mp3');
+   const folder=specialEveryAyahFolders[reciter]||specialEveryAyahFolders['everyayah-alafasy'];
+   specialAudioQueue=verses.map(v=>'https://everyayah.com/data/'+folder+'/'+String(item.surah).padStart(3,'0')+String(v.numberInSurah).padStart(3,'0')+'.mp3');
    specialAudioIndex=0;audio.src=specialAudioQueue[0]||'';audio.load();
+   audio.onerror=()=>{status.textContent=tr('এই তিলাওয়াতের অডিও লোড হয়নি। অন্য ক্বারী নির্বাচন করুন।','This recitation audio could not be loaded. Please choose another reciter.');};
    audio.onended=()=>{specialAudioIndex++;if(specialAudioIndex<specialAudioQueue.length){audio.src=specialAudioQueue[specialAudioIndex];audio.play().catch(()=>{});}};
   }
-  const reciterName=el('specialReadingReciter')?.selectedOptions?.[0]?.textContent||'Mishary Rashid Alafasy';status.textContent=item.title+' • '+verses.length+' '+tr('টি আয়াত • তিলাওয়াত: '+reciterName,'verses • Recitation: '+reciterName);
+  const reciterName=el('specialReadingReciter')?.selectedOptions?.[0]?.textContent||'Mishary Rashid Alafasy';
+  status.textContent=item.title+' • '+verses.length+' '+tr('টি আয়াত • তিলাওয়াত: '+reciterName,'verses • Recitation: '+reciterName);
  }catch(e){status.textContent=tr('কুরআনের পাঠ লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।','Could not load Quran text. Check your internet connection.');}
 }
 document.querySelectorAll('[data-special-reading]').forEach(b=>b.addEventListener('click',()=>{const tiles=el('specialReadingOptions'),detail=el('specialReadingDetail');tiles?.classList.add('hidden');detail?.classList.remove('hidden');loadSpecialReading(b.dataset.specialReading);detail?.scrollIntoView({behavior:'smooth',block:'start'});}));
