@@ -19,6 +19,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Prepare ringtone audio files
+        run: python scripts/prepare-audio-assets.py web/audio
       - name: Copy web app into desktop package
         shell: pwsh
         run: Copy-Item -Path web -Destination desktop/web -Recurse -Force
