@@ -42,7 +42,12 @@ tasks.register("prepareAlarmSoundResources") {
         // The app's existing Fajr azan preview is the CC0 Wikimedia Commons recording.
         def fajrFile = new File(rawDir, "azan2.ogg")
         if (!fajrFile.exists()) {
-            new URL("https://upload.wikimedia.org/wikipedia/commons/b/b0/Beautiful_adhan.ogg").withInputStream { input ->
+            def connection = new URL("https://upload.wikimedia.org/wikipedia/commons/b/b0/Beautiful_adhan.ogg").openConnection()
+            connection.setRequestProperty("User-Agent", "Mozilla/5.0 (compatible; AmarHisabBuild/1.0)")
+            connection.setRequestProperty("Accept", "audio/ogg,application/ogg,*/*")
+            connection.setConnectTimeout(20000)
+            connection.setReadTimeout(60000)
+            connection.getInputStream().withCloseable { input ->
                 fajrFile.withOutputStream { output -> output << input }
             }
         }
