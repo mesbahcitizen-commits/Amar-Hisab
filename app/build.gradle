@@ -3,3 +3,52 @@ plugins { id 'com.android.application' }
 android { namespace 'com.example.amarhisab'; compileSdk 35
  defaultConfig { applicationId 'com.example.amarhisab'; minSdk 23; targetSdk 35; versionCode 3; versionName '2.1' }
 }
+
+
+def generatedAlarmResDir = layout.buildDirectory.dir("generated/res/alarmSounds")
+android.sourceSets.main.res.srcDir(generatedAlarmResDir)
+
+tasks.register("prepareAlarmSoundResources") {
+    inputs.files(
+        file("src/main/assets/আজান -১.mp3"),
+        file("src/main/assets/আজান - ৩.mp3"),
+        file("src/main/assets/আজান - ৪.mp3"),
+        file("src/main/assets/Ringtone Allahu.mp3")
+    )
+    outputs.dir(generatedAlarmResDir)
+    doLast {
+        def rawDir = generatedAlarmResDir.get().dir("raw").asFile
+        rawDir.mkdirs()
+        def copySound = { String sourceName, String targetName, boolean stripHtmlPrefix ->
+            byte[] bytes = file("src/main/assets/" + sourceName).bytes
+            if (stripHtmlPrefix) {
+                int start = -1
+                for (int i = 0; i < bytes.length - 1; i++) {
+                    if ((bytes[i] & 0xff) == 0xff && ((bytes[i + 1] & 0xe0) == 0xe0)) {
+                        start = i
+                        break
+                    }
+                }
+                if (start < 0) throw new GradleException("MP3 audio frame not found in " + sourceName)
+                bytes = Arrays.copyOfRange(bytes, start, bytes.length)
+            }
+            new File(rawDir, targetName).bytes = bytes
+        }
+        copySound("আজান -১.mp3", "azan1.mp3", false)
+        copySound("আজান - ৩.mp3", "azan3.mp3", false)
+        copySound("আজান - ৪.mp3", "azan4.mp3", false)
+        copySound("Ringtone Allahu.mp3", "general_ringtone.mp3", true)
+
+        // The app's existing Fajr azan preview is the CC0 Wikimedia Commons recording.
+        def fajrFile = new File(rawDir, "azan2.ogg")
+        if (!fajrFile.exists()) {
+            new URL("https://upload.wikimedia.org/wikipedia/commons/b/b0/Beautiful_adhan.ogg").withInputStream { input ->
+                fajrFile.withOutputStream { output -> output << input }
+            }
+        }
+    }
+}
+
+tasks.named("preBuild").configure {
+    dependsOn("prepareAlarmSoundResources")
+}
