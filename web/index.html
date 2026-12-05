@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="description" content="Hisab – Duniya & Akhirat | হিসাব — দুনিয়া ও আখিরাত">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icon.svg"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Hisab – Duniya &amp; Akhirat | হিসাব — দুনিয়া ও আখিরাত</title>
+<style>
+:root{--green:#0f766e;--bg:#f3f7f7;--ink:#172b2a;--muted:#647775;--red:#b42318}
+*{box-sizing:border-box}body{padding-bottom:94px;margin:0;background:var(--bg);font-family:system-ui,"Noto Sans Bengali",sans-serif;color:var(--ink)}
+header{background:var(--green);color:white;padding:22px 18px 18px;border-radius:0 0 22px 22px}
+header h1{margin:0;font-size:25px}.header-row{display:flex;justify-content:space-between;align-items:center;gap:12px}.language-select{width:auto;min-width:105px;padding:8px;border-radius:9px;border:1px solid #ffffff80;background:#ffffff;color:#164e49;font-size:13px}header p{margin:4px 0 0;opacity:.85;font-size:13px}
+main{max-width:1120px;margin:auto;padding:14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:-2px}
+body.islamic-active .cards{display:none}body.islamic-active .home-actions,body.islamic-active .entry-nav{display:none}
+body.islamic-active main > .cards{display:none}
+.card{background:white;padding:13px 10px;border-radius:14px;box-shadow:0 2px 10px #143b3510}
+.card small{display:block;color:var(--muted);font-size:12px}.card strong{display:block;font-size:17px;margin-top:5px;overflow-wrap:anywhere}
+.income{color:#16834a}.expense{color:var(--red)}.balance{color:var(--green)}
+nav{display:flex;gap:7px;overflow:auto;margin:16px 0}
+nav button{white-space:nowrap;border:0;background:#e1ecea;color:#24524e;padding:10px 13px;border-radius:20px;font-weight:600}
+nav button.active{background:var(--green);color:white}
+.panel{background:white;border-radius:16px;padding:15px;margin-bottom:13px;box-shadow:0 2px 10px #143b3509}
+h2{font-size:18px;margin:0 0 12px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-size:12px;color:var(--muted);display:block;margin-bottom:4px}
+input,select,textarea{width:100%;border:1px solid #d7e2e0;border-radius:10px;padding:11px;font:inherit;background:white;color:var(--ink);min-width:0}
+textarea{grid-column:1/-1;resize:vertical}
+.wide{grid-column:1/-1}
+button.primary{background:var(--green);color:white;border:0;border-radius:10px;padding:12px;font:inherit;font-weight:700}
+button.secondary{background:#eaf2f1;color:#24524e;border:0;border-radius:10px;padding:10px;font:inherit}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.report-month{max-width:100%;margin-bottom:14px}.monthly-metric{margin-bottom:12px}.metric-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}.metric-tab{border:1px solid #d7e2e0;background:#eaf2f1;color:#24524e;border-radius:12px;padding:13px 8px;font:inherit;font-weight:700;cursor:pointer}.metric-tab.active{background:var(--green);color:white;border-color:var(--green)}.report-summary{font-size:19px;font-weight:700;min-height:68px;display:flex;align-items:center;padding:14px 16px}.report-actions{grid-template-columns:1fr;margin-top:14px}.report-actions button{padding:14px 10px;font-size:16px}.actions button{width:100%;min-width:0;white-space:normal;line-height:1.35}.report-summary{background:#f3f7f7;border:1px solid #d7e2e0;border-radius:12px;padding:12px;min-height:58px;overflow-wrap:anywhere;line-height:1.6}.report-actions{margin-top:12px}.report-note{margin-top:12px;line-height:1.55}@media(max-width:380px){.actions{grid-template-columns:1fr}.panel{padding:13px}.metric-tab{padding:12px 5px;font-size:14px}}
+.item{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #edf1f0}
+.item:last-child{border:0}.item b{display:block}.item small{color:var(--muted)}
+.item .amt{font-weight:700;white-space:nowrap}.item button{border:0;background:none;color:var(--red);padding:4px 6px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.hidden{display:none!important}.muted{color:var(--muted);font-size:13px}.empty{text-align:center;padding:24px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:12px}
+.brand-area{display:flex;align-items:center;gap:10px;min-width:0}.brand-copy{min-width:0}.profile-avatar{position:relative;display:flex;align-items:center;justify-content:center;width:54px;height:54px;flex:0 0 54px;border-radius:50%;overflow:hidden;background:#ffffff30;border:2px solid #ffffffb0;color:white;font-size:22px;font-weight:700;cursor:pointer}.profile-avatar img{width:100%;height:100%;object-fit:cover;display:none}.profile-avatar.has-photo img{display:block}.profile-avatar.has-photo #profileInitial{display:none}.avatar-edit{position:absolute;right:0;bottom:0;background:#fff;color:#0f766e;border-radius:50%;width:19px;height:19px;font-size:12px;line-height:19px;text-align:center}.profile-avatar input{display:none}.subcat-wrap{display:none}.subcat-wrap.visible{display:block}.section-heading{margin:16px 0 4px;padding:9px 11px;border-radius:10px;background:#eaf2f1;color:#24524e;font-weight:700}.section-heading.expense-heading{background:#fff0ef;color:#9c2b24}.item-date{direction:ltr;unicode-bidi:embed}.history-group{margin-bottom:12px}
+@media(min-width:800px){main{padding:24px}.cards{gap:14px}.card{padding:18px}.card strong{font-size:21px}nav{flex-wrap:wrap;overflow:visible}nav button{padding:12px 18px}.panel{padding:22px}#entryForm,#editForm{grid-template-columns:repeat(2,minmax(0,1fr))}.panel h2{font-size:22px}}
+@media(max-width:420px){.profile-avatar{width:46px;height:46px;flex-basis:46px}.brand-area{gap:8px}.brand-copy h1{font-size:22px}.brand-copy p{font-size:11px}}
+
+.modal-backdrop{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:18px;z-index:2000}
+.modal-card{width:min(100%,520px);max-height:90vh;overflow:auto;background:white;border-radius:18px;padding:18px;box-shadow:0 12px 40px #0003}
+.modal-card h2{margin-bottom:14px}.modal-actions{display:flex;gap:9px;margin-top:14px}
+.modal-actions button{flex:1}.danger{background:#b42318!important;color:#fff!important}
+.finance-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin:12px 0 18px}.finance-tile{padding:13px;border-radius:13px;color:white;box-shadow:0 2px 8px #00000012}.finance-tile small{display:block;opacity:.9}.finance-tile strong{display:block;margin-top:5px;font-size:18px}.finance-tile.cash{background:#16834a}.finance-tile.bank{background:#2563eb}.finance-tile.bkash{background:#a21caf}.finance-tile.nagad{background:#ea580c}.finance-tile.loan{background:#b42318}.finance-tile.deposit{background:#0f766e}.finance-tile.available{background:#7c3aed}.finance-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:7px}.finance-actions button{font-size:12px;padding:5px 8px;border:0;border-radius:7px;background:#eaf2f1;color:#24524e}.finance-actions .delete-finance{background:#fff0ef;color:#b42318}.transfer-chip{display:inline-block;padding:4px 8px;border-radius:8px;color:white;font-size:12px;font-weight:700}.transfer-cash{background:#16834a}.transfer-bank{background:#64748b}.transfer-bkash{background:#a21caf}.transfer-nagad{background:#ea580c}.transfer-other{background:#2563eb}.finance-section-title{margin:18px 0 8px;font-size:17px;color:#24524e}@media(max-width:520px){.finance-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.finance-tile strong{font-size:15px}}
+
+
+.custom-subcategory-modal{width:min(100%,460px);border-radius:24px;padding:22px;background:#fff}
+.custom-subcategory-modal .custom-modal-heading{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.custom-subcategory-modal .custom-modal-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#e7f7ed;color:#078348;font-size:25px;font-weight:800;flex:0 0 42px}
+.custom-subcategory-modal h2{margin:0;font-size:19px;color:#10243b}
+.custom-subcategory-modal .custom-modal-close{margin-left:auto;border:0;background:transparent;color:#526579;font-size:25px;padding:0 4px;cursor:pointer}
+.custom-subcategory-modal label{font-size:15px;color:#172b2a;margin:0 0 8px}
+.custom-subcategory-modal input{border:1.5px solid #2585ff;border-radius:13px;padding:14px 15px;font-size:17px;outline:none}
+.custom-subcategory-modal input:focus{box-shadow:0 0 0 3px #2585ff20}
+.custom-subcategory-modal .modal-actions{margin-top:20px}
+.custom-subcategory-modal .modal-actions button{border:0;border-radius:14px;padding:13px 12px;font:inherit;font-weight:700;cursor:pointer}
+.custom-subcategory-modal .custom-modal-save{background:#078348;color:#fff}
+.custom-subcategory-modal .custom-modal-edit{background:#1675ed;color:#fff}
+.custom-subcategory-modal .custom-modal-cancel{background:#e9edf2;color:#1f2937}
+.custom-subcategory-modal .custom-modal-delete{background:#ef3027;color:#fff}
+.custom-subcategory-modal .custom-modal-message{font-size:16px;line-height:1.6;margin:8px 0 18px;color:#172b2a}
+
+
+.main-nav{position:fixed;left:0;right:0;bottom:0;z-index:1000;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;overflow:visible;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:rgba(255,255,255,.96);border-top:1px solid #dce9e3;box-shadow:0 -5px 18px #173b3018;backdrop-filter:blur(14px)}
+.main-nav button{display:flex;min-width:0;min-height:66px;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 5px;border-radius:17px;background:#e8f4ef;color:#145b4f;font-size:12px;line-height:1.25;white-space:normal;box-shadow:0 2px 7px #143b3510}
+.entry-nav{display:flex;gap:9px;margin:14px 0 10px}
+.entry-nav button{flex:1;border:0;border-radius:12px;padding:11px;background:#e1ecea;color:#24524e;font:inherit;font-weight:700}
+.entry-nav button.active{background:#0f766e;color:#fff}
+.about-card{text-align:center;padding:22px 12px}.about-logo{position:relative;width:94px;height:94px;margin:0 auto 12px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#e4f8eb;color:#087b4b;font-size:32px;font-weight:800;border:3px solid #d1fae5;box-shadow:0 3px 12px #0f766e20}.about-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;z-index:1}.about-logo img.launcher-photo{width:175%;height:175%;max-width:none;left:-4%;top:-4%;inset:auto}.about-logo #aboutLogoFallback{position:relative;z-index:0}.about-logo.has-photo #aboutLogoFallback{display:none}.about-card h3{margin:8px 0}
+.main-nav button.active{background:linear-gradient(145deg,#0c9b58,#087447);color:#fff;box-shadow:0 4px 12px #08744735}
+.nav-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-size:24px;font-weight:800;line-height:1;background:#ffffffb8;color:#087b4b}
+.main-nav button.active .nav-icon{background:#ffffff28;color:#fff}
+.category-native{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+.category-icon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:9px;margin-top:7px}
+.category-icon-option{display:flex;align-items:center;gap:9px;min-height:64px;padding:9px;border:1px solid #e6eeeb;border-radius:15px;background:#fff;color:#172b2a;text-align:left;font:inherit;cursor:pointer;box-shadow:0 2px 7px #143b350c}
+.category-icon-option.selected{border:2px solid #0b9a58;background:#effaf3;box-shadow:0 3px 10px #0b9a5820}
+.category-icon-bubble{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;border-radius:50%;font-size:22px;color:#fff}
+.category-icon-name{font-size:13px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.summary-card{position:relative;padding-left:48px!important}
+.summary-card:before{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:29px;height:29px;display:grid;place-items:center;border-radius:50%;font-size:18px}
+.summary-card.income:before{content:"↗";background:#e4f8eb;color:#16834a}
+.summary-card.expense:before{content:"↘";background:#fff0ef;color:#d92d20}
+.summary-card.balance:before{content:"৳";background:#eaf2ff;color:#2563eb}
+.lifetime-summary{gap:7px!important;margin-bottom:10px}.lifetime-summary .card{padding:8px 7px!important;min-width:0;border-radius:11px}.lifetime-summary .summary-card{padding-left:30px!important}.lifetime-summary .summary-card:before{left:6px;width:19px;height:19px;font-size:12px}.lifetime-summary .card small{font-size:10px;line-height:1.2}.lifetime-summary .card strong{font-size:12px!important;overflow-wrap:anywhere}.home-month-heading h2{font-size:16px}
+.report-actions button:before{display:inline-block;margin-right:8px;font-size:18px;vertical-align:-1px}
+#csvBtn:before{content:"▤"}#excelBtn:before{content:"▦"}#pdfBtn:before{content:"▧"}#backupBtn:before{content:"☁"}#restoreBtn:before{content:"↥"}
+@media(max-width:420px){body{padding-bottom:88px}.main-nav{gap:5px}.main-nav button{font-size:11px;min-height:62px}.category-icon-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.category-icon-option{min-height:58px;padding:7px}}
+
+@media(max-width:420px){.cards{gap:6px}.card{padding:11px 8px}.card strong{font-size:15px}form{grid-template-columns:1fr}.wide,textarea{grid-column:auto}}
+.history-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.history-total-card.balance-total{background:#eff6ff;border-color:#bfdbfe}.history-total-card.balance-total span{color:#1d4ed8}.history-total-card{display:flex;flex-direction:column;gap:8px;padding:13px;border-radius:13px;background:#f0fdf4;border:1px solid #bbf7d0}.history-total-card strong{font-size:13px}.history-total-card span{font-size:20px;font-weight:800;color:#166534}.history-total-card.expense-total{background:#fff7ed;border-color:#fed7aa}.history-total-card.expense-total span{color:#c2410c}.history-group-total{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;margin-top:6px;border-top:1px solid #e2e8f0;font-weight:700}</style>
+<!-- Desktop build retains Financial tab; iOS package hides it during packaging. -->
+<style id="finance-confirm-style">
+#financeConfirmOverlay{position:fixed;inset:0;background:rgba(0,0,0,.42);display:none;align-items:center;justify-content:center;z-index:99999;padding:18px}
+#financeConfirmOverlay.show{display:flex}
+#financeConfirmBox{background:#fff;color:#17212b;width:min(420px,100%);border-radius:12px;padding:22px;box-shadow:0 16px 48px rgba(0,0,0,.25);font-family:Arial,sans-serif}
+#financeConfirmMessage{font-size:16px;line-height:1.5;margin:0 0 22px}
+.finance-confirm-actions{display:flex;justify-content:flex-end;gap:10px}
+.finance-confirm-actions button{min-width:86px;padding:10px 18px;border:0;border-radius:7px;font-weight:700;cursor:pointer}
+#financeConfirmYes{background:#10796f;color:white}
+#financeConfirmNo{background:#edf1f3;color:#263238}
+</style><style id="refined-popup-ui"> 
+/* Refined pop-up and icon-box styling */
+.modal-backdrop{background:rgba(12,24,39,.48);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);animation:popupFade .18s ease-out}
+.modal-card{border:1px solid rgba(255,255,255,.75);border-radius:24px;padding:24px;background:linear-gradient(155deg,#fff 0%,#f8fcfa 100%);box-shadow:0 22px 65px rgba(15,45,38,.22);animation:popupRise .24s cubic-bezier(.2,.8,.2,1)}
+.modal-card h2{color:#123c32}
+.modal-actions button,.custom-subcategory-modal .modal-actions button{min-height:46px;border-radius:14px;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+.modal-actions button:hover,.custom-subcategory-modal .modal-actions button:hover{transform:translateY(-2px);filter:brightness(1.04);box-shadow:0 7px 16px rgba(15,45,38,.14)}
+.modal-actions button:active,.custom-subcategory-modal .modal-actions button:active{transform:scale(.98)}
+.custom-subcategory-modal{border:1px solid #e3f1e9;box-shadow:0 24px 70px rgba(10,75,48,.24)}
+.custom-subcategory-modal .custom-modal-icon{width:50px;height:50px;flex-basis:50px;border-radius:17px;background:linear-gradient(145deg,#d8fbe6,#a7f3d0);color:#087b4b;box-shadow:inset 0 1px 0 #ffffff,0 5px 13px #087b4b20}
+.custom-subcategory-modal .custom-modal-close{width:36px;height:36px;border-radius:12px;background:#f0f5f3;transition:background .18s,transform .18s}
+.custom-subcategory-modal .custom-modal-close:hover{background:#ffe8e6;color:#c62828;transform:rotate(90deg)}
+.custom-subcategory-modal input{border-color:#c6e6d5;background:#fbfefc;transition:border-color .18s,box-shadow .18s}
+.custom-subcategory-modal input:focus{border-color:#0b9a58;box-shadow:0 0 0 4px #0b9a5818}
+.category-icon-option{position:relative;overflow:hidden;min-height:72px;border:1px solid #e5eee9;border-radius:18px;background:linear-gradient(145deg,#fff,#f7fbf8);box-shadow:0 3px 10px rgba(20,59,53,.07);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.category-icon-option:hover{transform:translateY(-3px);border-color:#9ad9b5;box-shadow:0 9px 20px rgba(8,120,72,.13)}
+.category-icon-option.selected{border:2px solid #0b9a58;background:linear-gradient(145deg,#edfff4,#dff8e9);box-shadow:0 5px 16px #0b9a5826}
+.category-icon-bubble{width:44px;height:44px;flex-basis:44px;border-radius:15px;box-shadow:0 4px 10px rgba(0,0,0,.12);transition:transform .2s ease}
+.category-icon-option:hover .category-icon-bubble{transform:scale(1.08) rotate(-4deg)}
+#financeConfirmBox{border:1px solid #e4f1eb;border-radius:24px;padding:26px;background:linear-gradient(145deg,#fff,#f6fcf8);box-shadow:0 24px 70px rgba(0,0,0,.25);animation:popupRise .24s cubic-bezier(.2,.8,.2,1)}
+#financeConfirmYes,#financeConfirmNo{min-height:42px;border-radius:13px;transition:transform .18s,box-shadow .18s}
+#financeConfirmYes:hover,#financeConfirmNo:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.12)}
+@keyframes popupFade{from{opacity:0}to{opacity:1}}
+@keyframes popupRise{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.modal-backdrop,.modal-card,#financeConfirmBox,.category-icon-option,.category-icon-bubble,.modal-actions button{animation:none!important;transition:none!important}}
+</style><style id="category-actions-and-report-nav">
+/* Colorful, smooth subcategory action tiles */
+#customSubcategoryActions{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 2px}
+#customSubcategoryActions button{flex:1 1 105px;min-height:48px;padding:11px 14px;border:1px solid transparent;border-radius:16px;font:inherit;font-size:14px;font-weight:750;cursor:pointer;box-shadow:0 4px 12px rgba(22,45,38,.09);transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+#customSubcategoryActions button:hover:not(:disabled){transform:translateY(-3px);filter:saturate(1.12);box-shadow:0 9px 18px rgba(22,45,38,.15)}
+#customSubcategoryActions button:active:not(:disabled){transform:scale(.97)}
+#addCustomSubcategory{background:linear-gradient(135deg,#16a765,#087b4b);color:#fff;border-color:#07834e!important}
+#editCustomSubcategory{background:linear-gradient(135deg,#e8f2ff,#d7e8ff);color:#1d5db5;border-color:#b9d5ff!important}
+#deleteCustomSubcategory{background:linear-gradient(135deg,#fff0ef,#ffe0dd);color:#bd3028;border-color:#ffc8c2!important}
+#customSubcategoryActions button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+.main-nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(prefers-reduced-motion:reduce){#customSubcategoryActions button{transition:none!important}}
+</style><style id="islamic-style">
+.islamic-hero{background:linear-gradient(130deg,#064e3b,#0f766e,#0e7490);color:white;border-radius:22px;padding:20px;margin-bottom:14px}.islamic-hero h2{color:white;margin:0 0 5px}.islamic-card{background:linear-gradient(145deg,#fff,#f3fbf7);border:1px solid #dcefe5;border-radius:17px;padding:15px;margin:0 0 12px;box-shadow:0 4px 13px #0c51300b}.islamic-card h3{margin:0 0 11px;color:#116149;font-size:17px}.islamic-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.islamic-controls>*{flex:1;min-width:130px}.islamic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.islamic-prayer-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.islamic-prayer{background:#e7f6ee;border-radius:13px;padding:10px 4px;text-align:center}.islamic-prayer strong{display:block;color:#086344}.islamic-prayer small{display:block;color:#56736a;font-size:11px}.islamic-arabic{font-family:"Noto Naskh Arabic","Amiri",serif;font-size:25px;line-height:1.9;text-align:right;color:#143e32;direction:rtl}.islamic-ayah{border-bottom:1px solid #e6f0eb;padding:12px 0}.islamic-translation{font-size:14px;line-height:1.7;margin-top:5px;color:#405a50}.islamic-counter{font-size:46px;font-weight:800;color:#087b4b;text-align:center;padding:10px}.islamic-count-btn{display:block;margin:auto;border:0;border-radius:50%;width:112px;height:112px;background:linear-gradient(145deg,#10b981,#047857);color:white;font-size:20px;font-weight:800}.islamic-toggle-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #e7f0eb}.islamic-toggle-row input{width:22px;height:22px;accent-color:#0f8b60}.islamic-calendar-row{display:grid;grid-template-columns:1fr 1.3fr 1fr 1fr;gap:8px;padding:8px;border-bottom:1px solid #e8f0eb;font-size:12px}.islamic-status{font-size:12px;color:#647b70;min-height:18px}.islamic-audio{width:100%;margin-top:8px}@media(max-width:520px){.islamic-prayer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.islamic-arabic{font-size:22px}}
+.special-library-card{padding:18px!important}.special-intro{padding:3px 2px 16px}.special-kicker{font-size:10px;letter-spacing:2px;font-weight:800;color:#16815c}.special-intro h3{font-size:20px!important;margin:5px 0!important}.special-intro p{margin:0;color:#688176;font-size:13px;line-height:1.6}.special-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.special-tile{position:relative;overflow:hidden;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-height:185px;padding:16px;border:1px solid #d8eee2;border-radius:18px;background:linear-gradient(145deg,#fff 0%,#f1faf5 100%);box-shadow:0 5px 17px #0c51300c;cursor:pointer;transition:transform .22s,box-shadow .22s,border-color .22s}.special-tile:before{content:"";position:absolute;width:100px;height:100px;border-radius:50%;right:-40px;top:-42px;background:#dff4e8;opacity:.7}.special-tile:hover{transform:translateY(-4px);box-shadow:0 12px 24px #0c51301b;border-color:#9bd8b7}.special-tile-icon{font-size:25px;z-index:1}.special-tile strong{font-size:15px;line-height:1.45;color:#125b43;z-index:1}.special-tile small{font-size:11px;color:#4e8170;z-index:1}.special-tile-desc{font-size:12px;line-height:1.5;color:#6b8077;z-index:1}.special-open{margin-top:auto;padding-top:5px;font-size:12px;font-weight:800;color:#07845b;z-index:1}.special-open b{font-size:16px;margin-left:3px}.special-detail{margin-top:8px;animation:islamicFade .24s ease}.special-detail-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.special-detail-label{font-size:11px;font-weight:800;color:#16815c;letter-spacing:.5px}.special-detail.hidden,.special-tiles.hidden{display:none!important}@media(max-width:420px){.special-tiles{grid-template-columns:1fr}.special-tile{min-height:155px}}.special-audio-embed{margin-top:10px;padding:10px;border:1px solid #dcefe5;border-radius:14px;background:#f4fbf7}.special-audio-embed iframe{display:block;border:0;border-radius:10px;max-width:100%}.special-audio-embed small{display:block;margin-top:7px;color:#607b70;font-size:11px}.special-audio-embed.hidden{display:none!important}</style>
+<style id="islamic-home-style">
+.islamic-home-head{background:linear-gradient(135deg,#064e3b,#0f766e 58%,#0e7490);border-radius:22px;padding:24px;color:#fff;margin-bottom:18px;position:relative;overflow:hidden}
+.islamic-home-head:after{content:"☾";position:absolute;right:24px;top:-22px;font-size:112px;color:#ffffff18}
+.islamic-home-head h2{color:#fff;font-size:25px;margin:0 0 8px}.islamic-home-head p{color:#e3fff1;margin:0;max-width:520px}
+.islamic-home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px}
+.islamic-feature{border:1px solid #dcefe5;background:linear-gradient(150deg,#fff,#f1faf5);border-radius:18px;padding:18px 14px;text-align:left;cursor:pointer;min-height:142px;display:flex;flex-direction:column;gap:9px;box-shadow:0 5px 16px #0c51300b;transition:transform .18s,box-shadow .18s}
+.islamic-feature:hover{transform:translateY(-3px);box-shadow:0 10px 22px #0c513018}.islamic-feature .feature-icon{font-size:29px}.islamic-feature strong{font-size:15px;color:#125b43}.islamic-feature small{font-size:12px;color:#668075;line-height:1.5}
+.islamic-view-head{display:flex;align-items:center;gap:12px;margin:4px 0 16px}.islamic-back{border:1px solid #d4e9dc;background:#eef8f1;color:#0c6548;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer}.islamic-view-head h2{font-size:21px;margin:0;color:#125b43}
+.islamic-view{animation:islamicFade .2s ease}@keyframes islamicFade{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+.islamic-home-shortcut{margin-top:14px;background:#eaf7ef;border:1px solid #d7eddf;border-radius:14px;padding:13px;color:#27634c;font-size:13px}
+.islamic-home-shortcut button{margin-left:8px;border:0;background:transparent;color:#08784f;font-weight:700;cursor:pointer}
+.islamic-view .islamic-card{background:linear-gradient(145deg,#fff,#f3fbf7);border:1px solid #dcefe5;border-radius:17px;padding:15px;margin:0 0 12px;box-shadow:0 4px 13px #0c51300b}
+.islamic-view .islamic-card h3{margin:0 0 11px;color:#116149;font-size:17px}
+.islamic-view .islamic-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.islamic-view .islamic-controls>*{flex:1;min-width:130px}
+.islamic-view .islamic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.islamic-view .islamic-prayer-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.islamic-view .islamic-prayer{background:#e7f6ee;border-radius:13px;padding:10px 4px;text-align:center}
+.islamic-view .islamic-prayer strong{display:block;color:#086344}.islamic-view .islamic-prayer small{display:block;color:#56736a;font-size:11px}
+.islamic-view .islamic-arabic{font-family:"Noto Naskh Arabic","Amiri",serif;font-size:25px;line-height:1.9;text-align:right;color:#143e32;direction:rtl}
+.islamic-view .islamic-ayah{border-bottom:1px solid #e6f0eb;padding:12px 0}
+.islamic-view .islamic-translation{font-size:14px;line-height:1.7;margin-top:5px;color:#405a50}
+.islamic-view .islamic-counter{font-size:46px;font-weight:800;color:#087b4b;text-align:center;padding:10px}
+.islamic-view .islamic-count-btn{display:block;margin:auto;border:0;border-radius:50%;width:112px;height:112px;background:linear-gradient(145deg,#10b981,#047857);color:white;font-size:20px;font-weight:800}
+.islamic-view .islamic-toggle-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #e7f0eb}
+.islamic-view .islamic-toggle-row input{width:22px;height:22px;accent-color:#0f8b60}
+.islamic-view .islamic-calendar-row{display:grid;grid-template-columns:42px 1fr 1fr;gap:8px;padding:8px;border-bottom:1px solid #e8f0eb;font-size:12px}
+.islamic-view .islamic-status{font-size:12px;color:#647b70;min-height:18px}
+.islamic-view .islamic-audio{width:100%;margin-top:8px}
+@media(max-width:520px){.islamic-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.islamic-view .islamic-prayer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.islamic-view .islamic-arabic{font-size:22px}.islamic-home-head{padding:19px}}
+</style>
+</head>
+<body>
+<header><div class="header-row"><div class="brand-area"><label class="profile-avatar" id="profileAvatar" for="profileImageInput" title="প্রোফাইল ছবি পরিবর্তন"><img id="profileImage" alt="Profile picture"><span id="profileInitial">অ</span><span class="avatar-edit">✎</span><input id="profileImageInput" type="file" accept="image/*" aria-label="Choose profile picture"></label><div class="brand-copy"><h1 data-i18n="appTitle">হিসাব — দুনিয়া ও আখিরাত</h1><p data-i18n="tagline">দুনিয়ার হিসাব, আখিরাতের প্রস্তুতি</p></div></div><select id="languageSelect" aria-label="Language" class="language-select"><option value="bn">বাংলা</option><option value="en">English</option></select></div></header>
+<main>
+<section class="cards lifetime-summary">
+ <div class="card summary-card income"><small data-i18n="totalIncome">সর্বমোট আয়</small><strong class="income" id="totalIncome">৳ ০</strong></div>
+ <div class="card summary-card expense"><small data-i18n="totalExpense">সর্বমোট খরচ</small><strong class="expense" id="totalExpense">৳ ০</strong></div>
+ <div class="card summary-card balance"><small data-i18n="balance">সর্বমোট ব্যালেন্স</small><strong class="balance" id="balance">৳ ০</strong></div>
+</section>
+
+<nav class="entry-nav" aria-label="হিসাবের পৃষ্ঠা">
+<button class="active" data-tab="entry"><span aria-hidden="true">＋</span><span data-i18n="newEntry">নতুন এন্ট্রি</span></button>
+<button data-tab="history"><span aria-hidden="true">▤</span><span data-i18n="history">লেনদেনের তালিকা</span></button>
+</nav>
+<nav class="main-nav" aria-label="প্রধান শর্টকাট">
+<button data-tab="home"><span class="nav-icon" aria-hidden="true">⌂</span><span data-i18n="home">হোম</span></button>
+<button data-tab="report"><span class="nav-icon" aria-hidden="true">📊</span><span data-i18n="reportBackup">রিপোর্ট ও ব্যাকআপ</span></button>
+<button data-tab="islamic"><span class="nav-icon" aria-hidden="true">🕌</span><span id="islamicNavLabel">দৈনিক কুরআন পাঠ</span></button>
+<button data-tab="settings"><span class="nav-icon" aria-hidden="true">⚙</span><span data-i18n="settings">সেটিংস</span></button>
+<button data-tab="about"><span class="nav-icon" aria-hidden="true">ⓘ</span><span data-i18n="about">পরিচিতি</span></button>
+<button data-tab="finance"><span class="nav-icon" aria-hidden="true">🏦</span><span id="financeTabLabel">অন্যান্য হিসাব</span></button>
+</nav>
+<section id="entry" class="panel">
+<h2 data-i18n="addTransaction">নতুন আয় / খরচ যোগ করুন</h2>
+<form id="entryForm">
+<div><label data-i18n="type">ধরন</label><select id="type"><option value="expense" data-i18n="expense">খরচ</option><option value="income" data-i18n="income">আয়</option></select></div>
+<div><label data-i18n="date">তারিখ (দিন-মাস-বছর)</label><input id="date" type="date" required></div>
+<div><label data-i18n="amount">পরিমাণ (টাকা)</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="যেমন ৫০০" data-i18n-placeholder="amountPlaceholder" required></div>
+<div class="wide category-field"><label data-i18n="category">ক্যাটাগরি</label><select id="category" class="category-native"></select><div id="categoryIconGrid" class="category-icon-grid" role="group" aria-label="Choose category"></div></div>
+<div id="subcategoryWrap" class="subcat-wrap"><label data-i18n="subcategory">উপ-ক্যাটাগরি</label><select id="subcategory"></select></div>
+<div id="customSubcategoryActions" class="actions" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="addCustomSubcategory">＋ আরো যোগ করুন</button><button type="button" id="editCustomSubcategory">সম্পাদনা</button><button type="button" id="deleteCustomSubcategory">মুছুন</button></div>
+<textarea id="note" rows="2" placeholder="বিবরণ / নোট (ঐচ্ছিক)" data-i18n-placeholder="notePlaceholder"></textarea>
+<button class="primary wide" type="submit" data-i18n="saveTransaction">হিসাব সংরক্ষণ করুন</button>
+</form>
+<p class="muted" id="formMsg" aria-live="polite"></p>
+</section>
+<section id="history" class="panel hidden">
+<h2 data-i18n="history">লেনদেনের তালিকা</h2>
+<div class="filters">
+<div><label data-i18n="startDate">শুরুর তারিখ</label><input id="fromDate" type="date"></div>
+<div><label data-i18n="endDate">শেষ তারিখ</label><input id="toDate" type="date"></div>
+</div>
+<div id="historyTotals" class="history-totals" aria-live="polite"><div class="history-total-card income-total"><strong data-i18n="incomeSection">আয়ের হিসাব</strong><span id="historyIncomeTotal">৳ ০</span></div><div class="history-total-card expense-total"><strong data-i18n="expenseSection">খরচের হিসাব</strong><span id="historyExpenseTotal">৳ ০</span></div><div class="history-total-card balance-total"><strong data-i18n="remaining">ব্যালেন্স</strong><span id="historyBalanceTotal">৳ ০</span></div></div><div id="transactions"></div>
+</section>
+<section id="report" class="panel hidden">
+<h2 data-i18n="reportBackup">রিপোর্ট ও ডেটা ব্যাকআপ</h2>
+<div class="report-month"><label data-i18n="reportMonth">রিপোর্টের মাস</label><input id="reportMonth" type="month"></div>
+<div class="monthly-metric"><label data-i18n="monthlyTotal">মাসের মোট হিসাব</label><div class="metric-tabs" role="group" aria-label="মাসের হিসাবের ধরন"><button type="button" class="metric-tab active" data-metric="income" data-i18n="reportIncome">আয়</button><button type="button" class="metric-tab" data-metric="expense" data-i18n="reportExpense">খরচ</button><button type="button" class="metric-tab" data-metric="balance" data-i18n="remaining">অবশিষ্ট</button></div><div id="monthSummary" class="report-summary" aria-live="polite">—</div></div>
+<div class="actions report-actions" id="backupTools">
+<button class="primary" id="csvBtn" type="button">CSV রিপোর্ট ডাউনলোড</button>
+<button class="secondary" id="excelBtn" type="button">Excel (.xls) ডাউনলোড</button>
+<button class="secondary" id="pdfBtn" type="button">PDF রিপোর্ট / Print</button>
+<button class="secondary" id="backupBtn" type="button">Backup নিন (JSON)</button>
+<button class="secondary" id="restoreBtn" type="button">Backup Restore</button>
+<input class="hidden" id="restoreFile" type="file" accept=".json,application/json">
+</div>
+<p class="muted report-note" data-i18n="backupHelp">আপনার তথ্য এই ডিভাইসের ব্রাউজার/অ্যাপের স্থানীয় স্টোরেজে থাকে। অ্যাপের ডেটা মুছে ফেললে তথ্য হারাতে পারে—তাই নিয়মিত Backup রাখুন।</p>
+<p id="reportStatus" class="muted" role="status" aria-live="polite">ফাইল ফোনের Downloads ফোল্ডারে সংরক্ষণ হবে। Restore-এর জন্য ফোন থেকে JSON Backup নির্বাচন করুন।</p>
+</section>
+
+<section id="about" class="panel hidden">
+<h2 data-i18n="about">অ্যাপ পরিচিতি</h2>
+<div class="about-card"><div class="about-logo"><img id="aboutLogoImage" alt="অ্যাপ পরিচিতির ছবি"><span id="aboutLogoFallback">৳</span></div><h3 data-i18n="appTitle">হিসাব — দুনিয়া ও আখিরাত</h3>
+<p data-i18n="aboutDescription">হিসাব — দুনিয়া ও আখিরাত একটি ব্যক্তিগত হিসাব ও ইসলামী জীবনচর্চার সহায়ক অ্যাপ। এর মাধ্যমে দৈনন্দিন আয়-ব্যয়, ব্যাংক ও অন্যান্য অ্যাকাউন্ট, ঋণ, DPS এবং সঞ্চয়ের হিসাব সংরক্ষণ, পর্যবেক্ষণ ও পরিচালনা করা যায়। আপনার আর্থিক লেনদেনের হিসাব থাকুক সুশৃঙ্খল ও নিরাপদ।</p>
+<p class="muted" data-i18n="offlineNote">আপনার হিসাব এই ডিভাইসে সংরক্ষিত থাকে এবং অফলাইনেও ব্যবহার করা যায়।</p></div></section>
+
+<section id="islamic" class="panel hidden">
+<div id="islamicHome" class="islamic-view">
+ <div class="islamic-home-head"><h2 id="islamicTitle">🕌 দৈনিক কুরআন পাঠ</h2><p id="islamicSubtitle">কুরআন, নামাজ, দোয়া, তাসবিহ ও রমজানের সব প্রয়োজনীয় ফিচার এক জায়গায়</p></div>
+ <div class="islamic-home-grid">
+  <button type="button" class="islamic-feature" data-islamic-open="quran"><span class="feature-icon">📖</span><strong data-islamic-bn="কুরআন পাঠ" data-islamic-en="Quran Reading">কুরআন পাঠ</strong><small data-islamic-bn="আরবি, বাংলা ও ইংরেজি অনুবাদ এবং তিলাওয়াত" data-islamic-en="Arabic, Bangla and English translations with recitation">আরবি, বাংলা ও ইংরেজি অনুবাদ এবং তিলাওয়াত</small></button>
+  <button type="button" class="islamic-feature" data-islamic-open="special"><span class="feature-icon">📜</span><strong data-islamic-bn="বিশেষ কিছু আয়াত" data-islamic-en="Selected Verses">বিশেষ কিছু আয়াত</strong><small data-islamic-bn="নির্বাচিত ৬টি গুরুত্বপূর্ণ আয়াত ও আয়াতসমূহের তিলাওয়াত" data-islamic-en="Six selected Quran passages with recitation">নির্বাচিত ৬টি গুরুত্বপূর্ণ আয়াত ও আয়াতসমূহের তিলাওয়াত</small></button>
+  <button type="button" class="islamic-feature" data-islamic-open="prayer"><span class="feature-icon">🕌</span><strong data-islamic-bn="নামাজের সময়" data-islamic-en="Prayer Times">নামাজের সময়</strong><small data-islamic-bn="শহর নির্বাচন, পাঁচ ওয়াক্তের সময় ও আজান অ্যালার্ম" data-islamic-en="Choose city, five daily prayer times and Adhan alerts">শহর নির্বাচন, পাঁচ ওয়াক্তের সময় ও আজান অ্যালার্ম</small></button>
+  <button type="button" class="islamic-feature" data-islamic-open="duas"><span class="feature-icon">🤲</span><strong data-islamic-bn="দোয়া ও যিকির" data-islamic-en="Duas & Dhikr">দোয়া ও যিকির</strong><small data-islamic-bn="প্রয়োজনীয় দোয়া, আরবি পাঠ ও অর্থ" data-islamic-en="Daily duas, Arabic text and meanings">প্রয়োজনীয় দোয়া, আরবি পাঠ ও অর্থ</small></button>
+  <button type="button" class="islamic-feature" data-islamic-open="tasbih"><span class="feature-icon">📿</span><strong data-islamic-bn="ডিজিটাল তাসবিহ" data-islamic-en="Digital Tasbih">ডিজিটাল তাসবিহ</strong><small data-islamic-bn="যিকির নির্বাচন, গণনা ও সংরক্ষণ" data-islamic-en="Choose dhikr, count and save your progress">যিকির নির্বাচন, গণনা ও সংরক্ষণ</small></button>
+  <button type="button" class="islamic-feature" data-islamic-open="ramadan"><span class="feature-icon">🌙</span><strong data-islamic-bn="রমজান ক্যালেন্ডার" data-islamic-en="Ramadan Calendar">রমজান ক্যালেন্ডার</strong><small data-islamic-bn="হিজরি ও ইংরেজি তারিখ, সেহরি ও ইফতার" data-islamic-en="Hijri and Gregorian dates, Suhoor and Iftar">হিজরি ও ইংরেজি তারিখ, সেহরি ও ইফতার</small></button>
+  <button type="button" class="islamic-feature" data-islamic-open="alerts"><span class="feature-icon">🔔</span><strong data-islamic-bn="সাউন্ড ও অ্যালার্ম" data-islamic-en="Sound & Alerts">সাউন্ড ও অ্যালার্ম</strong><small data-islamic-bn="আজান, ইফতার ও সেহরির পাখির ডাকের সুইচ" data-islamic-en="Separate switches for Adhan, Iftar and birdsong">আজান, ইফতার ও সেহরির পাখির ডাকের সুইচ</small></button>
+ </div>
+ <div class="islamic-home-shortcut">📍 <b>বর্তমান শহর:</b> <span id="islamicHomeCity">ঢাকা, বাংলাদেশ</span> <button type="button" data-islamic-open="prayer">শহর পরিবর্তন</button></div>
+</div>
+<div id="islamicView-quran" class="islamic-view hidden"><div class="islamic-view-head"><button class="islamic-back" data-islamic-back type="button">← ফিরে যান</button><h2>📖 কুরআন পাঠ</h2></div>
+<div class="islamic-card"><h3 id="islamicQuranTitle">সম্পূর্ণ কুরআন — ১১৪টি সূরা</h3><div class="islamic-controls"><select id="islamicSurah"><option value="1">সূরা আল-ফাতিহা</option></select><select id="islamicReciter"><option value="ar.alafasy">Mishary Rashid Alafasy</option></select></div><div class="islamic-status" id="islamicQuranStatus">কুরআনের তথ্য লোড হচ্ছে…</div><audio class="islamic-audio" id="islamicAudio" controls preload="none"></audio><div id="islamicAyahs"></div></div></div>
+<div id="islamicView-special" class="islamic-view hidden"><div class="islamic-view-head"><button class="islamic-back" data-islamic-back type="button">← ফিরে যান</button><h2>📜 বিশেষ কিছু আয়াত</h2></div><div class="islamic-card special-library-card"><div class="special-intro"><span class="special-kicker">QURAN COLLECTION</span><h3>বিশেষ আয়াত</h3><p>যে কোনো একটি কার্ড নির্বাচন করে আরবি পাঠ, বাংলা অর্থ ও তিলাওয়াত শুনুন।</p></div><div class="special-tiles" id="specialReadingOptions"><button type="button" class="special-tile" data-special-reading="kursi"><span class="special-tile-icon">✨</span><strong>আয়াতুল কুরসি</strong><small>সূরা আল-বাকারা • আয়াত ২৫৫</small><span class="special-tile-desc">মহান আল্লাহর ক্ষমতা ও মহিমার অনন্য আয়াত</span><span class="special-open">পাঠ খুলুন <b>↗</b></span></button><button type="button" class="special-tile" data-special-reading="hashr"><span class="special-tile-icon">🌙</span><strong>সূরা হাশরের শেষ ৩ আয়াত</strong><small>সূরা আল-হাশর • আয়াত ২২–২৪</small><span class="special-tile-desc">আল্লাহর সুন্দর নাম ও গুণাবলির বর্ণনা</span><span class="special-open">পাঠ খুলুন <b>↗</b></span></button><button type="button" class="special-tile" data-special-reading="waqiah"><span class="special-tile-icon">🌿</span><strong>সূরা ওয়াকিয়ার প্রথম ১০ আয়াত</strong><small>সূরা আল-ওয়াকিয়া • আয়াত ১–১০</small><span class="special-tile-desc">কিয়ামত ও মানুষের পরিণতি সম্পর্কে স্মরণ</span><span class="special-open">পাঠ খুলুন <b>↗</b></span></button><button type="button" class="special-tile" data-special-reading="baqarah"><span class="special-tile-icon">📖</span><strong>সূরা বাকারার ১৫২–১৫৭</strong><small>সূরা আল-বাকারা • ৬টি আয়াত</small><span class="special-tile-desc">আল্লাহর স্মরণ, কৃতজ্ঞতা, ধৈর্য ও সুসংবাদ</span><span class="special-open">পাঠ খুলুন <b>↗</b></span></button><button type="button" class="special-tile" data-special-reading="ahzab"><span class="special-tile-icon">🤲</span><strong>সূরা আহযাবের ৩৫ নম্বর আয়াত</strong><small>সূরা আল-আহযাব • আয়াত ৩৫</small><span class="special-tile-desc">মুমিন নারী ও পুরুষের গুণাবলির বর্ণনা</span><span class="special-open">পাঠ খুলুন <b>↗</b></span></button><button type="button" class="special-tile" data-special-reading="yasin"><span class="special-tile-icon">🕊️</span><strong>সূরা ইয়াসিনের ১–১২ আয়াত</strong><small>সূরা ইয়াসিন • ১২টি আয়াত</small><span class="special-tile-desc">কুরআন, রিসালাত ও পুনরুত্থানের স্মরণ</span><span class="special-open">পাঠ খুলুন <b>↗</b></span></button></div><div id="specialReadingDetail" class="special-detail hidden"><div class="special-detail-head"><button type="button" id="specialBackToCards" class="islamic-back">← সবগুলো আয়াতে ফিরে যান</button><span class="special-detail-label">বিশেষ কুরআন পাঠ</span></div><div class="islamic-controls"><label>তিলাওয়াতকারী নির্বাচন<select id="specialReadingReciter"><option value="ar.alafasy">Mishary Rashid Alafasy</option><option value="ar.abdurrahmaansudais">Abdur Rahman Al-Sudais</option><option value="ar.mahermuaiqly">Maher Al-Muaiqly</option></select></label></div><div class="islamic-status" id="specialReadingStatus" aria-live="polite">আরবি পাঠ ও বাংলা অর্থ লোড হচ্ছে…</div><div id="specialReadingOutput"></div><audio class="islamic-audio" id="specialReadingAudio" controls preload="none"></audio><div id="specialReadingAudioEmbed" class="special-audio-embed hidden"></div></div></div></div>
+<div id="islamicView-prayer" class="islamic-view hidden"><div class="islamic-view-head"><button class="islamic-back" data-islamic-back type="button">← ফিরে যান</button><h2>🕌 নামাজের সময়</h2></div>
+<div class="islamic-card"><h3 id="islamicLocationTitle">📍 শহর ও নামাজের সময়</h3><div class="islamic-controls"><input id="islamicCity" value="Dhaka" list="islamicCityOptions" placeholder="City / শহরের নাম"><datalist id="islamicCityOptions"><option value="Dhaka"><option value="Chattogram"><option value="Rajshahi"><option value="Khulna"><option value="Barishal"><option value="Sylhet"><option value="Rangpur"><option value="Mymensingh"><option value="Cumilla"><option value="Narayanganj"><option value="Gazipur"><option value="Jashore"><option value="Bogura"><option value="Dinajpur"><option value="Cox Bazar"><option value="Noakhali"><option value="Pabna"><option value="Tangail"><option value="Faridpur"><option value="Kushtia"><option value="Brahmanbaria"><option value="Feni"><option value="Chandpur"><option value="Lakshmipur"><option value="Narsingdi"><option value="Manikganj"><option value="Munshiganj"><option value="Gopalganj"><option value="Madaripur"><option value="Shariatpur"><option value="Rajbari"><option value="Jamalpur"><option value="Sherpur"><option value="Netrokona"><option value="Kishoreganj"><option value="Sunamganj"><option value="Habiganj"><option value="Moulvibazar"><option value="Patuakhali"><option value="Bhola"><option value="Barguna"><option value="Pirojpur"><option value="Jhalokati"><option value="Satkhira"><option value="Bagerhat"><option value="Chuadanga"><option value="Meherpur"><option value="Jhenaidah"><option value="Magura"><option value="Narail"><option value="Sirajganj"><option value="Natore"><option value="Naogaon"><option value="Joypurhat"><option value="Chapainawabganj"><option value="Thakurgaon"><option value="Panchagarh"><option value="Nilphamari"><option value="Lalmonirhat"><option value="Kurigram"><option value="Gaibandha"><option value="Rangamati"><option value="Bandarban"><option value="Khagrachhari"></datalist><button class="primary" id="islamicCitySave" type="button">সময় আপডেট</button></div><div class="islamic-status" id="islamicPrayerDate"></div><div class="islamic-prayer-grid" id="islamicPrayerGrid"></div><p class="muted" id="islamicSunTimes"></p></div></div>
+<div id="islamicView-duas" class="islamic-view hidden"><div class="islamic-view-head"><button class="islamic-back" data-islamic-back type="button">← ফিরে যান</button><h2>🤲 দোয়া ও যিকির</h2></div>
+<div class="islamic-card"><h3 id="islamicDuaTitle">দোয়া ও যিকির</h3><div id="islamicDuaList"></div></div></div>
+<div id="islamicView-tasbih" class="islamic-view hidden"><div class="islamic-view-head"><button class="islamic-back" data-islamic-back type="button">← ফিরে যান</button><h2>📿 ডিজিটাল তাসবিহ</h2></div>
+<div class="islamic-card"><h3 id="islamicTasbihTitle">ডিজিটাল তাসবিহ</h3><select id="islamicDhikr"><option value="subhanallah">سُبْحَانَ اللَّهِ — সুবহানাল্লাহ</option><option value="alhamdulillah">الْحَمْدُ لِلَّهِ — আলহামদুলিল্লাহ</option><option value="allahuakbar">اللَّهُ أَكْبَرُ — আল্লাহু আকবার</option><option value="astaghfirullah">أَسْتَغْفِرُ اللَّهَ — আস্তাগফিরুল্লাহ</option><option value="la_ilaha_illallah">لَا إِلَٰهَ إِلَّا اللَّهُ — লা ইলাহা ইল্লাল্লাহ</option><option value="subhanallahi_wabihamdihi">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ — সুবহানাল্লাহি ওয়া বিহামদিহি</option><option value="subhanallahil_azim">سُبْحَانَ اللَّهِ الْعَظِيمِ — সুবহানাল্লাহিল আযিম</option><option value="la_hawla">لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ — লা হাওলা ওয়া লা কুওয়াতা ইল্লা বিল্লাহ</option><option value="hasbunallah">حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ — হাসবুনাল্লাহু ওয়া নি’মাল ওয়াকিল</option><option value="astaghfirullah_tubu">أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ — আস্তাগফিরুল্লাহ ওয়া আতুবু ইলাইহি</option><option value="salat_muhammad">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ — আল্লাহুম্মা সাল্লি আলা মুহাম্মাদ</option><option value="barik_muhammad">اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ — আল্লাহুম্মা বারিক আলা মুহাম্মাদ</option><option value="subhanallah_alhamdulillah">سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ — সুবহানাল্লাহি ওয়াল হামদুলিল্লাহ</option><option value="dua_yunus">لَا إِلَٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ — লা ইলাহা ইল্লা আনতা সুবহানাকা ইন্নি কুনতু মিনাজ জালিমিন</option><option value="ya_hayyu">يَا حَيُّ يَا قَيُّومُ — ইয়া হাইয়্যু ইয়া কাইয়্যুম</option><option value="ya_rahman">يَا رَحْمَٰنُ يَا رَحِيمُ — ইয়া রাহমানু ইয়া রাহিম</option><option value="rabbighfirli">رَبِّ اغْفِرْ لِي — রাব্বিগফিরলি</option><option value="allahummaghfirli">اللَّهُمَّ اغْفِرْ لِي — আল্লাহুম্মাগফিরলি</option><option value="rabbizidni">رَبِّ زِدْنِي عِلْمًا — রাব্বি যিদনি ইলমা</option><option value="afuwun">اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي — আল্লাহুম্মা ইন্নাকা আফুউন তুহিব্বুল আফওয়া ফাফু আন্নি</option></select><div class="islamic-counter" id="islamicCount">০</div><button type="button" class="islamic-count-btn" id="islamicCountBtn">গণনা</button><div class="islamic-controls"><button type="button" class="secondary" id="islamicCountReset">রিসেট</button></div></div></div>
+<div id="islamicView-ramadan" class="islamic-view hidden"><div class="islamic-view-head"><button class="islamic-back" data-islamic-back type="button">← ফিরে যান</button><h2>🌙 রমজান ক্যালেন্ডার</h2></div>
+<div class="islamic-card"><h3 id="islamicRamadanTitle">রমজান ক্যালেন্ডার ও সেহরি-ইফতার</h3><div class="islamic-controls"><select id="islamicRamadanDivision"><option value="Dhaka">ঢাকা বিভাগ</option><option value="Chittagong">চট্টগ্রাম বিভাগ</option><option value="Rajshahi">রাজশাহী বিভাগ</option><option value="Khulna">খুলনা বিভাগ</option><option value="Barisal">বরিশাল বিভাগ</option><option value="Sylhet">সিলেট বিভাগ</option><option value="Rangpur">রংপুর বিভাগ</option><option value="Mymensingh">ময়মনসিংহ বিভাগ</option></select><select id="islamicRamadanMonth"><option value="2027-02">ফেব্রুয়ারি ২০২৭</option><option value="2027-03">মার্চ ২০২৭</option></select><label>রমজানের প্রথম দিন (চাঁদ দেখার পর পরিবর্তন করা যাবে)<input type="date" id="islamicRamadanStart" value="2027-02-09"></label><button class="primary" type="button" id="islamicRamadanLoad">ক্যালেন্ডার দেখুন</button></div><div class="islamic-status" id="islamicRamadanStatus"></div><div id="islamicRamadanCalendar"></div></div></div>
+<div id="islamicView-alerts" class="islamic-view hidden"><div class="islamic-view-head"><button class="islamic-back" data-islamic-back type="button">← ফিরে যান</button><h2>🔔 সাউন্ড ও অ্যালার্ম</h2></div>
+<div class="islamic-card"><h3 id="islamicAlertTitle">সাউন্ড ও অ্যালার্ম সেটিংস</h3><div class="islamic-toggle-row"><span id="islamicPrayerAlertLabel">নামাজের সময় সাউন্ড</span><input type="checkbox" id="islamicPrayerAlert"></div><div class="islamic-toggle-row"><span id="islamicIftarAlertLabel">ইফতারের সময় সাউন্ড</span><input type="checkbox" id="islamicIftarAlert"></div><div class="islamic-toggle-row"><span id="islamicSehriAlertLabel">সেহরির শেষে সাউন্ড</span><input type="checkbox" id="islamicSehriAlert"></div><div class="islamic-controls"><label>সব অ্যালার্মের জন্য একই রিংটোন<select id="islamicCommonTone"><option value="azan1">আজান ১</option><option value="azan2">আজান ২ (বর্তমান ফজরের আজান)</option><option value="azan3">আজান ৩</option><option value="azan4">আজান ৪</option><option value="general">সাধারণ রিংটোন</option></select></label><button type="button" class="secondary" data-preview-tone="islamicCommonTone">শুনুন</button></div><button type="button" class="secondary" id="islamicExactAlarmAccess">Android অ্যালার্ম অনুমতি দিন</button><p class="islamic-status" id="islamicAlertStatus">আসল অডিও নির্বাচন করে শুনে নিতে পারবেন।</p></div></div>
+</section>
+<section id="settings" class="panel hidden">
+<h2 data-i18n="settings">সেটিংস</h2>
+<div class="settings-card">
+<label for="settingsLanguageSelect" data-i18n="language">ভাষা</label>
+<select id="settingsLanguageSelect" class="language-select"><option value="bn">বাংলা</option><option value="en">English</option></select>
+<button type="button" class="secondary" id="settingsProfileButton" data-i18n="changeProfilePicture">প্রোফাইল ছবি পরিবর্তন</button>
+<p class="muted" data-i18n="settingsHelp">এখান থেকে অ্যাপের ভাষা ও প্রোফাইল ছবি পরিবর্তন করতে পারবেন।</p>
+</div>
+</section>
+
+<section id="finance" class="panel hidden">
+ <h2>অন্যান্য হিসাব</h2>
+ <p class="muted">বাংলাদেশি টাকা (৳ BDT) অনুযায়ী ব্যাংক, bKash, Nagad, ঋণ ও DPS/Fixed Deposit-এর হিসাব। এটি ম্যানুয়াল হিসাব ব্যবস্থা; কোনো ব্যাংক বা MFS-এর সঙ্গে সরাসরি সংযুক্ত নয়।</p>
+ <div id="financeSummary" class="finance-summary"></div>
+ <h3 data-finance-key="accounts">Accounts</h3>
+ <form id="accountForm">
+  <div><label>Account type</label><select id="accountType"><option value="cash">Cash</option><option value="bank">Bank</option><option value="bkash">bKash</option><option value="nagad">Nagad</option></select></div>
+  <div><label>Account name</label><input id="accountName" required placeholder="e.g. Salary Account"></div>
+  <div><label>Branch Name (optional)</label><input id="accountBranch" placeholder="Branch"></div>
+  <div><label>Account No. / Identifier</label><input id="accountNumber" placeholder="Account number / nickname"></div>
+  <div><label>Opening balance (BDT)</label><input id="accountOpening" type="number" min="0" step="0.01" value="0" required></div>
+  <button class="primary wide" type="submit">Add Account</button>
+ </form>
+ <div id="accountList"></div>
+ <hr>
+ <h3 data-finance-key="transactions">Deposit, Withdrawal & Transfer</h3>
+ <form id="movementForm">
+  <div><label>Action</label><select id="movementType"><option value="deposit">Deposit / Cash In</option><option value="withdrawal">Withdrawal</option><option value="transfer">Account Transfer</option><option value="send_money">Send Money</option><option value="cash_out">Cash Out</option></select></div>
+  <div><label>Amount (BDT)</label><input id="movementAmount" type="number" min="0.01" step="0.01" required></div>
+  <div><label>Charge / Fee (BDT)</label><input id="movementCharge" type="number" min="0" step="0.01" value="0"></div>
+  <div><label>From / Account</label><select id="movementFrom" required></select></div>
+  <div id="movementToWrap" class="hidden"><label>To Account</label><select id="movementTo"></select></div>
+  <div><label>Transaction ID (optional)</label><input id="movementReference" placeholder="Txn ID / reference"></div>
+  <div><label>Date</label><input id="movementDate" type="date" required></div>
+  <textarea id="movementNote" rows="2" placeholder="Note / reference (optional)"></textarea>
+  <button class="primary wide" type="submit">Save Account Transaction</button>
+ </form>
+ <div id="movementList"></div>
+ <hr>
+ <h3 data-finance-key="loans">Loans</h3>
+ <form id="loanForm">
+  <div><label>Loan provider / person</label><input id="loanLender" required></div>
+  <div><label>Loan purpose</label><input id="loanPurpose" required placeholder="e.g. Home, education, emergency"></div>
+  <div><label>Principal (BDT)</label><input id="loanPrincipal" type="number" min="0.01" step="0.01" required></div>
+  <div><label>Date received</label><input id="loanDate" type="date" required></div>
+  <div><label>Interest rate (% per year, optional)</label><input id="loanRate" type="number" min="0" step="0.01" value="0"></div>
+  <div><label>Note (optional)</label><input id="loanNote"></div>
+  <div class="wide"><label>Loan credited to account</label><select id="loanAccount" required></select></div>
+  <button class="primary wide" type="submit">Record Loan Received</button>
+ </form>
+ <div id="loanList"></div>
+ <h3 class="finance-section-title">Loan Utilization / Given to Someone</h3><form id="loanUseForm"><div><label>Loan</label><select id="loanUseLoan" required></select></div><div><label>Amount used / given (BDT)</label><input id="loanUseAmount" type="number" min="0.01" step="0.01" required></div><div><label>Purpose / Given to</label><input id="loanUsePurpose" required></div><div><label>Date</label><input id="loanUseDate" type="date" required></div><div><label>Paid from account</label><select id="loanUseAccount" required></select></div><button class="primary wide" type="submit">Save Loan Utilization</button></form><div id="loanUseList"></div>
+ <form id="repaymentForm" class="hidden">
+  <h3 class="wide">Record Loan Repayment</h3>
+  <div><label>Loan</label><select id="repaymentLoan" required></select></div>
+  <div><label>Principal repaid (BDT)</label><input id="repaymentPrincipal" type="number" min="0" step="0.01" value="0" required></div>
+  <div><label>Interest / charge paid (BDT)</label><input id="repaymentInterest" type="number" min="0" step="0.01" value="0" required></div>
+  <div><label>Payment date</label><input id="repaymentDate" type="date" required></div>
+  <div><label>Paid from account</label><select id="repaymentAccount" required></select></div>
+  <button class="primary wide" type="submit">Save Repayment</button>
+ </form>
+ <div id="repaymentList"></div>
+ <hr>
+ <h3 class="finance-section-title" data-finance-key="dpsTitle">DPS / Fixed Deposit Management</h3>
+ <form id="dpsForm">
+  <div><label>Bank / Financial Institution</label><input id="dpsInstitution" required></div>
+  <div><label>Deposit Type</label><select id="dpsType"><option value="DPS">DPS</option><option value="Fixed Deposit">Fixed Deposit</option></select></div>
+  <div><label>Installment Frequency</label><select id="dpsFrequency"><option value="Monthly">Monthly</option><option value="Yearly">Yearly</option><option value="One-time">One-time</option></select></div>
+  <div><label>Deposit Amount (BDT)</label><input id="dpsAmount" type="number" min="0.01" step="0.01" required></div>
+  <div><label>Term (months)</label><input id="dpsTerm" type="number" min="1" step="1" value="12" required></div>
+  <div><label>Profit / Interest rate (% yearly, optional)</label><input id="dpsRate" type="number" min="0" step="0.01" value="0"></div>
+  <div><label>Start Date</label><input id="dpsStartDate" type="date" required></div>
+  <div><label>Maturity Date (optional)</label><input id="dpsMaturityDate" type="date"></div>
+  <div><label>Pay from Account</label><select id="dpsAccount" required></select></div>
+  <div><label>Remarks / Note</label><input id="dpsNote"></div>
+  <button class="primary wide" type="submit">Save DPS / Fixed Deposit</button>
+ </form>
+ <div id="dpsList"></div>
+ <hr>
+ <h3 data-finance-key="emi">EMI Schedule</h3>
+ <form id="emiPlanForm" class="hidden">
+  <div><label>Loan</label><select id="emiLoan" required></select></div>
+  <div><label>Installment amount (BDT)</label><input id="emiAmount" type="number" min="0.01" step="0.01" required></div>
+  <div><label>Number of installments</label><input id="emiCount" type="number" min="1" max="600" step="1" required></div>
+  <div><label>First due date</label><input id="emiFirstDate" type="date" required></div>
+  <button class="primary wide" type="submit">Create EMI Schedule</button>
+ </form>
+ <div id="emiPlanList"></div>
+ <p id="emiReminderStatus" class="muted" role="status"></p>
+ <form id="emiPaymentForm" class="hidden">
+  <h3 class="wide">Record EMI Payment</h3>
+  <div><label>EMI plan</label><select id="emiPaymentPlan" required></select></div>
+  <div><label>Payment account</label><select id="emiPaymentAccount" required></select></div>
+  <div><label>Payment date</label><input id="emiPaymentDate" type="date" required></div>
+  <button class="primary wide" type="submit">Pay Next EMI Installment</button>
+ </form>
+ <div id="emiPaymentList"></div>
+</section>
+
+<div id="editModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+ <div class="modal-card">
+  <h2 id="editTitle" data-i18n="editTransaction">লেনদেন সম্পাদনা</h2>
+  <form id="editForm">
+   <div><label data-i18n="type">ধরন</label><select id="editType"><option value="expense" data-i18n="expense">খরচ</option><option value="income" data-i18n="income">আয়</option></select></div>
+   <div><label data-i18n="date">তারিখ (দিন-মাস-বছর)</label><input id="editDate" type="date" required></div>
+   <div><label data-i18n="amount">পরিমাণ (টাকা)</label><input id="editAmount" type="number" min="0.01" step="0.01" required></div>
+   <div class="wide category-field"><label data-i18n="category">ক্যাটাগরি</label><select id="editCategory" class="category-native"></select><div id="editCategoryIconGrid" class="category-icon-grid" role="group" aria-label="Choose category"></div></div>
+   <div id="editSubcategoryWrap" class="subcat-wrap"><label data-i18n="subcategory">উপ-ক্যাটাগরি</label><select id="editSubcategory"></select></div>
+   <textarea id="editNote" rows="2" placeholder="বিবরণ / নোট (ঐচ্ছিক)" data-i18n-placeholder="notePlaceholder"></textarea>
+   <div class="modal-actions wide"><button class="primary" type="submit" data-i18n="saveChanges">পরিবর্তন সংরক্ষণ</button><button class="secondary" type="button" id="cancelEdit" data-i18n="cancel">বাতিল</button></div>
+  </form>
+ </div>
+</div>
+<div id="deleteModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+ <div class="modal-card"><h2 data-i18n="deleteConfirmTitle">হিসাব মুছে ফেলবেন?</h2><p data-i18n="deleteConfirmText">এই লেনদেনটি স্থায়ীভাবে মুছে যাবে।</p>
+ <div class="modal-actions"><button class="danger" id="confirmDelete" data-i18n="yesDelete">হ্যাঁ, মুছুন</button><button class="secondary" id="cancelDelete" data-i18n="cancel">বাতিল</button></div></div>
+</div>
+
+
+<div id="customSubcategoryModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="customSubcategoryModalTitle">
+ <div class="modal-card custom-subcategory-modal">
+  <div class="custom-modal-heading"><span class="custom-modal-icon" id="customSubcategoryModalIcon">＋</span><h2 id="customSubcategoryModalTitle">নতুন উপ-ক্যাটাগরি যোগ করুন</h2><button type="button" class="custom-modal-close" id="customSubcategoryModalClose" aria-label="Close">×</button></div>
+  <div id="customSubcategoryInputArea"><label id="customSubcategoryModalLabel" for="customSubcategoryModalInput">ক্যাটাগরির নাম লিখুন:</label><input id="customSubcategoryModalInput" type="text" maxlength="60" autocomplete="off"></div>
+  <p id="customSubcategoryModalMessage" class="custom-modal-message hidden"></p>
+  <div class="modal-actions"><button type="button" id="customSubcategoryModalCancel" class="custom-modal-cancel">বাতিল</button><button type="button" id="customSubcategoryModalSave" class="custom-modal-save">সংরক্ষণ</button></div>
+ </div>
+</div>
+
+<footer data-i18n="footer">হিসাব — দুনিয়া ও আখিরাত • দুনিয়ার হিসাব, আখিরাতের প্রস্তুতি</footer>
+</main>
+<script>
+const LANG_KEY='amarHisab_language';
+const $=id=>document.getElementById(id);
+const translations={
+ bn:{home:'হোম',settings:'সেটিংস',language:'ভাষা',changeProfilePicture:'প্রোফাইল ছবি পরিবর্তন',settingsHelp:'এখান থেকে অ্যাপের ভাষা ও প্রোফাইল ছবি পরিবর্তন করতে পারবেন।',appTitle:'হিসাব — দুনিয়া ও আখিরাত',tagline:'দুনিয়ার হিসাব, আখিরাতের প্রস্তুতি',totalIncome:'সর্বমোট আয়',totalExpense:'সর্বমোট খরচ',balance:'সর্বমোট ব্যালেন্স',newEntry:'নতুন এন্ট্রি',history:'লেনদেনের তালিকা',reportBackup:'রিপোর্ট ও ব্যাকআপ',report:'রিপোর্ট',backup:'ব্যাকআপ',about:'অ্যাপ পরিচিতি',aboutDescription:'দৈনন্দিন আয়-ব্যয়ের সহজ ও ব্যক্তিগত হিসাব রাখার অ্যাপ।',offlineNote:'আপনার হিসাব এই ডিভাইসে সংরক্ষিত থাকে এবং অফলাইনেও ব্যবহার করা যায়.',addTransaction:'নতুন আয় / খরচ যোগ করুন',type:'ধরন',expense:'খরচ',income:'আয়',date:'তারিখ (দিন-মাস-বছর)',amount:'পরিমাণ (টাকা)',category:'ক্যাটাগরি',amountPlaceholder:'যেমন ৫০০',notePlaceholder:'বিবরণ / নোট (ঐচ্ছিক)',saveTransaction:'হিসাব সংরক্ষণ করুন',startDate:'শুরুর তারিখ',endDate:'শেষ তারিখ',reportMonth:'রিপোর্টের মাস',monthlyTotal:'চলতি মাসের মোট হিসাব',subcategory:'উপ-ক্যাটাগরি',incomeSection:'আয়ের হিসাব',expenseSection:'খরচের হিসাব',total:'মোট',profilePicture:'প্রোফাইল ছবি',downloadCsv:'CSV রিপোর্ট ডাউনলোড',takeBackup:'Backup নিন',restoreBackup:'Backup Restore',backupHelp:'আপনার তথ্য এই ডিভাইসের ব্রাউজার/অ্যাপের স্থানীয় স্টোরেজে থাকে। অ্যাপের ডেটা মুছে ফেললে তথ্য হারাতে পারে—তাই নিয়মিত Backup রাখুন।',footer:'হিসাব — দুনিয়া ও আখিরাত • ব্যক্তিগত ব্যবহারের জন্য • ইন্টারনেট ছাড়াই কাজ করে',editTransaction:'লেনদেন সম্পাদনা',saveChanges:'পরিবর্তন সংরক্ষণ',cancel:'বাতিল',deleteConfirmTitle:'হিসাব মুছে ফেলবেন?',deleteConfirmText:'এই লেনদেনটি স্থায়ীভাবে মুছে যাবে।',yesDelete:'হ্যাঁ, মুছুন',noTransactions:'এখনো কোনো লেনদেন যোগ করা হয়নি।',noNote:'কোনো নোট নেই',saved:'হিসাব সংরক্ষণ হয়েছে।',deletePrompt:'এই হিসাবটি মুছে ফেলবেন?',validAmount:'সঠিক পরিমাণ লিখুন।',reportIncome:'আয়',reportExpense:'খরচ',remaining:'অবশিষ্ট',backupMerge:'বর্তমান হিসাবের সঙ্গে Backup-এর হিসাব যোগ করবেন?',backupDone:'Backup Restore সম্পন্ন হয়েছে।',invalidBackup:'এই Backup ফাইলটি সঠিক নয়।'},
+ en:{home:'Home',settings:'Settings',language:'Language',changeProfilePicture:'Change Profile Picture',settingsHelp:'Change the app language and profile picture here.',appTitle:'Hisab – Duniya & Akhirat',tagline:'Manage worldly affairs, prepare for the Hereafter',totalIncome:'Lifetime Income',totalExpense:'Lifetime Expense',balance:'Lifetime Balance',newEntry:'New Entry',history:'Transactions',reportBackup:'Reports & Backup',report:'Report',backup:'Backup',about:'About',aboutDescription:'Hisab – Duniya & Akhirat is a personal finance and Islamic lifestyle companion. It helps you record, monitor, and manage daily income and expenses, bank and other accounts, loans, DPS, and savings. Keep your financial transactions organized and secure.',offlineNote:'Your records are stored on this device and the app can be used offline.',addTransaction:'Add Income / Expense',type:'Type',expense:'Expense',income:'Income',date:'Date (DD-MM-YYYY)',amount:'Amount (BDT)',category:'Category',amountPlaceholder:'e.g. 500',notePlaceholder:'Description / note (optional)',saveTransaction:'Save Transaction',startDate:'Start Date',endDate:'End Date',reportMonth:'Report Month',monthlyTotal:'Current Month Summary',subcategory:'Subcategory',incomeSection:'Income',expenseSection:'Expenses',total:'Total',profilePicture:'Profile picture',downloadCsv:'Download CSV Report',takeBackup:'Backup',restoreBackup:'Restore Backup',backupHelp:'Keep a regular JSON backup. The same backup can be restored in Android APK, Windows Desktop, or iOS PWA.',footer:'Hisab – Duniya & Akhirat • For personal use • Works without internet',editTransaction:'Edit Transaction',saveChanges:'Save Changes',cancel:'Cancel',deleteConfirmTitle:'Delete this transaction?',deleteConfirmText:'This transaction will be permanently deleted.',yesDelete:'Yes, Delete',noTransactions:'No transactions have been added yet.',noNote:'No note',saved:'Transaction saved.',deletePrompt:'Delete this transaction?',validAmount:'Please enter a valid amount.',reportIncome:'Income',reportExpense:'Expense',remaining:'Balance',backupMerge:'Merge backup transactions with your current records?',backupDone:'Backup restored successfully.',invalidBackup:'This backup file is invalid.'}
+};
+let currentLang=localStorage.getItem(LANG_KEY)||'bn';
+const financeTranslations={
+ bn:{
+  tab:'অন্যান্য হিসাব',title:'অন্যান্য হিসাব',intro:'বাংলাদেশি টাকা (৳ BDT) অনুযায়ী ব্যাংক, বিকাশ, নগদ, ঋণ ও DPS/মেয়াদি আমানতের হিসাব। এটি ম্যানুয়াল হিসাব ব্যবস্থা; কোনো ব্যাংক বা মোবাইল আর্থিক সেবার সঙ্গে সরাসরি সংযুক্ত নয়।',
+  accounts:'অ্যাকাউন্টসমূহ',accountType:'অ্যাকাউন্টের ধরন',bankName:'ব্যাংকের নাম',cash:'নগদ',bank:'ব্যাংক',bkash:'বিকাশ',nagad:'নগদ (Nagad)',accountName:'অ্যাকাউন্টের নাম',accountNamePh:'যেমন: বেতন অ্যাকাউন্ট',branch:'শাখার নাম (ঐচ্ছিক)',branchPh:'শাখার নাম',accountNo:'অ্যাকাউন্ট নম্বর / পরিচিতি',accountNoPh:'অ্যাকাউন্ট নম্বর / সংক্ষিপ্ত নাম',opening:'প্রারম্ভিক জমা (টাকা)',addAccount:'অ্যাকাউন্ট যোগ করুন',
+  transactions:'জমা, উত্তোলন ও স্থানান্তর',action:'লেনদেনের ধরন',deposit:'জমা / ক্যাশ ইন',withdraw:'উত্তোলন',transfer:'অ্যাকাউন্টে স্থানান্তর',send:'সেন্ড মানি',cashout:'ক্যাশ আউট',amount:'পরিমাণ (টাকা)',charge:'চার্জ / ফি (টাকা)',from:'যে অ্যাকাউন্ট থেকে',to:'যে অ্যাকাউন্টে',txn:'লেনদেন নম্বর (ঐচ্ছিক)',txnPh:'Txn ID / রেফারেন্স',date:'তারিখ',notePh:'মন্তব্য / রেফারেন্স (ঐচ্ছিক)',saveTxn:'লেনদেন সংরক্ষণ করুন',
+  loans:'ঋণের হিসাব',provider:'ঋণদাতা / প্রতিষ্ঠানের নাম',purpose:'ঋণের উদ্দেশ্য',purposePh:'যেমন: বাড়ি, শিক্ষা, জরুরি প্রয়োজন',principal:'ঋণের মূল টাকা (টাকা)',received:'ঋণ গ্রহণের তারিখ',rate:'বার্ষিক সুদের হার (%) (ঐচ্ছিক)',note:'মন্তব্য (ঐচ্ছিক)',credited:'যে অ্যাকাউন্টে ঋণের টাকা জমা হয়েছে',recordLoan:'ঋণ গ্রহণের তথ্য সংরক্ষণ',repay:'ঋণ পরিশোধের তথ্য',loan:'ঋণ',principalPaid:'মূল টাকা পরিশোধ (টাকা)',interestPaid:'সুদ / চার্জ পরিশোধ (টাকা)',payDate:'পরিশোধের তারিখ',paidFrom:'যে অ্যাকাউন্ট থেকে পরিশোধ',saveRepay:'পরিশোধ সংরক্ষণ করুন',
+  dpsTitle:'DPS / মেয়াদি আমানত ব্যবস্থাপনা',institution:'ব্যাংক / আর্থিক প্রতিষ্ঠানের নাম',depositType:'আমানতের ধরন',dps:'DPS',fd:'মেয়াদি আমানত (FDR)',frequency:'কিস্তির সময়কাল',monthly:'মাসিক',yearly:'বার্ষিক',once:'এককালীন',depositAmount:'আমানতের পরিমাণ (টাকা)',term:'মেয়াদ (মাস)',profitRate:'বার্ষিক মুনাফা / সুদের হার (%)',start:'শুরুর তারিখ',maturity:'মেয়াদপূর্তির তারিখ (ঐচ্ছিক)',payFrom:'যে অ্যাকাউন্ট থেকে জমা হবে',remarks:'মন্তব্য / বিবরণ',saveDps:'DPS / মেয়াদি আমানত সংরক্ষণ',
+  emi:'EMI / কিস্তির সময়সূচি',emiAmount:'প্রতি কিস্তির পরিমাণ (টাকা)',emiCount:'কিস্তির সংখ্যা',firstDue:'প্রথম কিস্তির তারিখ',createEmi:'কিস্তির সময়সূচি তৈরি করুন',emiPayment:'EMI কিস্তি পরিশোধের তথ্য',emiPlan:'EMI পরিকল্পনা',paymentAccount:'পরিশোধের অ্যাকাউন্ট',paymentDate:'পরিশোধের তারিখ',payNext:'পরবর্তী কিস্তি পরিশোধ করুন',
+  available:'মোট ব্যবহারযোগ্য টাকা',outstanding:'ঋণের বকেয়া',noAccounts:'এখনো কোনো অ্যাকাউন্ট যোগ করা হয়নি।',noMoves:'এখনো কোনো লেনদেন নেই।',noLoans:'এখনো কোনো ঋণের তথ্য নেই।',noDps:'এখনো কোনো DPS / মেয়াদি আমানত নেই।',noEmi:'এখনো কোনো কিস্তির সময়সূচি তৈরি করা হয়নি।',edit:'সম্পাদনা',delete:'মুছুন',due:'পরিশোধযোগ্য',paid:'পরিশোধিত',scheduled:'নির্ধারিত',overdue:'বকেয়া / মেয়াদোত্তীর্ণ',reminder:'সতর্কতা: এক বা একাধিক EMI কিস্তির তারিখ পার হয়েছে বা পরিশোধের সময় হয়েছে।',noReminder:'আজ কোনো EMI কিস্তি পরিশোধের তারিখ নেই।',repayment:'ঋণ পরিশোধ',installment:'কিস্তি',months:'মাস',txnSaved:'অ্যাকাউন্টের লেনদেন',chargeLabel:'চার্জ',maturityLabel:'মেয়াদপূর্তি',rateLabel:'হার'
+ },
+ en:{
+  tab:'Other Accounts',title:'Other Accounts',intro:'Bank, bKash, Nagad, loan and DPS/fixed-deposit records in Bangladeshi Taka (৳ BDT). This is a manual record-keeping system and is not directly connected to any bank or MFS provider.',
+  accounts:'Accounts',accountType:'Account type',bankName:'Bank Name',cash:'Cash',bank:'Bank',bkash:'bKash',nagad:'Nagad',accountName:'Account name',accountNamePh:'e.g. Salary Account',branch:'Branch Name (optional)',branchPh:'Branch',accountNo:'Account No. / Identifier',accountNoPh:'Account number / nickname',opening:'Opening balance (BDT)',addAccount:'Add Account',
+  transactions:'Deposit, Withdrawal & Transfer',action:'Action',deposit:'Deposit / Cash In',withdraw:'Withdrawal',transfer:'Account Transfer',send:'Send Money',cashout:'Cash Out',amount:'Amount (BDT)',charge:'Charge / Fee (BDT)',from:'From / Account',to:'To Account',txn:'Transaction ID (optional)',txnPh:'Txn ID / reference',date:'Date',notePh:'Note / reference (optional)',saveTxn:'Save Account Transaction',
+  loans:'Loans',provider:'Loan provider / person',purpose:'Loan purpose',purposePh:'e.g. Home, education, emergency',principal:'Principal (BDT)',received:'Date received',rate:'Interest rate (% per year, optional)',note:'Note (optional)',credited:'Loan credited to account',recordLoan:'Record Loan Received',repay:'Record Loan Repayment',loan:'Loan',principalPaid:'Principal repaid (BDT)',interestPaid:'Interest / charge paid (BDT)',payDate:'Payment date',paidFrom:'Paid from account',saveRepay:'Save Repayment',
+  dpsTitle:'DPS / Fixed Deposit Management',institution:'Bank / Financial Institution',depositType:'Deposit Type',dps:'DPS',fd:'Fixed Deposit',frequency:'Installment Frequency',monthly:'Monthly',yearly:'Yearly',once:'One-time',depositAmount:'Deposit Amount (BDT)',term:'Term (months)',profitRate:'Profit / Interest rate (% yearly, optional)',start:'Start Date',maturity:'Maturity Date (optional)',payFrom:'Pay from Account',remarks:'Remarks / Note',saveDps:'Save DPS / Fixed Deposit',
+  emi:'EMI Schedule',emiAmount:'Installment amount (BDT)',emiCount:'Number of installments',firstDue:'First due date',createEmi:'Create EMI Schedule',emiPayment:'Record EMI Payment',emiPlan:'EMI plan',paymentAccount:'Payment account',paymentDate:'Payment date',payNext:'Pay Next EMI Installment',
+  available:'Available Funds',outstanding:'Loan Outstanding',noAccounts:'No accounts added yet.',noMoves:'No account movements yet.',noLoans:'No loans recorded yet.',noDps:'No DPS / Fixed Deposits recorded yet.',noEmi:'No EMI schedules created yet.',edit:'Edit',delete:'Delete',due:'Due',paid:'Paid',scheduled:'Scheduled',overdue:'DUE / OVERDUE',reminder:'Reminder: One or more EMI installments are due or overdue.',noReminder:'No EMI payments due today.',repayment:'Loan repayment',installment:'EMI installment',months:'months',txnSaved:'Account transaction',chargeLabel:'Charge',maturityLabel:'Maturity',rateLabel:'Rate'
+ }
+};
+const ft=k=>(financeTranslations[currentLang]||financeTranslations.bn)[k]||financeTranslations.en[k]||k;
+function applyFinanceLanguage(){
+ const t=financeTranslations[currentLang]||financeTranslations.bn;
+ $('financeTabLabel')?.replaceChildren(document.createTextNode(t.tab));
+ if($('financeConfirmYes'))$('financeConfirmYes').textContent=currentLang==='bn'?'হ্যাঁ':'Yes';if($('financeConfirmNo'))$('financeConfirmNo').textContent=currentLang==='bn'?'না':'No';
+ $('finance').querySelector('h2').textContent=t.title;
+ $('finance').querySelector(':scope > p.muted').textContent=t.intro;
+ const labels={accountType:'accountType',accountName:'accountName',accountBranch:'branch',accountNumber:'accountNo',accountOpening:'opening',movementType:'action',movementAmount:'amount',movementCharge:'charge',movementFrom:'from',movementTo:'to',movementReference:'txn',movementDate:'date',loanLender:'provider',loanPurpose:'purpose',loanPrincipal:'principal',loanDate:'received',loanRate:'rate',loanNote:'note',loanAccount:'credited',repaymentLoan:'loan',repaymentPrincipal:'principalPaid',repaymentInterest:'interestPaid',repaymentDate:'payDate',repaymentAccount:'paidFrom',dpsInstitution:'institution',dpsType:'depositType',dpsFrequency:'frequency',dpsAmount:'depositAmount',dpsTerm:'term',dpsRate:'profitRate',dpsStartDate:'start',dpsMaturityDate:'maturity',dpsAccount:'payFrom',dpsNote:'remarks',emiLoan:'loan',emiAmount:'emiAmount',emiCount:'emiCount',emiFirstDate:'firstDue',emiPaymentPlan:'emiPlan',emiPaymentAccount:'paymentAccount',emiPaymentDate:'paymentDate'};
+ Object.entries(labels).forEach(([id,key])=>{const el=$(id);const label=el?.parentElement?.querySelector('label');if(label)label.textContent=(id==='accountName'&&$('accountType')?.value==='bank'?t.bankName:t[key])});
+ const placeholders={accountName:'accountNamePh',accountBranch:'branchPh',accountNumber:'accountNoPh',movementReference:'txnPh',movementNote:'notePh',loanPurpose:'purposePh'};
+ Object.entries(placeholders).forEach(([id,key])=>{if($(id))$(id).placeholder=t[key]});
+ const headingMap={'accountForm':'accounts','movementForm':'transactions','loanForm':'loans','dpsForm':'dpsTitle','emiPlanForm':'emi','repaymentForm':'repay','emiPaymentForm':'emiPayment'};
+ Object.entries(headingMap).forEach(([id,key])=>{const h=$(id)?.querySelector('h3');if(h)h.textContent=t[key]});
+ const buttons={accountForm:'addAccount',movementForm:'saveTxn',loanForm:'recordLoan',repaymentForm:'saveRepay',dpsForm:'saveDps',emiPlanForm:'createEmi',emiPaymentForm:'payNext'};
+ Object.entries(buttons).forEach(([id,key])=>{const b=$(id)?.querySelector('button[type=submit]');if(b)b.textContent=t[key]});
+ const opts={accountType:['cash','bank','bkash','nagad'],movementType:['deposit','withdraw','transfer','send','cashout'],dpsType:['dps','fd'],dpsFrequency:['monthly','yearly','once']};
+ Object.entries(opts).forEach(([id,keys])=>{const el=$(id);if(el)keys.forEach((k,i)=>{if(el.options[i])el.options[i].text=t[k]})});
+ $('finance').querySelectorAll('h3').forEach(h=>{const raw=h.dataset.financeKey;if(raw)h.textContent=t[raw]});
+ renderFinance();
+ const dynamicText={
+  'Available Funds':t.available,'Loan Outstanding':t.outstanding,'DPS / Fixed Deposit':t.dpsTitle,
+  'Account Transfer':t.transfer,'Send Money':t.send,'Cash Out':t.cashout,'Deposit':t.deposit,'Withdrawal':t.withdraw,
+  'No accounts added yet.':t.noAccounts,'No account movements yet.':t.noMoves,'No loans recorded yet.':t.noLoans,
+  'No DPS / Fixed Deposits recorded yet.':t.noDps,'No EMI schedules created yet.':t.noEmi,
+  'Edit':t.edit,'Delete':t.delete,'Due ':t.due+' ','Paid':t.paid,'Scheduled':t.scheduled,
+  'DUE / OVERDUE':t.overdue,'Reminder: One or more EMI installments are due or overdue.':t.reminder,
+  'No EMI payments due today.':t.noReminder,'Loan repayment':t.repayment,'EMI installment':t.installment,
+  'Principal ':currentLang==='bn'?'মূল টাকা ':'Principal ','Interest rate ':currentLang==='bn'?'সুদের হার ':'Interest rate ','Interest paid ':currentLang==='bn'?'পরিশোধিত সুদ ':'Interest paid ',
+  'Term ':currentLang==='bn'?'মেয়াদ ':'Term ','months':currentLang==='bn'?'মাস':'months','Next due ':currentLang==='bn'?'পরবর্তী কিস্তির তারিখ ':'Next due ',
+  'Charge ':currentLang==='bn'?'চার্জ ':'Charge ','Maturity ':currentLang==='bn'?'মেয়াদপূর্তি ':'Maturity ','Rate ':currentLang==='bn'?'হার ':'Rate ',
+  'Monthly':t.monthly,'Yearly':t.yearly,'One-time':t.once,'Fixed Deposit':t.fd,'DPS':t.dps,
+  'installments':currentLang==='bn'?'কিস্তি':'installments',' installments':currentLang==='bn'?' কিস্তি':' installments','CASH':'নগদ','BANK':'ব্যাংক','BKASH':'বিকাশ','NAGAD':'নগদ (Nagad)',
+  'p.a.':currentLang==='bn'?'বার্ষিক':'per year','Txn:':currentLang==='bn'?'লেনদেন:':'Txn:'
+ };
+ if(currentLang==='bn'){
+  ['financeSummary','accountList','movementList','loanList','dpsList','emiPlanList','emiPaymentList','repaymentList'].forEach(id=>{
+   const el=$(id);if(!el)return;let html=el.innerHTML;
+   Object.entries(dynamicText).forEach(([a,b])=>{html=html.split(a).join(b)});
+   el.innerHTML=html;
+  });
+ }
+}
+
+function tr(key){return translations[currentLang][key]||translations.bn[key]||key}
+function applyLanguage(){document.documentElement.lang=currentLang;$('languageSelect').value=currentLang;if($('settingsLanguageSelect'))$('settingsLanguageSelect').value=currentLang;document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;el.textContent=tr(k)});document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>el.placeholder=tr(el.dataset.i18nPlaceholder));$('type').options[0].text=tr('expense');$('type').options[1].text=tr('income');$('editType').options[0].text=tr('expense');$('editType').options[1].text=tr('income');updateCats();fillSubcategories($('category').value,'subcategory','subcategoryWrap',$('subcategory').value);if(editingId!==null){const x=entries.find(e=>e.id===editingId);if(x){fillEditCats(x.category);fillSubcategories(x.category,'editSubcategory','editSubcategoryWrap',x.subcategory)}}render();if(typeof renderFinance==='function')applyFinanceLanguage()}
+$('languageSelect').addEventListener('change',e=>{currentLang=e.target.value;localStorage.setItem(LANG_KEY,currentLang);applyLanguage()});
+$('settingsLanguageSelect').addEventListener('change',e=>{currentLang=e.target.value;localStorage.setItem(LANG_KEY,currentLang);applyLanguage()});
+$('settingsProfileButton').addEventListener('click',()=>$('profileImageInput').click());
+const PROFILE_KEY='amarHisab_profile_picture_v1';
+const APP_LAUNCHER_PHOTO='data:image/webp;base64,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';
+function showProfilePicture(data){
+ const img=$('profileImage'),avatar=$('profileAvatar');
+ if(data){img.src=data;avatar.classList.add('has-photo')}else{img.removeAttribute('src');avatar.classList.remove('has-photo')}
+ const aboutImg=$('aboutLogoImage'),aboutLogo=aboutImg?.parentElement;
+ if(aboutImg&&!aboutImg.dataset.fixedAboutImage){aboutImg.src=APP_LAUNCHER_PHOTO;aboutImg.classList.add('launcher-photo');aboutLogo?.classList.add('has-photo');aboutImg.dataset.fixedAboutImage='true'}
+}
+showProfilePicture(localStorage.getItem(PROFILE_KEY));
+$('profileImageInput').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){alert(currentLang==='en'?'Please select an image file.':'অনুগ্রহ করে একটি ছবি নির্বাচন করুন।');e.target.value='';return}const reader=new FileReader();reader.onload=()=>{const image=new Image();image.onload=()=>{const scale=Math.min(1,384/Math.max(image.width,image.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(image.width*scale));canvas.height=Math.max(1,Math.round(image.height*scale));canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);const data=canvas.toDataURL('image/jpeg',0.82);try{localStorage.setItem(PROFILE_KEY,data);showProfilePicture(data)}catch(err){alert(currentLang==='en'?'Could not save this picture. Try a smaller image.':'ছবিটি সংরক্ষণ করা যায়নি। ছোট ছবি ব্যবহার করুন।')}};image.src=reader.result};reader.readAsDataURL(file);e.target.value=''});
+const KEY='amarHisab_v1';
+const cats={expense:['খাবার','বাজার','যাতায়াত','বাসা ভাড়া','চিকিৎসা','বিদ্যুৎ / গ্যাস / পানি','শিক্ষা','বিনোদন','কেনাকাটা','অন্যান্য'],income:['বেতন','ব্যবসা','ফ্রিল্যান্স / অতিরিক্ত আয়','উপহার','অন্যান্য']};
+const catsEn={expense:['Food','Groceries','Transport','House Rent','Medical','Electricity / Gas / Water','Education','Entertainment','Shopping','Others'],income:['Salary','Business','Freelance / Extra Income','Gift','Others']};
+const subcats={'বাজার':['মাছ','ডিম','চাল','মুরগির মাংস','গরুর গোস্ত','কাঁচা তরকারি','অন্যান্য'],'চিকিৎসা':['ডাক্তার ফী','টেস্ট খরচ','ঔষধ খরচ','অন্যান্য']};
+const CUSTOM_SUBCATS_KEY='amarHisab_custom_subcategories_v1';
+let customSubcats={};try{const storedCustomSubcats=JSON.parse(localStorage.getItem(CUSTOM_SUBCATS_KEY)||'{}');if(storedCustomSubcats&&typeof storedCustomSubcats==='object'&&!Array.isArray(storedCustomSubcats))customSubcats=storedCustomSubcats}catch(error){console.warn('Custom subcategory data could not be read; starting with an empty list.',error)}
+function saveCustomSubcats(){localStorage.setItem(CUSTOM_SUBCATS_KEY,JSON.stringify(customSubcats));}
+function allSubcategories(parent){return [...(subcats[parent]||[]),...(customSubcats[parent]||[])];}
+function refreshCustomSubcategoryActions(){const parent=$('category')?.value||'',chosen=$('subcategory')?.value||'',isCustom=(customSubcats[parent]||[]).includes(chosen);$('customSubcategoryActions').style.display=allSubcategories(parent).length||parent?'flex':'none';$('editCustomSubcategory').disabled=!isCustom;$('deleteCustomSubcategory').disabled=!isCustom;$('addCustomSubcategory').textContent=currentLang==='en'?'＋ Add More':'＋ আরো যোগ করুন';$('editCustomSubcategory').textContent=currentLang==='en'?'Edit':'সম্পাদনা';$('deleteCustomSubcategory').textContent=currentLang==='en'?'Delete':'মুছুন';}
+const subcatsEn={'মাছ':'Fish','ডিম':'Eggs','চাল':'Rice','মুরগির মাংস':'Chicken','গরুর গোস্ত':'Beef','কাঁচা তরকারি':'Fresh vegetables','অন্যান্য':'Others','ডাক্তার ফী':'Doctor fee','টেস্ট খরচ':'Test expenses','ঔষধ খরচ':'Medicine expenses'};
+function categoryLabel(value){const bi=[...cats.expense,...cats.income],en=[...catsEn.expense,...catsEn.income];const i=bi.indexOf(value);return currentLang==='en'&&i>=0?en[i]:value;}
+function subcategoryLabel(value){return currentLang==='en'?(subcatsEn[value]||value):value;}
+function fillSubcategories(parent,selectId,wrapId,selected=''){const list=allSubcategories(parent),select=$(selectId),wrap=$(wrapId);if(!select||!wrap)return;select.innerHTML=list.map(v=>'<option value="'+v.replaceAll('&','&amp;').replaceAll('"','&quot;')+'">'+subcategoryLabel(v)+'</option>').join('');wrap.classList.toggle('visible',list.length>0);if(selected&&list.includes(selected))select.value=selected;if(selectId==='subcategory')refreshCustomSubcategoryActions();}
+let entries=JSON.parse(localStorage.getItem(KEY)||'[]');
+const money=n=>(currentLang==='en'?'৳ ':'৳ ')+Number(n||0).toLocaleString(currentLang==='en'?'en-BD':'bn-BD',{maximumFractionDigits:2});
+function localISODate(d=new Date()){const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return y+'-'+m+'-'+day}
+function formatDate(value){const m=String(value||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?m[3]+'-'+m[2]+'-'+m[1]:String(value||'')}
+const today=localISODate();
+$('date').value=today;$('reportMonth').value=today.slice(0,7);
+function save(){localStorage.setItem(KEY,JSON.stringify(entries));render()}
+
+const categoryVisuals={
+ 'খাবার':['🍽️','#f43f68'],'বাজার':['🛒','#16a34a'],'যাতায়াত':['🚗','#f97316'],'বাসা ভাড়া':['🏠','#2563eb'],'গৃহপরিচারিকা / তত্ত্বাবধায়ক':['🧹','#65a30d'],'চিকিৎসা':['✚','#06a6b5'],'বিদ্যুৎ / গ্যাস / পানি':['⚡','#f59e0b'],'শিক্ষা':['🎓','#16a34a'],'বিনোদন':['🎬','#8b5cf6'],'কেনাকাটা':['🛍️','#ec4899'],'অন্যান্য':['•••','#f97316'],
+ 'বেতন':['💼','#0d9488'],'ব্যবসা':['🏢','#2563eb'],'ফ্রিল্যান্স / অতিরিক্ত আয়':['💻','#7c3aed'],'উপহার':['🎁','#db2777']
+};
+const categoryVisualsEn={'Food':'🍽️','Groceries':'🛒','Transport':'🚗','House Rent':'🏠','Housekeeper / Caretaker':'🧹','Medical':'✚','Electricity / Gas / Water':'⚡','Education':'🎓','Entertainment':'🎬','Shopping':'🛍️','Others':'•••','Salary':'💼','Business':'🏢','Freelance / Extra Income':'💻','Gift':'🎁'};
+function renderCategoryIconGrid(selectId,gridId){
+ const select=$(selectId),grid=$(gridId);if(!select||!grid)return;
+ const isEn=currentLang==='en';
+ grid.innerHTML=[...select.options].map(o=>{
+  const bn=cats.expense.concat(cats.income).find((v,i)=>v===o.value)||o.value;
+  const label=o.textContent,icon=(isEn?categoryVisualsEn[label]:null)||categoryVisuals[bn]?.[0]||'●',color=categoryVisuals[bn]?.[1]||'#64748b';
+  return '<button type="button" class="category-icon-option'+(o.selected?' selected':'')+'" data-category-value="'+o.value.replaceAll('&','&amp;').replaceAll('"','&quot;')+'"><span class="category-icon-bubble" style="background:'+color+'">'+icon+'</span><span class="category-icon-name">'+label+'</span></button>';
+ }).join('');
+}
+function bindCategoryGrid(gridId,selectId){
+ const grid=$(gridId),select=$(selectId);if(!grid||!select)return;
+ grid.addEventListener('click',e=>{const b=e.target.closest('[data-category-value]');if(!b)return;select.value=b.dataset.categoryValue;select.dispatchEvent(new Event('change',{bubbles:true}));renderCategoryIconGrid(selectId,gridId);});
+}
+bindCategoryGrid('categoryIconGrid','category');bindCategoryGrid('editCategoryIconGrid','editCategory');
+function updateCats(){const t=$('type').value;$('category').innerHTML=cats[t].map(c=>`<option value="${c}">${categoryLabel(c)}</option>`).join('');fillSubcategories($('category').value,'subcategory','subcategoryWrap');renderCategoryIconGrid('category','categoryIconGrid')}
+
+function customSubcategoryDialog(mode,initial=''){
+ return new Promise(resolve=>{
+  const overlay=$('customSubcategoryModal'),title=$('customSubcategoryModalTitle'),icon=$('customSubcategoryModalIcon'),label=$('customSubcategoryModalLabel'),input=$('customSubcategoryModalInput'),inputArea=$('customSubcategoryInputArea'),message=$('customSubcategoryModalMessage'),saveBtn=$('customSubcategoryModalSave'),cancelBtn=$('customSubcategoryModalCancel'),closeBtn=$('customSubcategoryModalClose');
+  const en=currentLang==='en',isDelete=mode==='delete',isNotice=mode==='error';
+  title.textContent=isNotice?(en?'Notice':'সতর্কবার্তা'):(isDelete?(en?'Delete subcategory?':'মুছে ফেলবেন?'):(mode==='edit'?(en?'Edit subcategory':'উপ-ক্যাটাগরি সম্পাদনা'):(en?'Add a new subcategory':'নতুন উপ-ক্যাটাগরি যোগ করুন')));
+  icon.textContent=isNotice?'!':(isDelete?'▤':(mode==='edit'?'✎':'＋'));
+  icon.style.background=isDelete?'#fff0ef':(mode==='edit'?'#eaf2ff':'#e7f7ed');
+  icon.style.color=isDelete?'#e32620':(mode==='edit'?'#1675ed':'#078348');
+  inputArea.classList.toggle('hidden',isDelete||isNotice);message.classList.toggle('hidden',!isDelete&&!isNotice);
+  label.textContent=en?'Enter subcategory name:':'ক্যাটাগরির নাম লিখুন:';
+  input.value=initial;
+  message.textContent=isNotice?initial:(en?'Do you want to delete “'+initial+'”?':'আপনি কি “'+initial+'” উপ-ক্যাটাগরিটি মুছে ফেলতে চান?');
+  saveBtn.textContent=isNotice?(en?'OK':'ঠিক আছে'):(isDelete?(en?'Yes, Delete':'হ্যাঁ'): (mode==='edit'?(en?'Update':'আপডেট করুন'):(en?'Save':'সংরক্ষণ')));
+  cancelBtn.textContent=en?'Cancel':'বাতিল';cancelBtn.classList.toggle('hidden',isNotice);
+  saveBtn.className='custom-modal-'+(isDelete?'delete':(mode==='edit'?'edit':'save'));
+  overlay.classList.remove('hidden');
+  if(!isDelete&&!isNotice){setTimeout(()=>{input.focus();input.select()},40)}
+  const finish=value=>{overlay.classList.add('hidden');saveBtn.removeEventListener('click',onSave);cancelBtn.removeEventListener('click',onCancel);closeBtn.removeEventListener('click',onCancel);overlay.removeEventListener('click',onBackdrop);input.removeEventListener('keydown',onKey);resolve(value)};
+  const onSave=()=>finish(isDelete?true:(isNotice?null:input.value.trim()));
+  const onCancel=()=>finish(null);
+  const onBackdrop=e=>{if(e.target===overlay)onCancel()};
+  const onKey=e=>{if(e.key==='Enter'&&!isDelete){e.preventDefault();onSave()}if(e.key==='Escape')onCancel()};
+  saveBtn.addEventListener('click',onSave);cancelBtn.addEventListener('click',onCancel);closeBtn.addEventListener('click',onCancel);overlay.addEventListener('click',onBackdrop);input.addEventListener('keydown',onKey);
+ });
+}
+async function addCustomSubcategory(){
+ const p=$('category').value;if(!p)return;
+ const value=await customSubcategoryDialog('add');
+ if(!value)return;
+ if(allSubcategories(p).some(x=>x.toLowerCase()===value.toLowerCase())){await customSubcategoryDialog('error',currentLang==='en'?'This name already exists.':'এই নামটি আগে থেকেই আছে।');return}
+ (customSubcats[p]||(customSubcats[p]=[])).push(value);saveCustomSubcats();fillSubcategories(p,'subcategory','subcategoryWrap',value);
+}
+$('addCustomSubcategory').addEventListener('click',addCustomSubcategory);
+$('editCustomSubcategory').addEventListener('click',async()=>{
+ const p=$('category').value,old=$('subcategory').value;if(!(customSubcats[p]||[]).includes(old))return;
+ const value=await customSubcategoryDialog('edit',old);if(!value||value===old)return;
+ if(allSubcategories(p).some(x=>x!==old&&x.toLowerCase()===value.toLowerCase()))return;
+ customSubcats[p][customSubcats[p].indexOf(old)]=value;saveCustomSubcats();fillSubcategories(p,'subcategory','subcategoryWrap',value);
+});
+$('deleteCustomSubcategory').addEventListener('click',async()=>{
+ const p=$('category').value,value=$('subcategory').value;if(!(customSubcats[p]||[]).includes(value))return;
+ if(!await customSubcategoryDialog('delete',value))return;
+ customSubcats[p]=customSubcats[p].filter(x=>x!==value);saveCustomSubcats();fillSubcategories(p,'subcategory','subcategoryWrap');
+});
+
+$('type').addEventListener('change',updateCats);$('category').addEventListener('change',()=>fillSubcategories($('category').value,'subcategory','subcategoryWrap'));$('subcategory').addEventListener('change',refreshCustomSubcategoryActions);updateCats();
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{const tab=b.dataset.tab,target=tab==='backup'?'report':(tab==='home'?'entry':tab);document.querySelectorAll('.main-nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.entry-nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===target));['entry','history','report','finance','islamic','settings','about'].forEach(id=>{const el=$(id);if(el)el.classList.toggle('hidden',id!==target)});document.body.classList.toggle('islamic-active',target==='islamic');if(tab==='backup'){setTimeout(()=>$('backupTools').scrollIntoView({behavior:'smooth',block:'center'}),80)}render()});
+$('entryForm').onsubmit=e=>{e.preventDefault();const amount=Number($('amount').value);if(!(amount>0))return;
+entries.push({id:Date.now().toString(),type:$('type').value,date:$('date').value,amount,category:$('category').value,subcategory:$('subcategory').value||'',note:$('note').value.trim()});
+save();$('entryForm').reset();$('date').value=today;updateCats();$('formMsg').textContent=tr('saved');};
+function filtered(){const from=$('fromDate').value,to=$('toDate').value,hasDateRange=!!(from||to),month=today.slice(0,7);const list=entries.filter(x=>{const d=String(x.date||'');return d&&(hasDateRange?(!from||d>=from)&&(!to||d<=to):d.startsWith(month))});return list.sort((a,b)=>{if(a.type!==b.type)return a.type==='income'?-1:1;return a.date.localeCompare(b.date)||String(a.id).localeCompare(String(b.id))})}
+function transactionItem(x,esc){const label=categoryLabel(x.category)+(x.subcategory?' — '+subcategoryLabel(x.subcategory):'');return '<div class="item"><div><b>'+esc(label)+'</b><small class="item-date">'+esc(formatDate(x.date))+' · '+esc(x.note||tr('noNote'))+'</small><div><button type="button" data-edit="'+esc(x.id)+'">'+(currentLang==='en'?'Edit':'সম্পাদনা')+'</button><button type="button" data-delete="'+esc(x.id)+'">'+(currentLang==='en'?'Delete':'মুছুন')+'</button></div></div><div class="amt '+(x.type==='income'?'income':'expense')+'">'+(x.type==='income'?'+':'−')+' '+money(x.amount)+'</div></div>'}
+let selectedReportMetric='income';
+document.querySelectorAll('.metric-tab').forEach(b=>b.addEventListener('click',()=>{selectedReportMetric=b.dataset.metric;render()}));
+function render(){
+const inc=entries.filter(x=>x.type==='income').reduce((s,x)=>s+x.amount,0),exp=entries.filter(x=>x.type==='expense').reduce((s,x)=>s+x.amount,0);
+$('totalIncome').textContent=money(inc);$('totalExpense').textContent=money(exp);$('balance').textContent=money(inc-exp);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const list=filtered(),incomeList=list.filter(x=>x.type==='income'),expenseList=list.filter(x=>x.type==='expense'),historyIncome=incomeList.reduce((s,x)=>s+Number(x.amount||0),0),historyExpense=expenseList.reduce((s,x)=>s+Number(x.amount||0),0);$('historyIncomeTotal').textContent=money(historyIncome);$('historyExpenseTotal').textContent=money(historyExpense);$('historyBalanceTotal').textContent=money(historyIncome-historyExpense);$('transactions').innerHTML=list.length?((incomeList.length?'<div class="history-group"><div class="section-heading">'+tr('incomeSection')+'</div>'+incomeList.map(x=>transactionItem(x,esc)).join('')+'</div>':'')+(expenseList.length?'<div class="history-group"><div class="section-heading expense-heading">'+tr('expenseSection')+'</div>'+expenseList.map(x=>transactionItem(x,esc)).join('')+'</div>':'')):`<div class="empty">${tr('noTransactions')}</div>`;
+const m=$('reportMonth').value;const arr=entries.filter(x=>x.date.startsWith(m));const mi=arr.filter(x=>x.type==='income').reduce((s,x)=>s+x.amount,0),me=arr.filter(x=>x.type==='expense').reduce((s,x)=>s+x.amount,0),metric=selectedReportMetric||'income';const metricData={income:{label:tr('reportIncome'),value:mi},expense:{label:tr('reportExpense'),value:me},balance:{label:tr('remaining'),value:mi-me}}[metric];$('monthSummary').textContent=metricData.label+' : '+money(metricData.value);document.querySelectorAll('.metric-tab').forEach(b=>b.classList.toggle('active',b.dataset.metric===metric));
+}
+let editingId=null,deletingId=null;
+function fillEditCats(selected){const t=$('editType').value;$('editCategory').innerHTML=cats[t].map(c=>`<option value="${c.replaceAll('&','&amp;').replaceAll('"','&quot;')}">${categoryLabel(c)}</option>`).join('');if(selected&&!cats[t].includes(selected)){const o=document.createElement('option');o.value=selected;o.textContent=selected;$('editCategory').appendChild(o)}if(selected)$('editCategory').value=selected;fillSubcategories($('editCategory').value,'editSubcategory','editSubcategoryWrap');renderCategoryIconGrid('editCategory','editCategoryIconGrid')}
+window.editEntry=id=>{const x=entries.find(e=>e.id===id);if(!x)return;editingId=id;$('editType').value=x.type;$('editDate').value=x.date;$('editAmount').value=x.amount;$('editNote').value=x.note||'';fillEditCats(x.category);fillSubcategories(x.category,'editSubcategory','editSubcategoryWrap',x.subcategory);$('editModal').classList.remove('hidden')};
+window.deleteEntry=id=>{if(!entries.some(e=>e.id===id))return;deletingId=id;$('deleteModal').classList.remove('hidden')};
+$('editType').addEventListener('change',()=>fillEditCats());$('editCategory').addEventListener('change',()=>fillSubcategories($('editCategory').value,'editSubcategory','editSubcategoryWrap'));
+$('editForm').onsubmit=e=>{e.preventDefault();const x=entries.find(e=>e.id===editingId);const amount=Number($('editAmount').value);if(!x||!(amount>0)||!$('editDate').value){return}x.type=$('editType').value;x.date=$('editDate').value;x.amount=amount;x.category=$('editCategory').value;x.subcategory=$('editSubcategory').value||'';x.note=$('editNote').value.trim();$('editModal').classList.add('hidden');editingId=null;save();};
+$('cancelEdit').onclick=()=>{$('editModal').classList.add('hidden');editingId=null};
+$('confirmDelete').onclick=()=>{if(deletingId!==null){entries=entries.filter(x=>x.id!==deletingId);deletingId=null;save()}$('deleteModal').classList.add('hidden')};
+$('cancelDelete').onclick=()=>{deletingId=null;$('deleteModal').classList.add('hidden')};
+$('transactions').addEventListener('click',e=>{const edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');if(edit)window.editEntry(edit.dataset.edit);if(del)window.deleteEntry(del.dataset.delete)});
+['fromDate','toDate','reportMonth'].forEach(id=>$(id).addEventListener('change',render));
+
+function reportData(){const month=$('reportMonth').value||today.slice(0,7),tx=entries.filter(x=>String(x.date||'').startsWith(month)),moves=movements.filter(x=>String(x.date||'').startsWith(month)),inc=tx.filter(x=>x.type==='income').reduce((s,x)=>s+Number(x.amount||0),0),exp=tx.filter(x=>x.type==='expense').reduce((s,x)=>s+Number(x.amount||0),0);return {month,tx,moves,inc,exp,accounts,loans,repayments,emiPlans,emiPayments}}
+const reportEsc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function reportTables(d){const trRows=d.tx.map(x=>'<tr><td>'+reportEsc(formatDate(x.date))+'</td><td>'+reportEsc(x.type)+'</td><td>'+reportEsc(x.category+(x.subcategory?' — '+x.subcategory:''))+'</td><td>'+reportEsc(x.amount)+'</td><td>'+reportEsc(x.note)+'</td></tr>').join(''),moveRows=d.moves.map(x=>'<tr><td>'+reportEsc(x.date)+'</td><td>'+reportEsc(x.kind)+'</td><td>'+reportEsc(x.amount)+'</td><td>'+reportEsc(x.note)+'</td></tr>').join(''),accountRows=d.accounts.map(x=>'<tr><td>'+reportEsc(x.name)+'</td><td>'+reportEsc(x.type)+'</td><td>'+reportEsc(x.opening)+'</td><td>'+reportEsc(accountBalance(x))+'</td></tr>').join(''),loanRows=d.loans.map(x=>'<tr><td>'+reportEsc(x.lender)+'</td><td>'+reportEsc(x.purpose)+'</td><td>'+reportEsc(x.principal)+'</td><td>'+reportEsc(d.repayments.filter(r=>r.loanId===x.id).reduce((s,r)=>s+Number(r.principal||0),0))+'</td></tr>').join(''),emiRows=d.emiPayments.filter(x=>String(x.date||'').startsWith(d.month)).map(x=>'<tr><td>'+reportEsc(x.date)+'</td><td>'+reportEsc(x.installment)+'</td><td>'+reportEsc(x.amount)+'</td></tr>').join('');return {trRows,moveRows,accountRows,loanRows,emiRows}}
+function makeReportHtml(d){const t=reportTables(d);return '<!doctype html><html><head><meta charset="utf-8"><title>Hisab – Duniya & Akhirat '+d.month+'</title><style>body{font:14px Arial,sans-serif;color:#172b2a;padding:24px}h1,h2{color:#0f766e}table{border-collapse:collapse;width:100%;margin:8px 0 22px}th,td{border:1px solid #ccd8d5;padding:7px;text-align:left}th{background:#eaf2f1}.totals{padding:12px;background:#f3f7f7}</style></head><body><h1>Hisab – Duniya & Akhirat — '+reportEsc(d.month)+'</h1><div class="totals">Income: ৳ '+d.inc.toFixed(2)+' &nbsp; Expenses: ৳ '+d.exp.toFixed(2)+' &nbsp; Balance: ৳ '+(d.inc-d.exp).toFixed(2)+'</div><h2>Income & Expense Transactions</h2><table><tr><th>Date</th><th>Type</th><th>Category</th><th>Amount</th><th>Note</th></tr>'+t.trRows+'</table><h2>Account Movements</h2><table><tr><th>Date</th><th>Type</th><th>Amount</th><th>Note</th></tr>'+t.moveRows+'</table><h2>Accounts & Balances</h2><table><tr><th>Account</th><th>Type</th><th>Opening</th><th>Current balance</th></tr>'+t.accountRows+'</table><h2>Loans</h2><table><tr><th>Lender</th><th>Purpose</th><th>Principal</th><th>Principal repaid</th></tr>'+t.loanRows+'</table><h2>EMI Payments</h2><table><tr><th>Date</th><th>Installment</th><th>Amount</th></tr>'+t.emiRows+'</table><div id="financeConfirmOverlay" role="dialog" aria-modal="true" aria-labelledby="financeConfirmMessage"><div id="financeConfirmBox"><p id="financeConfirmMessage">Do you want to edit this record?</p><div class="finance-confirm-actions"><button type="button" id="financeConfirmNo">No</button><button type="button" id="financeConfirmYes">Yes</button></div></div></div></body></html>'}
+function makeExcelHtml(d){const t=reportTables(d);return '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body><h2>Hisab – Duniya & Akhirat '+reportEsc(d.month)+'</h2><p>Income: '+d.inc+' | Expenses: '+d.exp+' | Balance: '+(d.inc-d.exp)+'</p><h3>Transactions</h3><table border="1"><tr><th>Date</th><th>Type</th><th>Category</th><th>Amount</th><th>Note</th></tr>'+t.trRows+'</table><h3>Account Movements</h3><table border="1"><tr><th>Date</th><th>Type</th><th>Amount</th><th>Note</th></tr>'+t.moveRows+'</table><h3>Accounts</h3><table border="1"><tr><th>Account</th><th>Type</th><th>Opening</th><th>Balance</th></tr>'+t.accountRows+'</table><h3>Loans</h3><table border="1"><tr><th>Lender</th><th>Purpose</th><th>Principal</th><th>Principal repaid</th></tr>'+t.loanRows+'</table><h3>EMI Payments</h3><table border="1"><tr><th>Date</th><th>Installment</th><th>Amount</th></tr>'+t.emiRows+'</table></body></html>'}
+$('csvBtn').onclick=()=>{const d=reportData(),rows=[['Date','Type','Category','Amount','Note'],...d.tx.map(x=>[formatDate(x.date),x.type,x.category+(x.subcategory?' — '+x.subcategory:''),x.amount,x.note]),[],['Movement date','Type','Amount','Note'],...d.moves.map(x=>[formatDate(x.date),x.kind,x.amount,x.note]),[],['Account','Type','Opening','Balance'],...d.accounts.map(x=>[x.name,x.type,x.opening,accountBalance(x)]),[],['Lender','Purpose','Principal','Principal repaid'],...d.loans.map(x=>[x.lender,x.purpose,x.principal,d.repayments.filter(r=>r.loanId===x.id).reduce((s,r)=>s+Number(r.principal||0),0)]),[],['EMI date','Installment','Amount'],...d.emiPayments.filter(x=>String(x.date||'').startsWith(d.month)).map(x=>[formatDate(x.date),x.installment,x.amount])];const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n');download(new Blob([csv],{type:'text/csv;charset=utf-8'}),'amar-hisab-'+d.month+'.csv')};
+$('excelBtn').onclick=()=>{const d=reportData();download(new Blob(['\uFEFF',makeExcelHtml(d)],{type:'application/vnd.ms-excel;charset=utf-8'}),'amar-hisab-'+d.month+'.xls')};
+$('pdfBtn').onclick=()=>{const d=reportData(),html=makeReportHtml(d);if(window.AndroidBridge&&AndroidBridge.printReport){AndroidBridge.printReport(html)}else{const w=window.open('','_blank');if(!w){alert('Please allow the report window, then print or save as PDF.');return}w.document.write(html);w.document.close();w.focus();w.print()}};
+$('backupBtn').onclick=()=>{const readArray=key=>{try{const value=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(value)?value:[]}catch(_){return []}};const backup={app:'Amar Hisab',format:'amar-hisab-cross-platform',version:5,createdAt:new Date().toISOString(),entries,accounts,movements,loans,repayments,emiPlans,emiPayments,dpsDeposits:readArray('amarHisab_dps_v1'),loanUses:readArray('amarHisab_loan_uses_v1'),customSubcats};download(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}),'amar-hisab-backup-'+today+'.json')};
+$('restoreBtn').onclick=()=>$('restoreFile').click();
+$('restoreFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!=='Amar Hisab'||!Array.isArray(d.entries))throw Error('Invalid backup');if(!confirm(tr('backupMerge')))return;const merge=(cur,inc)=>{const current=Array.isArray(cur)?cur:[],incoming=Array.isArray(inc)?inc:[],ids=new Set(current.map(x=>String(x.id)));return current.concat(incoming.filter(x=>x&&x.id!==undefined&&!ids.has(String(x.id))))};entries=merge(entries,d.entries);if(Array.isArray(d.accounts))accounts=merge(accounts,d.accounts);if(Array.isArray(d.movements))movements=merge(movements,d.movements);if(Array.isArray(d.loans))loans=merge(loans,d.loans);if(Array.isArray(d.repayments))repayments=merge(repayments,d.repayments);if(Array.isArray(d.emiPlans))emiPlans=merge(emiPlans,d.emiPlans);if(Array.isArray(d.emiPayments))emiPayments=merge(emiPayments,d.emiPayments);['dpsDeposits','loanUses'].forEach(field=>{if(Array.isArray(d[field])){const key=field==='dpsDeposits'?'amarHisab_dps_v1':'amarHisab_loan_uses_v1';let current=[];try{current=JSON.parse(localStorage.getItem(key)||'[]')}catch(_){}const combined=merge(current,d[field]);localStorage.setItem(key,JSON.stringify(combined));if(field==='dpsDeposits'&&typeof dpsDeposits!=='undefined')dpsDeposits=combined;if(field==='loanUses'&&typeof loanUses!=='undefined')loanUses=combined;}});if(d.customSubcats&&typeof d.customSubcats==='object'&&!Array.isArray(d.customSubcats)){Object.entries(d.customSubcats).forEach(([parent,items])=>{if(Array.isArray(items)){customSubcats[parent]=[...new Set([...(customSubcats[parent]||[]),...items.filter(x=>typeof x==='string'&&x.trim())])];}});saveCustomSubcats();}save();persistFinance();$('reportStatus').textContent='Backup restored successfully.';alert(tr('backupDone'))}catch(err){$('reportStatus').textContent='Restore failed: select a valid Hisab – Duniya & Akhirat JSON backup.';alert(tr('invalidBackup'))}finally{e.target.value=''}};
+function download(blob,name){if(window.AndroidBridge&&AndroidBridge.saveFile){const reader=new FileReader();reader.onload=()=>AndroidBridge.saveFile(name,blob.type||'application/octet-stream',String(reader.result).split(',')[1]||'');reader.readAsDataURL(blob);return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},1500)}
+
+
+/* Hisab – Duniya & Akhirat 2.0: account, transfer and loan ledger (manual/offline) */
+const ACCOUNTS_KEY='amarHisab_accounts_v2', MOVES_KEY='amarHisab_movements_v2', LOANS_KEY='amarHisab_loans_v2', REPAYS_KEY='amarHisab_repayments_v2', EMI_PLANS_KEY='amarHisab_emi_plans_v2', EMI_PAYMENTS_KEY='amarHisab_emi_payments_v2', DPS_KEY='amarHisab_dps_v1', LOAN_USES_KEY='amarHisab_loan_uses_v1';
+let accounts=JSON.parse(localStorage.getItem(ACCOUNTS_KEY)||'[]');
+let movements=JSON.parse(localStorage.getItem(MOVES_KEY)||'[]');
+let loans=JSON.parse(localStorage.getItem(LOANS_KEY)||'[]');
+let repayments=JSON.parse(localStorage.getItem(REPAYS_KEY)||'[]');
+let emiPlans=JSON.parse(localStorage.getItem(EMI_PLANS_KEY)||'[]');
+let emiPayments=JSON.parse(localStorage.getItem(EMI_PAYMENTS_KEY)||'[]');
+let dpsDeposits=JSON.parse(localStorage.getItem(DPS_KEY)||'[]');let loanUses=JSON.parse(localStorage.getItem(LOAN_USES_KEY)||'[]');
+const persistFinance=()=>{localStorage.setItem(ACCOUNTS_KEY,JSON.stringify(accounts));localStorage.setItem(MOVES_KEY,JSON.stringify(movements));localStorage.setItem(LOANS_KEY,JSON.stringify(loans));localStorage.setItem(REPAYS_KEY,JSON.stringify(repayments));localStorage.setItem(EMI_PLANS_KEY,JSON.stringify(emiPlans));localStorage.setItem(EMI_PAYMENTS_KEY,JSON.stringify(emiPayments));localStorage.setItem(DPS_KEY,JSON.stringify(dpsDeposits));localStorage.setItem(LOAN_USES_KEY,JSON.stringify(loanUses));renderFinance()};
+const fmtBDT=n=>'৳ '+Number(n||0).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2});
+function accountBalance(a){return movements.reduce((b,m)=>{const amount=Number(m.amount||0),fee=Number(m.charge||0);if(m.kind==='transfer'){if(m.from===a.id)b-=amount+fee;if(m.to===a.id)b+=amount}else if(m.account===a.id){b+=(m.kind==='deposit'?amount-fee:-(amount+fee))}return b},Number(a.opening||0))}
+function refreshAccountSelects(){['movementFrom','movementTo','loanAccount','loanUseAccount','repaymentAccount','emiPaymentAccount','dpsAccount'].forEach(id=>{const el=$(id);if(!el)return;const old=el.value;el.innerHTML=accounts.map(a=>'<option value="'+a.id+'">'+escapeFinance(a.name)+' ('+a.type+')</option>').join('');if(accounts.some(a=>a.id===old))el.value=old});['repaymentLoan','emiLoan','loanUseLoan'].forEach(id=>{const el=$(id);if(!el)return;const old=el.value;el.innerHTML=loans.map(l=>'<option value="'+l.id+'">'+escapeFinance(l.lender)+' — '+escapeFinance(l.purpose)+'</option>').join('');if(loans.some(l=>l.id===old))el.value=old});const p=$('emiPaymentPlan');if(p){const old=p.value;p.innerHTML=emiPlans.map(x=>'<option value="'+x.id+'">'+x.count+' installments · '+fmtBDT(x.amount)+'</option>').join('');if(emiPlans.some(x=>x.id===old))p.value=old}}
+function localizeFinanceGenerated(){
+ const t=financeTranslations[currentLang]||financeTranslations.bn;
+ const map={
+  'Available Funds':t.available,'Loan Outstanding':t.outstanding,'DPS / Fixed Deposit':t.dpsTitle,
+  'Account Transfer':t.transfer,'Send Money':t.send,'Cash Out':t.cashout,'Deposit':t.deposit,'Withdrawal':t.withdraw,
+  'No accounts added yet.':t.noAccounts,'No account movements yet.':t.noMoves,'No loans recorded yet.':t.noLoans,
+  'No DPS / Fixed Deposits recorded yet.':t.noDps,'No EMI schedules created yet.':t.noEmi,
+  'Edit':t.edit,'Delete':t.delete,'Due ':t.due+' ','Paid':t.paid,'Scheduled':t.scheduled,
+  'DUE / OVERDUE':t.overdue,'Reminder: One or more EMI installments are due or overdue.':t.reminder,
+  'No EMI payments due today.':t.noReminder,'Loan repayment':t.repayment,'EMI installment':t.installment,
+  'Principal ':'মূল টাকা ','Interest rate ':'সুদের হার ','Interest paid ':'পরিশোধিত সুদ ',
+  'Term ':'মেয়াদ ','months':'মাস','Next due ':'পরবর্তী কিস্তির তারিখ ',
+  'Charge ':'চার্জ ','Maturity ':'মেয়াদপূর্তি ','Rate ':'হার ',
+  'Monthly':t.monthly,'Yearly':t.yearly,'One-time':t.once,'Fixed Deposit':t.fd,'DPS':t.dps,
+  'installments':'কিস্তি',' installments':' কিস্তি','CASH':'নগদ','BANK':'ব্যাংক','BKASH':'বিকাশ','NAGAD':'নগদ (Nagad)',
+  'p.a.':'বার্ষিক','Txn:':'লেনদেন:'
+ };
+ ['financeSummary','accountList','movementList','loanList','dpsList','emiPlanList','emiPaymentList','repaymentList'].forEach(id=>{
+  const el=$(id);if(!el)return;let html=el.innerHTML;
+  Object.entries(map).forEach(([a,b])=>{html=html.split(a).join(b)});
+  el.innerHTML=html;
+ });
+}
+function renderFinance(){
+ refreshAccountSelects();
+ const byType=t=>accounts.filter(a=>a.type===t).reduce((n,a)=>n+accountBalance(a),0);
+ const cash=byType('cash'),bank=byType('bank'),bkash=byType('bkash'),nagad=byType('nagad'),loanDue=loans.reduce((sum,l)=>sum+Math.max(0,Number(l.principal||0)-repayments.filter(r=>r.loanId===l.id).reduce((v,r)=>v+Number(r.principal||0),0)),0),loanReceivedBalance=loans.reduce((sum,l)=>sum+Math.max(0,Number(l.principal||0)-loanUses.filter(u=>u.loanId===l.id).reduce((v,u)=>v+Number(u.amount||0),0)),0),dpsTotal=dpsDeposits.reduce((sum,d)=>sum+Number(d.amount||0),0);
+ $('financeSummary').innerHTML=[['Available Funds',cash+bank+bkash+nagad,'available'],['Cash',cash,'cash'],['Bank',bank,'bank'],['bKash',bkash,'bkash'],['Nagad',nagad,'nagad'],['Loan Outstanding',loanDue,'loan'],['Loan Received Balance',loanReceivedBalance,'loan'],['DPS / Fixed Deposit',dpsTotal,'deposit']].map(x=>'<div class="finance-tile '+x[2]+'"><small>'+x[0]+'</small><strong>'+fmtBDT(x[1])+'</strong></div>').join('');
+ $('accountList').innerHTML=accounts.length?accounts.map(a=>'<div class="item"><div><b>'+escapeFinance(a.name)+'</b><small>'+a.type.toUpperCase()+(a.branch?' · '+escapeFinance(a.branch):'')+(a.identifier?' · '+escapeFinance(a.identifier):'')+'</small><div class="finance-actions"><button type="button" data-fin-edit="account" data-id="'+a.id+'">Edit</button><button type="button" class="delete-finance" data-fin-delete="account" data-id="'+a.id+'">Delete</button></div></div><div class="amt">'+fmtBDT(accountBalance(a))+'</div></div>').join(''):'<p class="empty">No accounts added yet.</p>';
+ $('movementToWrap').classList.toggle('hidden',$('movementType').value!=='transfer');
+ $('movementList').innerHTML=movements.slice().reverse().slice(0,100).map(m=>{const kind=m.kind==='transfer'?'Account Transfer':m.kind==='send_money'?'Send Money':m.kind==='cash_out'?'Cash Out':m.kind==='deposit'?'Deposit':'Withdrawal';const source=accounts.find(a=>a.id===(m.from||m.account)),target=accounts.find(a=>a.id===m.to),color=source?.type||'other';return '<div class="item"><div><b><span class="transfer-chip transfer-'+color+'">'+kind+'</span> '+escapeFinance(source?.name||'')+(target?' → '+escapeFinance(target.name):'')+'</b><small>'+formatDate(m.date)+' · '+escapeFinance(m.note||'')+(m.reference?' · Txn: '+escapeFinance(m.reference):'')+(Number(m.charge||0)?' · Charge '+fmtBDT(m.charge):'')+'</small><div class="finance-actions"><button data-fin-edit="movement" data-id="'+m.id+'">Edit</button><button class="delete-finance" data-fin-delete="movement" data-id="'+m.id+'">Delete</button></div></div><div class="amt">'+fmtBDT(m.amount)+'</div></div>'}).join('')||'<p class="empty">No account movements yet.</p>';
+ $('loanList').innerHTML=loans.map(l=>{const paid=repayments.filter(r=>r.loanId===l.id).reduce((s,r)=>s+Number(r.principal||0),0),interestPaid=repayments.filter(r=>r.loanId===l.id).reduce((s,r)=>s+Number(r.interest||0),0),used=loanUses.filter(u=>u.loanId===l.id).reduce((v,u)=>v+Number(u.amount||0),0);return '<div class="item"><div><b>'+escapeFinance(l.lender)+' — '+escapeFinance(l.purpose)+'</b><small>'+formatDate(l.date)+' · Principal '+fmtBDT(l.principal)+' · Loan Received Balance '+fmtBDT(Math.max(0,l.principal-used))+' · Used / Given '+fmtBDT(used)+' · Interest rate '+Number(l.rate||0)+'% p.a. · Interest paid '+fmtBDT(interestPaid)+' · '+escapeFinance(l.note||'')+'</small><div class="finance-actions"><button data-fin-edit="loan" data-id="'+l.id+'">Edit</button><button class="delete-finance" data-fin-delete="loan" data-id="'+l.id+'">Delete</button></div></div><div class="amt">Due '+fmtBDT(Math.max(0,l.principal-paid))+'</div></div>'}).join('')||'<p class="empty">No loans recorded yet.</p>';
+ $('dpsList').innerHTML=dpsDeposits.map(d=>'<div class="item"><div><b>'+escapeFinance(d.institution)+' · '+escapeFinance(d.type)+'</b><small>'+escapeFinance(d.frequency)+' · '+fmtBDT(d.amount)+' · Term '+d.term+' months · '+formatDate(d.startDate)+(d.maturityDate?' · Maturity '+formatDate(d.maturityDate):'')+' · Rate '+Number(d.rate||0)+'% · '+escapeFinance(d.note||'')+'</small><div class="finance-actions"><button data-fin-edit="dps" data-id="'+d.id+'">Edit</button><button class="delete-finance" data-fin-delete="dps" data-id="'+d.id+'">Delete</button></div></div><div class="amt">'+fmtBDT(d.amount)+'</div></div>').join('')||'<p class="empty">No DPS / Fixed Deposits recorded yet.</p>';
+ $('repaymentForm').classList.toggle('hidden',!loans.length);$('loanUseForm').classList.toggle('hidden',!loans.length);
+ $('emiPlanForm').classList.toggle('hidden',!loans.length);
+ $('emiPaymentForm').classList.toggle('hidden',!emiPlans.length);
+ $('emiPlanList').innerHTML=emiPlans.map(p=>{const paid=emiPayments.filter(x=>x.planId===p.id).length;const l=loans.find(x=>x.id===p.loanId),due=new Date(p.firstDate+'T00:00:00');due.setMonth(due.getMonth()+paid);const overdue=paid<p.count&&due<=new Date(today+'T00:00:00');return '<div class="item"><div><b>'+escapeFinance(l?.lender||'Loan')+' EMI</b><small>'+fmtBDT(p.amount)+' × '+p.count+' · Next due '+formatDate(localISODate(due))+' · '+(overdue?'DUE / OVERDUE':'Scheduled')+'</small><div class="finance-actions"><button data-fin-edit="emiPlan" data-id="'+p.id+'">Edit</button><button class="delete-finance" data-fin-delete="emiPlan" data-id="'+p.id+'">Delete</button></div></div><div class="amt">'+paid+'/'+p.count+' paid</div></div>'}).join('')||'<p class="empty">No EMI schedules created yet.</p>';
+ $('emiReminderStatus').textContent=emiPlans.some(p=>{const paid=emiPayments.filter(x=>x.planId===p.id).length,due=new Date(p.firstDate+'T00:00:00');due.setMonth(due.getMonth()+paid);return paid<p.count&&due<=new Date(today+'T00:00:00')})?'Reminder: One or more EMI installments are due or overdue.':'No EMI payments due today.';
+ $('emiPaymentList').innerHTML=emiPayments.slice().reverse().slice(0,100).map(p=>'<div class="item"><div><b>EMI installment '+p.installment+'</b><small>'+formatDate(p.date)+' · '+fmtBDT(p.amount)+'</small><div class="finance-actions"><button data-fin-edit="emiPayment" data-id="'+p.id+'">Edit</button><button class="delete-finance" data-fin-delete="emiPayment" data-id="'+p.id+'">Delete</button></div></div><div class="amt">Paid</div></div>').join('');
+ $('loanUseList').innerHTML=loanUses.slice().reverse().map(u=>{const l=loans.find(x=>x.id===u.loanId);return '<div class="item"><div><b>Loan used / given: '+escapeFinance(l?.lender||'Loan')+'</b><small>'+formatDate(u.date)+' · '+escapeFinance(u.purpose)+'</small><div class="finance-actions"><button data-fin-edit="loanUse" data-id="'+u.id+'">Edit</button><button class="delete-finance" data-fin-delete="loanUse" data-id="'+u.id+'">Delete</button></div></div><div class="amt">−'+fmtBDT(u.amount)+'</div></div>'}).join('')||'<p class="empty">No loan utilization records yet.</p>';
+ $('repaymentList').innerHTML=repayments.slice().reverse().slice(0,100).map(r=>'<div class="item"><div><b>Loan repayment</b><small>'+formatDate(r.date)+' · Principal '+fmtBDT(r.principal)+' · Interest '+fmtBDT(r.interest)+'</small><div class="finance-actions"><button data-fin-edit="repayment" data-id="'+r.id+'">Edit</button><button class="delete-finance" data-fin-delete="repayment" data-id="'+r.id+'">Delete</button></div></div><div class="amt">'+fmtBDT(r.principal+r.interest)+'</div></div>').join(''); localizeFinanceGenerated();
+}
+function escapeFinance(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('movementType').addEventListener('change',()=>{$('movementToWrap').classList.toggle('hidden',$('movementType').value!=='transfer')});
+$('accountType').addEventListener('change',()=>applyFinanceLanguage());
+$('accountForm').addEventListener('submit',e=>{e.preventDefault();const name=$('accountName').value.trim(),opening=Number($('accountOpening').value);if(!name||opening<0)return;accounts.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),type:$('accountType').value,name,branch:$('accountBranch').value.trim(),identifier:$('accountNumber').value.trim(),opening});e.target.reset();$('accountOpening').value='0';persistFinance()});
+$('movementForm').addEventListener('submit',e=>{e.preventDefault();const kind=$('movementType').value,amount=Number($('movementAmount').value),from=$('movementFrom').value,to=$('movementTo').value;if(!(amount>0)||!from)return;const charge=Number($('movementCharge').value||0);if(charge<0)return;if(kind==='transfer'&&(!to||to===from)){alert('Choose two different accounts for a transfer.');return}if(kind!=='deposit'&&accountBalance(accounts.find(a=>a.id===from))<amount+charge){alert('Insufficient account balance including charge.');return}movements.push({id:String(Date.now()),kind,amount,charge,reference:$('movementReference').value.trim(),account:kind==='transfer'?undefined:from,from:kind==='transfer'?from:undefined,to:kind==='transfer'?to:undefined,date:$('movementDate').value,note:$('movementNote').value.trim()});e.target.reset();$('movementDate').value=today;persistFinance()});
+$('loanForm').addEventListener('submit',e=>{e.preventDefault();const principal=Number($('loanPrincipal').value);if(!(principal>0))return;const accountId=$('loanAccount').value;if(!accountId){alert('Please add and select an account to receive the loan.');return}const loanId=String(Date.now());loans.push({id:loanId,lender:$('loanLender').value.trim(),purpose:$('loanPurpose').value.trim(),principal,date:$('loanDate').value,rate:Number($('loanRate').value||0),note:$('loanNote').value.trim(),accountId});movements.push({id:loanId+'-received',kind:'deposit',amount:principal,account:accountId,date:$('loanDate').value,note:'Loan received: '+$('loanLender').value.trim()});e.target.reset();$('loanDate').value=today;$('loanRate').value='0';persistFinance()});
+$('loanUseForm').addEventListener('submit',e=>{e.preventDefault();const loanId=$('loanUseLoan').value,loan=loans.find(l=>l.id===loanId),amount=Number($('loanUseAmount').value),accountId=$('loanUseAccount').value,account=accounts.find(a=>a.id===accountId);if(!loan||!(amount>0)||!account)return;const used=loanUses.filter(u=>u.loanId===loanId).reduce((n,u)=>n+Number(u.amount||0),0),remaining=Math.max(0,Number(loan.principal)-used);if(amount>remaining){alert('Amount exceeds Loan Received Balance.');return}if(accountBalance(account)<amount){alert('Insufficient account balance.');return}const id=String(Date.now()),date=$('loanUseDate').value;loanUses.push({id,loanId,amount,purpose:$('loanUsePurpose').value.trim(),date,accountId});movements.push({id:id+'-used',kind:'withdrawal',amount,account:accountId,date,note:'Loan used / given: '+$('loanUsePurpose').value.trim()});e.target.reset();$('loanUseDate').value=today;persistFinance()});
+$('emiPlanForm').addEventListener('submit',e=>{e.preventDefault();const loanId=$('emiLoan').value,amount=Number($('emiAmount').value),count=Number($('emiCount').value),firstDate=$('emiFirstDate').value;if(!loans.some(l=>l.id===loanId)||!(amount>0)||!Number.isInteger(count)||count<1||count>600||!firstDate)return;emiPlans.push({id:String(Date.now()),loanId,amount,count,firstDate});e.target.reset();$('emiFirstDate').value=today;persistFinance()});
+$('emiPaymentForm').addEventListener('submit',e=>{e.preventDefault();const planId=$('emiPaymentPlan').value,plan=emiPlans.find(p=>p.id===planId),accountId=$('emiPaymentAccount').value;if(!plan||!accountId)return;const paid=emiPayments.filter(p=>p.planId===planId).length;if(paid>=plan.count){alert('All installments are already paid.');return}const account=accounts.find(a=>a.id===accountId),amount=Number(plan.amount);if(!account||accountBalance(account)<amount){alert('Insufficient account balance.');return}const id=String(Date.now()),date=$('emiPaymentDate').value;emiPayments.push({id,planId,installment:paid+1,amount,date,accountId});movements.push({id:id+'-emi',kind:'withdrawal',amount,account:accountId,date,note:'EMI installment '+(paid+1)});persistFinance()});
+$('repaymentForm').addEventListener('submit',e=>{e.preventDefault();const loanId=$('repaymentLoan').value,principal=Number($('repaymentPrincipal').value),interest=Number($('repaymentInterest').value),loan=loans.find(l=>l.id===loanId);if(!loan||principal<0||interest<0||principal+interest<=0)return;const paid=repayments.filter(r=>r.loanId===loanId).reduce((s,r)=>s+r.principal,0);if(principal>loan.principal-paid){alert('Principal repayment exceeds outstanding loan balance.');return}const accountId=$('repaymentAccount').value,total=principal+interest;if(!accountId||accountBalance(accounts.find(a=>a.id===accountId))<total){alert('Select an account with sufficient balance.');return}const repaymentId=String(Date.now());repayments.push({id:repaymentId,loanId,principal,interest,date:$('repaymentDate').value,accountId});movements.push({id:repaymentId+'-paid',kind:'withdrawal',amount:total,account:accountId,date:$('repaymentDate').value,note:'Loan repayment'});e.target.reset();$('repaymentDate').value=today;persistFinance()});
+$('movementDate').value=today;$('loanDate').value=today;$('loanUseDate').value=today;$('repaymentDate').value=today;$('emiFirstDate').value=today;$('emiPaymentDate').value=today;$('dpsStartDate').value=today;
+$('dpsForm').addEventListener('submit',e=>{e.preventDefault();const amount=Number($('dpsAmount').value),term=Number($('dpsTerm').value),accountId=$('dpsAccount').value,account=accounts.find(a=>a.id===accountId);if(!(amount>0)||!Number.isInteger(term)||term<1||!account)return;if(accountBalance(account)<amount){alert('Selected account has insufficient balance.');return}const id=String(Date.now());dpsDeposits.push({id,institution:$('dpsInstitution').value.trim(),type:$('dpsType').value,frequency:$('dpsFrequency').value,amount,term,rate:Number($('dpsRate').value||0),startDate:$('dpsStartDate').value,maturityDate:$('dpsMaturityDate').value,note:$('dpsNote').value.trim(),accountId});movements.push({id:id+'-fund',kind:'withdrawal',amount,charge:0,account:accountId,date:$('dpsStartDate').value,note:'DPS / Fixed Deposit contribution'});e.target.reset();$('dpsStartDate').value=today;$('dpsTerm').value='12';$('dpsRate').value='0';persistFinance()});
+function askFinanceYesNo(message){
+ return new Promise(resolve=>{
+  let overlay=$('financeConfirmOverlay');
+  if(!overlay){
+   overlay=document.createElement('div');overlay.id='financeConfirmOverlay';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-labelledby','financeConfirmMessage');
+   overlay.innerHTML='<div id="financeConfirmBox"><p id="financeConfirmMessage"></p><div class="finance-confirm-actions"><button type="button" id="financeConfirmNo">না</button><button type="button" id="financeConfirmYes">হ্যাঁ</button></div></div>';
+   document.body.appendChild(overlay);
+  }
+  const msg=$('financeConfirmMessage'),yes=$('financeConfirmYes'),no=$('financeConfirmNo');
+  if(!msg||!yes||!no){resolve(false);return}
+  msg.textContent=message;yes.textContent=currentLang==='bn'?'হ্যাঁ':'Yes';no.textContent=currentLang==='bn'?'না':'No';overlay.classList.add('show');
+  const finish=value=>{overlay.classList.remove('show');yes.removeEventListener('click',onYes);no.removeEventListener('click',onNo);overlay.removeEventListener('click',onBackdrop);resolve(value)};
+  const onYes=()=>finish(true),onNo=()=>finish(false),onBackdrop=e=>{if(e.target===overlay)finish(false)};
+  yes.addEventListener('click',onYes);no.addEventListener('click',onNo);overlay.addEventListener('click',onBackdrop);no.focus();
+ });
+}
+function financeEditDialog(title,fields){
+ return new Promise(resolve=>{
+  const overlay=document.createElement('div');overlay.className='modal-backdrop';overlay.style.zIndex='100000';
+  const card=document.createElement('div');card.className='modal-card';const h=document.createElement('h2');h.textContent=title;card.appendChild(h);
+  const form=document.createElement('form');form.style.display='grid';form.style.gridTemplateColumns='1fr';form.style.gap='10px';
+  fields.forEach(f=>{const w=document.createElement('div'),l=document.createElement('label'),i=document.createElement('input');l.textContent=f.label;i.setAttribute('data-finance-field',f.key);i.value=f.value??'';i.type=f.type||'text';if(f.type==='number'){i.step='0.01';i.min='0'}w.append(l,i);form.append(w)});
+  const actions=document.createElement('div');actions.className='modal-actions';const cancel=document.createElement('button');cancel.type='button';cancel.className='secondary';cancel.textContent=currentLang==='bn'?'বাতিল':'Cancel';const save=document.createElement('button');save.type='submit';save.className='primary';save.textContent=currentLang==='bn'?'সংরক্ষণ':'Save';actions.append(cancel,save);form.append(actions);card.append(form);overlay.append(card);document.body.append(overlay);
+  let done=false;const finish=v=>{if(done)return;done=true;overlay.remove();resolve(v)};cancel.onclick=()=>finish(null);overlay.addEventListener('click',e=>{if(e.target===overlay)finish(null)});
+  form.onsubmit=e=>{e.preventDefault();const out={};fields.forEach(f=>{const i=form.querySelector('[data-finance-field="'+f.key+'"]');out[f.key]=i?i.value:''});finish(out)};form.querySelector('input')?.focus();
+ });
+}
+async function editFinanceRecord(type,id){
+ const map={account:accounts,movement:movements,loan:loans,loanUse:loanUses,repayment:repayments,emiPlan:emiPlans,emiPayment:emiPayments,dps:dpsDeposits},x=(map[type]||[]).find(v=>String(v.id)===String(id));if(!x)return;
+ if(!await askFinanceYesNo(currentLang==='bn'?'আপনি কি এই তথ্য সম্পাদনা করতে চান?':'Do you want to edit this record?'))return;
+ const ask=(title,fields)=>financeEditDialog(title,fields);let v;
+ if(type==='account')v=await ask('অ্যাকাউন্ট সম্পাদনা',[{key:'name',label:'অ্যাকাউন্টের নাম',value:x.name},{key:'branch',label:'শাখার নাম',value:x.branch},{key:'identifier',label:'অ্যাকাউন্ট নম্বর',value:x.identifier},{key:'opening',label:'প্রারম্ভিক জমা',value:x.opening,type:'number'}]);
+ else if(type==='movement')v=await ask('লেনদেন সম্পাদনা',[{key:'amount',label:'পরিমাণ',value:x.amount,type:'number'},{key:'charge',label:'চার্জ',value:x.charge||0,type:'number'},{key:'date',label:'তারিখ',value:x.date,type:'date'},{key:'note',label:'বিবরণ',value:x.note||''},{key:'reference',label:'রেফারেন্স',value:x.reference||''}]);
+ else if(type==='loan')v=await ask('ঋণের তথ্য সম্পাদনা',[{key:'lender',label:'ঋণদাতা / ব্যাংকের নাম',value:x.lender},{key:'purpose',label:'ঋণের উদ্দেশ্য',value:x.purpose},{key:'principal',label:'ঋণের মূল টাকা',value:x.principal,type:'number'},{key:'date',label:'গ্রহণের তারিখ',value:x.date,type:'date'},{key:'dueDate',label:'শেষ পরিশোধের তারিখ',value:x.dueDate||'',type:'date'}]);
+ else if(type==='loanUse')v=await ask('লোন ব্যবহারের তথ্য সম্পাদনা',[{key:'amount',label:'পরিমাণ',value:x.amount,type:'number'},{key:'purpose',label:'কাজ / যাকে দেওয়া হয়েছে',value:x.purpose},{key:'date',label:'তারিখ',value:x.date,type:'date'}]);
+ else if(type==='repayment')v=await ask('ঋণ পরিশোধ সম্পাদনা',[{key:'principal',label:'মূল টাকা',value:x.principal,type:'number'},{key:'interest',label:'সুদ / চার্জ',value:x.interest,type:'number'},{key:'date',label:'তারিখ',value:x.date,type:'date'}]);
+ else if(type==='emiPlan')v=await ask('EMI পরিকল্পনা সম্পাদনা',[{key:'amount',label:'কিস্তির পরিমাণ',value:x.amount,type:'number'},{key:'count',label:'কিস্তির সংখ্যা',value:x.count,type:'number'},{key:'firstDate',label:'প্রথম কিস্তির তারিখ',value:x.firstDate,type:'date'}]);
+ else if(type==='emiPayment')v=await ask('EMI পরিশোধ সম্পাদনা',[{key:'amount',label:'পরিমাণ',value:x.amount,type:'number'},{key:'date',label:'তারিখ',value:x.date,type:'date'}]);
+ else v=await ask('DPS / Fixed Deposit সম্পাদনা',[{key:'amount',label:'পরিমাণ',value:x.amount,type:'number'},{key:'maturityDate',label:'মেয়াদপূর্তির তারিখ',value:x.maturityDate||'',type:'date'}]);
+ if(!v)return;const n={...x};Object.entries(v).forEach(([k,z])=>n[k]=['amount','opening','principal','interest','charge','count'].includes(k)?Number(z):z);
+ const fail=m=>{alert(m);return};
+ if(type==='account'&&(!String(n.name||'').trim()||!Number.isFinite(n.opening)||n.opening<0))return fail('অ্যাকাউন্টের নাম ও প্রারম্ভিক জমা সঠিকভাবে দিন।');
+ if(type==='movement'&&(!(n.amount>0)||n.charge<0||!n.date))return fail('লেনদেনের পরিমাণ, চার্জ ও তারিখ সঠিকভাবে দিন।');
+ if(type==='loan'&&(!String(n.lender||'').trim()||!(n.principal>0)||!n.date))return fail('ঋণের নাম, পরিমাণ ও তারিখ সঠিকভাবে দিন।');
+ if(type==='loanUse'){const loan=loans.find(l=>l.id===x.loanId),used=loanUses.filter(u=>u.loanId===x.loanId&&u.id!==x.id).reduce((s,u)=>s+Number(u.amount||0),0);if(!(n.amount>0)||!n.date||n.amount>Math.max(0,Number(loan?.principal||0)-used))return fail('লোনের অবশিষ্ট টাকার মধ্যে সঠিক পরিমাণ দিন।')}
+ if(type==='repayment'){const loan=loans.find(l=>l.id===x.loanId),paid=repayments.filter(r=>r.loanId===x.loanId&&r.id!==x.id).reduce((s,r)=>s+Number(r.principal||0),0);if(n.principal<0||n.interest<0||n.principal+n.interest<=0||n.principal>Math.max(0,Number(loan?.principal||0)-paid)||!n.date)return fail('পরিশোধের পরিমাণ ও তারিখ সঠিকভাবে দিন।')}
+ if(type==='emiPlan'){const paid=emiPayments.filter(p=>p.planId===x.id).length;if(!(n.amount>0)||!Number.isInteger(n.count)||n.count<paid||!n.firstDate)return fail('কিস্তির পরিমাণ, সংখ্যা ও তারিখ সঠিকভাবে দিন।')}
+ if(type==='emiPayment'&&(!(n.amount>0)||!n.date))return fail('EMI পরিশোধের পরিমাণ ও তারিখ দিন।');
+ if(type==='dps'&&!(n.amount>0))return fail('DPS-এর পরিমাণ সঠিকভাবে দিন.');
+ Object.assign(x,n);
+ const linked=movements.find(m=>m.id===id+({loan:'-received',repayment:'-paid',emiPayment:'-emi',dps:'-fund',loanUse:'-used'}[type]||''));
+ if(linked){if(type==='loan')linked.amount=x.principal;else if(type==='repayment')linked.amount=x.principal+x.interest;else linked.amount=x.amount;if(x.date)linked.date=x.date;if(type==='loanUse')linked.note='Loan used / given: '+x.purpose;if(type==='loan')linked.note='Loan received: '+x.lender}
+ persistFinance();
+}
+function deleteFinanceRecord(type,id){if(!confirm('Delete this record?\nYes = Delete, No = Cancel'))return;if(type==='account'){if(movements.some(m=>m.account===id||m.from===id||m.to===id)||loans.some(l=>l.accountId===id)||repayments.some(r=>r.accountId===id)||emiPayments.some(p=>p.accountId===id)||dpsDeposits.some(d=>d.accountId===id)){alert('This account is linked to other records. Remove or reassign those records first.');return}accounts=accounts.filter(x=>x.id!==id)}else if(type==='movement')movements=movements.filter(x=>x.id!==id);else if(type==='loanUse'){loanUses=loanUses.filter(x=>x.id!==id);movements=movements.filter(x=>x.id!==id+'-used')}else if(type==='loan'){loans=loans.filter(x=>x.id!==id);const removedRepayments=repayments.filter(x=>x.loanId===id).map(x=>x.id);repayments=repayments.filter(x=>x.loanId!==id);const p=emiPlans.filter(x=>x.loanId===id).map(x=>x.id),removedEmi=emiPayments.filter(x=>p.includes(x.planId)).map(x=>x.id);emiPlans=emiPlans.filter(x=>x.loanId!==id);emiPayments=emiPayments.filter(x=>!p.includes(x.planId));movements=movements.filter(x=>x.id!==id+'-received'&&!removedRepayments.some(v=>x.id===v+'-paid')&&!removedEmi.some(v=>x.id===v+'-emi'))}else if(type==='repayment'){repayments=repayments.filter(x=>x.id!==id);movements=movements.filter(x=>x.id!==id+'-paid')}else if(type==='emiPlan'){const removed=emiPayments.filter(x=>x.planId===id).map(x=>x.id);emiPlans=emiPlans.filter(x=>x.id!==id);emiPayments=emiPayments.filter(x=>x.planId!==id);movements=movements.filter(x=>!removed.some(v=>x.id===v+'-emi'))}else if(type==='emiPayment'){emiPayments=emiPayments.filter(x=>x.id!==id);movements=movements.filter(x=>x.id!==id+'-emi')}else if(type==='dps'){dpsDeposits=dpsDeposits.filter(x=>x.id!==id);movements=movements.filter(x=>x.id!==id+'-fund')}persistFinance()}
+$('finance').addEventListener('click',e=>{const edit=e.target.closest('[data-fin-edit]'),del=e.target.closest('[data-fin-delete]');if(edit)editFinanceRecord(edit.dataset.finEdit,edit.dataset.id);if(del)deleteFinanceRecord(del.dataset.finDelete,del.dataset.id)});
+renderFinance();
+applyLanguage();
+render();
+if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+
+// Daily Quran / prayer companion shared by Android and Desktop.
+(()=>{
+ const el=id=>document.getElementById(id),KEY='amarHisab_islamic_v2';
+ let data={};try{data=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('amarHisab_islamic_v2')||localStorage.getItem('amarHisab_islamic_v1')||'{}')}catch(e){}
+ const city=data.city||'Dhaka',prefs={prayer:true,iftar:true,sehri:true,...data.alerts},savedRingtone=data.ringtone||data.sounds?.ringtone||data.sounds?.prayer||'azan2',sounds={ringtone:['azan1','azan2','azan3','azan4','general'].includes(savedRingtone)?savedRingtone:'azan2'},savedCount=Number(data.count||0),tasbihCounts={...(data.tasbihCounts||{})};if(!Object.keys(tasbihCounts).length&&savedCount)tasbihCounts.subhanallah=savedCount;let count=savedCount,currentDhikr=data.selectedDhikr||'subhanallah';
+ const bn=()=>currentLang==='bn',tr=(b,e)=>bn()?b:e,esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const save=()=>localStorage.setItem(KEY,JSON.stringify({city:el('islamicCity').value||city,alerts:prefs,sounds,ringtone:sounds.ringtone,count,tasbihCounts,selectedDhikr:currentDhikr,ramadanDivision:el('islamicRamadanDivision')?.value||'Dhaka',ramadanMonth:el('islamicRamadanMonth')?.value||'2027-02',ramadanStart:el('islamicRamadanStart')?.value||'2027-02-09'}));
+ const set=(id,b,e)=>{if(el(id))el(id).textContent=tr(b,e)};
+ const dateStr=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+d.getFullYear()};
+ async function scheduleNativeAlarms(){
+ if(!window.AndroidBridge||typeof window.AndroidBridge.scheduleAlarms!=='function')return;
+ try{
+  const now=new Date(),months=[[now.getFullYear(),now.getMonth()+1],[now.getMonth()===11?now.getFullYear()+1:now.getFullYear(),now.getMonth()===11?1:now.getMonth()+2]];
+  const responses=await Promise.all(months.map(([y,m])=>api('https://api.aladhan.com/v1/calendarByCity/'+y+'/'+m+'?city='+encodeURIComponent(el('islamicCity').value.trim()||city)+'&country=Bangladesh&method=1&school=1').catch(()=>[])));
+  const rows=responses.flat(),items=[],limit=now.getTime()+30*86400000;
+  const add=(day,key,title,sound)=>{const t=String(day.timings[key]||'').split(' ')[0],parts=t.split(':');if(parts.length<2)return;const y=Number(day.date.gregorian.year),m=Number(day.date.gregorian.month.number)-1,d=Number(day.date.gregorian.day),at=new Date(y,m,d,Number(parts[0]),Number(parts[1])).getTime();if(at>now.getTime()+5000&&at<limit)items.push({id:key+'-'+y+'-'+m+'-'+d+'-'+title,at,title,sound})};
+  rows.forEach(day=>{
+   if(prefs.prayer)[['Fajr','ফজরের নামাজ'],['Dhuhr','যোহরের নামাজ'],['Asr','আসরের নামাজ'],['Maghrib','মাগরিবের নামাজ'],['Isha','এশার নামাজ']].forEach(([k,t])=>add(day,k,t,sounds.ringtone));
+   if(prefs.iftar)add(day,'Maghrib','ইফতারের সময়',sounds.ringtone);
+   if(prefs.sehri)add(day,'Fajr','সেহরির শেষ সময়',sounds.ringtone);
+  });
+  window.AndroidBridge.scheduleAlarms(JSON.stringify(items));
+ }catch(e){if(el('islamicAlertStatus'))el('islamicAlertStatus').textContent=tr('অ্যালার্মের সময়সূচি আপডেট করা যায়নি। ইন্টারনেট ও Android অনুমতি পরীক্ষা করুন।','Alarm schedule could not update. Check internet and Android permissions.')}
+}
+ async function api(url){const r=await fetch(url);if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();if(j.code&&j.code!==200)throw Error(j.status||'API error');return j.data}
+ function language(){set('islamicTitle','🕌 দৈনিক কুরআন পাঠ','🕌 Daily Quran Reading');set('islamicSubtitle','কুরআন, নামাজের সময়, দোয়া ও রমজান সঙ্গী','Quran, prayer times, duas and Ramadan companion');set('islamicLocationTitle','📍 শহর ও নামাজের সময়','📍 City & Prayer Times');set('islamicCitySave','সময় আপডেট','Update Times');set('islamicAlertTitle','🔔 অ্যালার্ম সেটিংস','🔔 Alert Settings');set('islamicExactAlarmAccess','Android অ্যালার্ম অনুমতি দিন','Allow Android Alarm Permission');set('islamicPrayerAlertLabel','নামাজের সময় অ্যালার্ম','Prayer-time alert');set('islamicIftarAlertLabel','ইফতারের সময় অ্যালার্ম','Iftar alert');set('islamicSehriAlertLabel','সেহরির শেষ সময়ে অ্যালার্ম','Suhoor-end alert');set('islamicTasbihTitle','📿 ডিজিটাল তাসবিহ','📿 Digital Tasbih');set('islamicCountBtn','গণনা','Count');set('islamicCountReset','রিসেট','Reset');set('islamicQuranTitle','📖 পবিত্র কুরআন','📖 Holy Quran');set('islamicDuaTitle','🤲 দোয়া ও যিকির','🤲 Duas & Dhikr');set('islamicRamadanTitle','🌙 রমজান ক্যালেন্ডার ও সেহরি-ইফতার','🌙 Ramadan Calendar & Suhoor-Iftar');set('islamicRamadanLoad','ক্যালেন্ডার দেখুন','Load Calendar');if(el('islamicRamadanMonth')&&el('islamicRamadanMonth').options.length>=2){el('islamicRamadanMonth').options[0].textContent=tr('ফেব্রুয়ারি ২০২৭','February 2027');el('islamicRamadanMonth').options[1].textContent=tr('মার্চ ২০২৭','March 2027')}document.querySelectorAll('[data-dua-bn]').forEach(x=>x.textContent=bn()?x.dataset.duaBn:x.dataset.duaEn);if(el('islamicCount'))el('islamicCount').textContent=count.toLocaleString(bn()?'bn-BD':'en-US')}
+ async function prayer(){const c=el('islamicCity').value.trim()||'Dhaka';el('islamicPrayerGrid').innerHTML='<span class="muted">'+tr('সময় লোড হচ্ছে…','Loading…')+'</span>';try{const t=await api('https://api.aladhan.com/v1/timingsByCity/'+dateStr()+'?city='+encodeURIComponent(c)+'&country=Bangladesh&method=1&school=1');const names=[['Fajr','ফজর'],['Dhuhr','যোহর'],['Asr','আসর'],['Maghrib','মাগরিব'],['Isha','এশা']];el('islamicPrayerGrid').innerHTML=names.map(([k,b])=>'<div class="islamic-prayer"><small>'+tr(b,k)+'</small><strong>'+esc((t.timings[k]||'--').split(' ')[0])+'</strong></div>').join('');el('islamicPrayerDate').textContent=tr('আজকের নামাজের সময় • ','Prayer times today • ')+c+' • '+(t.date?.readable||'');el('islamicSunTimes').textContent=tr('সেহরির শেষ (ফজর): ','Suhoor ends (Fajr): ')+t.timings.Fajr+' | '+tr('ইফতার (মাগরিব): ','Iftar (Maghrib): ')+t.timings.Maghrib;el('islamicHomeCity').textContent=c+', বাংলাদেশ';save();scheduleNativeAlarms()}catch(e){el('islamicPrayerGrid').textContent=tr('সময় পাওয়া যায়নি। শহরের সঠিক ইংরেজি নাম ও ইন্টারনেট পরীক্ষা করুন।','Unable to load times. Check the English city name and internet connection.');}}
+ async function quran(){
+ const names=['Al-Faatiha','Al-Baqarah','Aal-i-Imraan','An-Nisaa','Al-Maaida','Al-An’aam','Al-A’raaf','Al-Anfaal','At-Tawbah','Yunus','Hud','Yusuf','Ar-Ra’d','Ibrahim','Al-Hijr','An-Nahl','Al-Israa','Al-Kahf','Maryam','Taa-Haa','Al-Anbiyaa','Al-Hajj','Al-Muminoon','An-Noor','Al-Furqaan','Ash-Shu’araa','An-Naml','Al-Qasas','Al-Ankaboot','Ar-Room','Luqman','As-Sajdah','Al-Ahzaab','Saba','Faatir','Yaseen','As-Saaffaat','Saad','Az-Zumar','Ghaafir','Fussilat','Ash-Shura','Az-Zukhruf','Ad-Dukhaan','Al-Jaathiyah','Al-Ahqaaf','Muhammad','Al-Fath','Al-Hujuraat','Qaaf','Adh-Dhaariyaat','At-Tur','An-Najm','Al-Qamar','Ar-Rahmaan','Al-Waaqi’ah','Al-Hadeed','Al-Mujaadilah','Al-Hashr','Al-Mumtahanah','As-Saff','Al-Jumu’ah','Al-Munaafiqoon','At-Taghaabun','At-Talaaq','At-Tahreem','Al-Mulk','Al-Qalam','Al-Haaqqah','Al-Ma’aarij','Nooh','Al-Jinn','Al-Muzzammil','Al-Muddaththir','Al-Qiyaamah','Al-Insaan','Al-Mursalaat','An-Naba','An-Nazi’at','Abasa','At-Takwir','Al-Infitar','Al-Mutaffifin','Al-Inshiqaq','Al-Buruj','At-Tariq','Al-A’la','Al-Ghashiyah','Al-Fajr','Al-Balad','Ash-Shams','Al-Layl','Ad-Duha','Ash-Sharh','At-Tin','Al-Alaq','Al-Qadr','Al-Bayyinah','Az-Zalzalah','Al-Adiyat','Al-Qari’ah','At-Takathur','Al-Asr','Al-Humazah','Al-Fil','Quraysh','Al-Ma’un','Al-Kawthar','Al-Kafirun','An-Nasr','Al-Masad','Al-Ikhlas','Al-Falaq','An-Naas'];
+ try{const list=await api('https://api.alquran.cloud/v1/surah');if(!Array.isArray(list)||list.length<114)throw Error('Incomplete');el('islamicSurah').innerHTML=list.slice(0,114).map(s=>'<option value="'+s.number+'">'+s.number+'. '+esc(s.name)+' — '+esc(s.englishName)+'</option>').join('')}catch(e){el('islamicSurah').innerHTML=names.map((n,i)=>'<option value="'+(i+1)+'">'+(i+1)+'. '+n+'</option>').join('')}
+ await loadSurah();
+}
+const specialReadings={kursi:{surah:2,start:255,end:255,title:'আয়াতুল কুরসি'},hashr:{surah:59,start:22,end:24,title:'সূরা হাশরের শেষ ৩ আয়াত'},waqiah:{surah:56,start:1,end:10,title:'সূরা ওয়াকিয়ার প্রথম ১০ আয়াত'},baqarah:{surah:2,start:152,end:157,title:'সূরা বাকারার ১৫২–১৫৭ আয়াত'},ahzab:{surah:33,start:35,end:35,title:'সূরা আহযাবের ৩৫ নম্বর আয়াত'},yasin:{surah:36,start:1,end:12,title:'সূরা ইয়াসিনের ১–১২ নম্বর আয়াত'}};
+let specialAudioQueue=[],specialAudioIndex=0,currentSpecialReading='kursi';
+const specialReciterOptions={
+ kursi:[{value:'everyayah-alafasy',label:'Mishary Rashid Alafasy'},{value:'everyayah-husary',label:'Mahmoud Khalil Al-Husary'},{value:'everyayah-shatri',label:'Abu Bakr Al-Shatri'}],
+ hashr:[{value:'everyayah-shatri',label:'Abu Bakr Al-Shatri'},{value:'everyayah-basit',label:'Abdul Basit Abdul Samad'},{value:'everyayah-husary',label:'Mahmoud Khalil Al-Husary'}],
+ waqiah:[{value:'everyayah-alafasy',label:'Mishary Rashid Alafasy'},{value:'everyayah-shatri',label:'Abu Bakr Al-Shatri'},{value:'everyayah-basit',label:'Abdul Basit Abdul Samad'}],
+ baqarah:[{value:'everyayah-alafasy',label:'Mishary Rashid Alafasy'},{value:'everyayah-husary',label:'Mahmoud Khalil Al-Husary'},{value:'everyayah-shatri',label:'Abu Bakr Al-Shatri'}],
+ ahzab:[{value:'soundcloud-egzon-ahzab',label:'Egzon Ibrahimi'},{value:'everyayah-alafasy',label:'Mishary Rashid Alafasy'},{value:'everyayah-shatri',label:'Abu Bakr Al-Shatri'}],
+ yasin:[{value:'everyayah-alafasy',label:'Mishary Rashid Alafasy'},{value:'everyayah-basit',label:'Abdul Basit Abdul Samad'},{value:'everyayah-shatri',label:'Abu Bakr Al-Shatri'}]
+};
+const specialEveryAyahFolders={'everyayah-alafasy':'Alafasy_128kbps','everyayah-husary':'Husary_128kbps','everyayah-shatri':'Abu_Bakr_Ash-Shaatree_128kbps','everyayah-basit':'Abdul_Basit_Murattal_192kbps'};
+function updateSpecialReciterOptions(key){
+ const select=el('specialReadingReciter');if(!select)return;
+ const previous=select.value;const options=specialReciterOptions[key]||specialReciterOptions.kursi;
+ select.innerHTML=options.map(o=>'<option value="'+o.value+'">'+o.label+'</option>').join('');
+ if(options.some(o=>o.value===previous))select.value=previous;
+}
+async function loadSpecialReading(key){
+ const item=specialReadings[key];if(!item)return;currentSpecialReading=key;
+ updateSpecialReciterOptions(key);
+ const status=el('specialReadingStatus'),out=el('specialReadingOutput'),audio=el('specialReadingAudio'),embed=el('specialReadingAudioEmbed');
+ status.textContent=tr('আরবি পাঠ ও বাংলা অর্থ লোড হচ্ছে…','Loading Arabic text and Bangla translation…');out.innerHTML='';audio.pause();audio.removeAttribute('src');audio.load();audio.classList.remove('hidden');embed.classList.add('hidden');embed.innerHTML='';specialAudioQueue=[];
+ try{
+  const [ar,bn]=await Promise.all([api('https://api.alquran.cloud/v1/surah/'+item.surah+'/quran-uthmani'),api('https://api.alquran.cloud/v1/surah/'+item.surah+'/bn.bengali')]);
+  const verses=ar.ayahs.filter(v=>v.numberInSurah>=item.start&&v.numberInSurah<=item.end);
+  out.innerHTML=verses.map(v=>{const t=bn.ayahs.find(x=>x.numberInSurah===v.numberInSurah);return '<div class="islamic-ayah"><div class="islamic-arabic">'+esc(v.text)+' <small>('+v.numberInSurah+')</small></div><div class="islamic-translation">'+esc(t?.text||'')+'</div></div>'}).join('');
+  const reciter=el('specialReadingReciter')?.value||'everyayah-alafasy';
+  if(key==='ahzab'&&reciter==='soundcloud-egzon-ahzab'){
+   audio.classList.add('hidden');embed.classList.remove('hidden');
+   const track='https://soundcloud.com/aakasha-jabeen-610217206/surat-al-ahzab-35-by-egzon-1';
+   const widget='https://w.soundcloud.com/player/?url='+encodeURIComponent(track)+'&auto_play=false&hide_related=true&show_comments=false&visual=true';
+   embed.innerHTML='<iframe title="Egzon Ibrahimi — Surah Al-Ahzab 35" width="100%" height="166" scrolling="no" frameborder="0" allow="autoplay" src="'+widget+'"></iframe><small>তিলাওয়াত: Egzon Ibrahimi • অডিও: SoundCloud</small>';
+  }else{
+   const folder=specialEveryAyahFolders[reciter]||specialEveryAyahFolders['everyayah-alafasy'];
+   specialAudioQueue=verses.map(v=>'https://everyayah.com/data/'+folder+'/'+String(item.surah).padStart(3,'0')+String(v.numberInSurah).padStart(3,'0')+'.mp3');
+   specialAudioIndex=0;audio.src=specialAudioQueue[0]||'';audio.load();
+   audio.onerror=()=>{status.textContent=tr('এই তিলাওয়াতের অডিও লোড হয়নি। অন্য ক্বারী নির্বাচন করুন।','This recitation audio could not be loaded. Please choose another reciter.');};
+   audio.onended=()=>{specialAudioIndex++;if(specialAudioIndex<specialAudioQueue.length){audio.src=specialAudioQueue[specialAudioIndex];audio.play().catch(()=>{});}};
+  }
+  const reciterName=el('specialReadingReciter')?.selectedOptions?.[0]?.textContent||'Mishary Rashid Alafasy';
+  status.textContent=item.title+' • '+verses.length+' '+tr('টি আয়াত • তিলাওয়াত: '+reciterName,'verses • Recitation: '+reciterName);
+ }catch(e){status.textContent=tr('কুরআনের পাঠ লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।','Could not load Quran text. Check your internet connection.');}
+}
+document.querySelectorAll('[data-special-reading]').forEach(b=>b.addEventListener('click',()=>{const tiles=el('specialReadingOptions'),detail=el('specialReadingDetail');tiles?.classList.add('hidden');detail?.classList.remove('hidden');loadSpecialReading(b.dataset.specialReading);detail?.scrollIntoView({behavior:'smooth',block:'start'});}));
+el('specialBackToCards')?.addEventListener('click',()=>{el('specialReadingAudio')?.pause();el('specialReadingAudioEmbed').innerHTML='';el('specialReadingAudioEmbed').classList.add('hidden');el('specialReadingDetail')?.classList.add('hidden');el('specialReadingOptions')?.classList.remove('hidden');el('specialReadingStatus').textContent='পাঠ শুরু করতে একটি অপশন নির্বাচন করুন।';});
+el('specialReadingReciter').onchange=()=>loadSpecialReading(currentSpecialReading);
+async function loadSurah(){
+ const n=Number(el('islamicSurah').value)||1;el('islamicQuranStatus').textContent=tr('আরবি ও বাংলা অর্থ লোড হচ্ছে…','Loading Arabic and Bangla translation…');
+ try{const [a,b]=await Promise.all([api('https://api.alquran.cloud/v1/surah/'+n+'/quran-uthmani'),api('https://api.alquran.cloud/v1/surah/'+n+'/bn.bengali')]);el('islamicAyahs').innerHTML=a.ayahs.map((v,i)=>'<div class="islamic-ayah"><div class="islamic-arabic">'+esc(v.text)+' <small>('+v.numberInSurah+')</small></div><div class="islamic-translation">'+esc(b.ayahs[i]?.text||'')+'</div></div>').join('');el('islamicQuranStatus').textContent=a.englishName+' • '+a.ayahs.length+' '+tr('আয়াত','verses')}catch(e){el('islamicQuranStatus').textContent=tr('কুরআনের আরবি ও বাংলা অর্থ লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।','Quran Arabic and Bangla translation could not load. Check internet.')}
+ const pad=String(n).padStart(3,'0');
+ const reciters=[
+  {name:'Mishary Rashid Alafasy',url:'https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/'+n+'.mp3'},
+  {name:'Abdur Rahman Al-Sudais',url:'https://server11.mp3quran.net/sds/'+pad+'.mp3'},
+  {name:'Maher Al-Muaiqly',url:'https://server12.mp3quran.net/maher/'+pad+'.mp3'},
+  {name:'Saad Al-Ghamdi',url:'https://cdn.mp3quran.net/audio/saad-ghamdi/r1/'+pad+'.mp3'},
+  {name:'Abdur Rahman Al-Ossi',url:'https://cdn.mp3quran.net/audio/abdulrahman-oosi/r1/'+pad+'.mp3'}
+ ];
+ el('islamicReciter').innerHTML=reciters.map(x=>'<option value="'+esc(x.url)+'">'+esc(x.name)+'</option>').join('');
+ el('islamicAudio').src=reciters[0].url;
+ el('islamicReciter').onchange=()=>{el('islamicAudio').src=el('islamicReciter').value;el('islamicAudio').load()};
+ el('islamicQuranStatus').textContent+=' • '+tr('৫ জন নির্ধারিত কারির তিলাওয়াত নির্বাচন করুন','Choose from the 5 selected reciters');
+}
+ const duas=[
+['رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ','হে আমাদের রব! দুনিয়া ও আখিরাতে কল্যাণ দিন এবং আগুনের শাস্তি থেকে রক্ষা করুন।','সূরা আল-বাকারা ২:২০১'],
+['رَبِّ زِدْنِي عِلْمًا','হে আমার রব! আমার জ্ঞান বৃদ্ধি করুন।','সূরা ত্ব-হা ২০:১১৪'],
+['رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ','হে আমাদের রব! আমরা নিজেদের প্রতি জুলুম করেছি। ক্ষমা ও দয়া না করলে আমরা ক্ষতিগ্রস্ত হব।','সূরা আল-আ’রাফ ৭:২৩'],
+['رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً','হে আমাদের রব! হিদায়াতের পর আমাদের অন্তরকে বক্র করবেন না এবং রহমত দান করুন।','সূরা আলে ইমরান ৩:৮'],
+['رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ','হে আমার রব! আমাকে, আমার পিতা-মাতাকে ও মুমিনদের হিসাবের দিনে ক্ষমা করুন।','সূরা ইবরাহিম ১৪:৪১'],
+['رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا أَوْ أَخْطَأْنَا','হে আমাদের রব! আমরা ভুলে গেলে বা ভুল করলে আমাদের পাকড়াও করবেন না।','সূরা আল-বাকারা ২:২৮৬'],
+['رَبَّنَا أَفْرِغْ عَلَيْنَا صَبْرًا وَثَبِّتْ أَقْدَامَنَا وَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ','হে আমাদের রব! আমাদের ধৈর্য দিন, পদক্ষেপ দৃঢ় রাখুন এবং সাহায্য করুন।','সূরা আল-বাকারা ২:২৫০'],
+['رَبَّنَا لَا تَجْعَلْنَا مَعَ الْقَوْمِ الظَّالِمِينَ','হে আমাদের রব! আমাদের জালিম সম্প্রদায়ের অন্তর্ভুক্ত করবেন না।','সূরা আল-আ’রাফ ৭:৪৭'],
+['رَبَّنَا لَا تَجْعَلْنَا فِتْنَةً لِلْقَوْمِ الظَّالِمِينَ وَنَجِّنَا بِرَحْمَتِكَ مِنَ الْقَوْمِ الْكَافِرِينَ','হে আমাদের রব! আমাদের জালিমদের পরীক্ষার পাত্র করবেন না এবং আপনার রহমতে রক্ষা করুন।','সূরা ইউনুস ১০:৮৫–৮৬'],
+['رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي رَبَّنَا وَتَقَبَّلْ دُعَاءِ','হে আমার রব! আমাকে ও আমার বংশধরদের নামাজ প্রতিষ্ঠাকারী করুন এবং দোয়া কবুল করুন।','সূরা ইবরাহিম ১৪:৪০'],
+['رَبَّنَا آتِنَا مِنْ لَدُنْكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا','হে আমাদের রব! আপনার পক্ষ থেকে রহমত দিন এবং আমাদের কাজ সঠিকভাবে সম্পন্ন করুন।','সূরা আল-কাহফ ১৮:১০'],
+['رَبَّنَا آمَنَّا فَاغْفِرْ لَنَا وَارْحَمْنَا وَأَنْتَ خَيْرُ الرَّاحِمِينَ','হে আমাদের রব! আমরা ঈমান এনেছি। আমাদের ক্ষমা ও দয়া করুন; আপনিই শ্রেষ্ঠ দয়ালু।','সূরা আল-মুমিনুন ২৩:১০৯'],
+['رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا','হে আমাদের রব! পরিবার-পরিজনকে চোখের শীতলতা করুন এবং মুত্তাকিদের নেতা করুন।','সূরা আল-ফুরকান ২৫:৭৪'],
+['رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ','হে আমাদের রব! আমাদের এবং ঈমানে অগ্রগামী ভাইদের ক্ষমা করুন।','সূরা আল-হাশর ৫৯:১০'],
+['رَبَّنَا عَلَيْكَ تَوَكَّلْنَا وَإِلَيْكَ أَنَبْنَا وَإِلَيْكَ الْمَصِيرُ','হে আমাদের রব! আমরা আপনার ওপর ভরসা করেছি, আপনার দিকেই ফিরেছি এবং আপনার কাছেই প্রত্যাবর্তন।','সূরা আল-মুমতাহিনা ৬০:৪'],
+['رَبَّنَا إِنَّنَا آمَنَّا فَاغْفِرْ لَنَا ذُنُوبَنَا وَقِنَا عَذَابَ النَّارِ','হে আমাদের রব! আমরা ঈমান এনেছি। আমাদের পাপ ক্ষমা করুন এবং আগুনের শাস্তি থেকে রক্ষা করুন।','সূরা আলে ইমরান ৩:১৬'],
+['رَبَّنَا اغْفِرْ لَنَا ذُنُوبَنَا وَإِسْرَافَنَا فِي أَمْرِنَا وَثَبِّتْ أَقْدَامَنَا','হে আমাদের রব! আমাদের পাপ ও সীমালঙ্ঘন ক্ষমা করুন এবং পদক্ষেপ দৃঢ় রাখুন।','সূরা আলে ইমরান ৩:১৪৭'],
+['رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَى وَالِدَيَّ','হে আমার রব! আপনার অনুগ্রহের কৃতজ্ঞতা প্রকাশের তাওফিক দিন।','সূরা আন-নামল ২৭:১৯'],
+['رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ','হে আমাদের রব! আমাদের পক্ষ থেকে কবুল করুন। নিশ্চয়ই আপনি সর্বশ্রোতা, সর্বজ্ঞ।','সূরা আল-বাকারা ২:১২৭'],
+['رَبَّنَا وَاجْعَلْنَا مُسْلِمَيْنِ لَكَ وَمِنْ ذُرِّيَّتِنَا أُمَّةً مُسْلِمَةً لَكَ','হে আমাদের রব! আমাদের দুজনকে আপনার অনুগত করুন এবং আমাদের বংশধরদের মধ্যেও অনুগত উম্মত সৃষ্টি করুন।','সূরা আল-বাকারা ২:১২৮']
+];
+const duaAudioRefs=[['2:201'],['20:114'],['7:23'],['3:8'],['14:41'],['2:286'],['2:250'],['7:47'],['10:85','10:86'],['14:40'],['18:10'],['23:109'],['25:74'],['59:10'],['60:4'],['3:16'],['3:147'],['27:19'],['2:127'],['2:128']];
+let duaAudio=new Audio(),activeDua=-1,duaQueue=[],duaQueueIndex=0;
+async function playDua(i){if(activeDua===i&&!duaAudio.paused){duaAudio.pause();activeDua=-1;renderDuaAudioButtons();return}duaAudio.pause();activeDua=i;duaQueue=duaAudioRefs[i]||[];duaQueueIndex=0;renderDuaAudioButtons();try{await playNextDuaAyah()}catch(e){activeDua=-1;renderDuaAudioButtons();el('islamicDuaAudioStatus').textContent=tr('অডিও চালু হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।','Audio could not play. Check your internet connection.')}}
+async function playNextDuaAyah(){if(activeDua<0||duaQueueIndex>=duaQueue.length){activeDua=-1;renderDuaAudioButtons();return}const ref=duaQueue[duaQueueIndex++],result=await api('https://api.alquran.cloud/v1/ayah/'+ref+'/ar.alafasy');if(!result.audio)throw Error('Audio unavailable');duaAudio.src=result.audio;duaAudio.onended=()=>playNextDuaAyah().catch(()=>{activeDua=-1;renderDuaAudioButtons()});await duaAudio.play();renderDuaAudioButtons()}
+function renderDuaAudioButtons(){document.querySelectorAll('[data-dua-play]').forEach(b=>{const on=Number(b.dataset.duaPlay)===activeDua&&!duaAudio.paused;b.textContent=on?tr('বিরতি','Pause'):tr('শুনুন','Play')})}
+function renderDuas(){el('islamicDuaList').innerHTML=duas.map((d,i)=>'<div class="islamic-ayah"><div class="islamic-translation"><b>'+tr('দোয়া '+(i+1),'Dua '+(i+1))+'</b> <button type="button" class="secondary" data-dua-play="'+i+'">'+tr('শুনুন','Play')+'</button></div><div class="islamic-arabic">'+d[0]+'</div><div class="islamic-translation">'+d[1]+'</div><small class="muted">'+d[2]+'</small></div>').join('')+'<p class="islamic-status" id="islamicDuaAudioStatus">'+tr('প্রতিটি দোয়ার সংশ্লিষ্ট কুরআনের আয়াতের তিলাওয়াত আলাদাভাবে শুনতে পারবেন।','Play the corresponding Quranic verse recitation for each dua.')+'</p>';document.querySelectorAll('[data-dua-play]').forEach(b=>b.onclick=()=>playDua(Number(b.dataset.duaPlay)))}
+ async function ramadan(){
+ const division=el('islamicRamadanDivision').value||'Dhaka',selected=el('islamicRamadanMonth').value||'2027-02',p=selected.split('-'),year=Number(p[0]),month=Number(p[1]);
+ const cities={Dhaka:'Dhaka',Chittagong:'Chittagong',Rajshahi:'Rajshahi',Khulna:'Khulna',Barisal:'Barisal',Sylhet:'Sylhet',Rangpur:'Rangpur',Mymensingh:'Mymensingh'};
+ const labels={Dhaka:'ঢাকা',Chittagong:'চট্টগ্রাম',Rajshahi:'রাজশাহী',Khulna:'খুলনা',Barisal:'বরিশাল',Sylhet:'সিলেট',Rangpur:'রংপুর',Mymensingh:'ময়মনসিংহ'};
+ const first=new Date((el('islamicRamadanStart').value||'2027-02-09')+'T00:00:00'),firstMs=first.getTime();
+ el('islamicRamadanStatus').textContent=tr('২০২৭ সালের সময়সূচি লোড হচ্ছে…','Loading 2027 timetable…');el('islamicRamadanCalendar').innerHTML='';
+ try{const days=await api('https://api.aladhan.com/v1/calendarByCity/'+year+'/'+month+'?city='+encodeURIComponent(cities[division])+'&country=Bangladesh&method=1&school=1');if(!Array.isArray(days)||!days.length)throw Error('No timetable data');
+ el('islamicRamadanCalendar').innerHTML='<div class="islamic-calendar-row"><b>'+tr('তারিখ','Date')+'</b><b>'+tr('রমজান','Ramadan')+'</b><b>'+tr('সেহরি শেষ','Suhoor ends')+'</b><b>'+tr('ইফতার','Iftar')+'</b></div>'+days.map(x=>{const gd=x.date.gregorian,dt=new Date(Number(gd.year),Number(gd.month.number)-1,Number(gd.day)),delta=Math.round((dt.getTime()-firstMs)/86400000),rday=delta>=0&&delta<30?tr('রমজান '+(delta+1),'Ramadan '+(delta+1)):'—';return '<div class="islamic-calendar-row"><span>'+esc(gd.day)+' '+esc(gd.month.en)+'</span><span>'+rday+'</span><span>'+esc((x.timings.Fajr||'--').split(' ')[0])+'</span><span>'+esc((x.timings.Maghrib||'--').split(' ')[0])+'</span></div>'}).join('');
+ el('islamicRamadanStatus').textContent=(labels[division]||division)+' • '+(month===2?tr('ফেব্রুয়ারি ২০২৭','February 2027'):tr('মার্চ ২০২৭','March 2027'))+' • '+tr('গণনাভিত্তিক সময়; চাঁদ দেখা ও ইসলামিক ফাউন্ডেশনের ঘোষণায় প্রথম রমজানের তারিখ আপডেট করুন।','Calculated times. Update the first Ramadan date after the moon-sighting and Islamic Foundation announcement.');
+ }catch(e){el('islamicRamadanStatus').textContent=tr('ক্যালেন্ডার লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।','Calendar could not load. Check your internet connection.')+' ('+(e.message||'')+')'}
+}
+ function previewTone(id){
+ const kind=el(id).value;
+ const base=window.AndroidBridge?'file:///android_res/raw/':'audio/';
+ const audioSources={
+  azan1:base+'azan1.mp3',
+  azan2:window.AndroidBridge?'file:///android_res/raw/azan2.ogg':'https://commons.wikimedia.org/wiki/Special:Redirect/file/Beautiful_adhan.ogg',
+  azan3:base+'azan3.mp3',
+  azan4:base+'azan4.mp3',
+  general:base+'general_ringtone.mp3'
+ };
+ const url=audioSources[kind];if(!url){el('islamicAlertStatus').textContent=tr('অডিও নির্বাচন পাওয়া যায়নি।','Audio selection not found.');return}
+ try{window.__hisabPreviewAudio=window.__hisabPreviewAudio||new Audio();window.__hisabPreviewAudio.pause();window.__hisabPreviewAudio.src=url;window.__hisabPreviewAudio.currentTime=0;window.__hisabPreviewAudio.play().then(()=>{el('islamicAlertStatus').textContent=tr('নির্বাচিত রিংটোন বাজছে।','Playing selected ringtone.')}).catch(()=>{el('islamicAlertStatus').textContent=tr('অডিও চালু হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।','Audio could not play. Check internet connection.')})}catch(e){el('islamicAlertStatus').textContent=tr('অডিও প্রিভিউ চালু করা যায়নি।','Audio preview is unavailable.')}
+ }
+ const commonTone=el('islamicCommonTone');if(commonTone){commonTone.value=sounds.ringtone;commonTone.onchange=()=>{sounds.ringtone=commonTone.value;save();scheduleNativeAlarms()}}
+  if(el('islamicExactAlarmAccess'))el('islamicExactAlarmAccess').onclick=()=>{if(window.AndroidBridge?.requestExactAlarmAccess){window.AndroidBridge.requestExactAlarmAccess();el('islamicAlertStatus').textContent=tr('Android-এর অ্যালার্ম অনুমতি চালু করুন।','Enable the Android exact-alarm permission.')}else el('islamicAlertStatus').textContent=tr('এই অনুমতি শুধু Android APK-তে পাওয়া যায়।','This permission is available in the Android APK only.')};
+ document.querySelectorAll('[data-preview-tone]').forEach(b=>b.onclick=()=>previewTone(b.dataset.previewTone));
+ el('islamicCity').value=city;el('islamicCitySave').onclick=()=>{save();prayer();ramadan()};el('islamicSurah').onchange=loadSurah;el('islamicRamadanLoad').onclick=ramadan;el('islamicRamadanMonth').onchange=ramadan;el('islamicRamadanDivision').value=data.ramadanDivision||'Dhaka';el('islamicRamadanMonth').value=data.ramadanMonth||'2027-02';el('islamicRamadanStart').value=data.ramadanStart||'2027-02-09';el('islamicRamadanDivision').onchange=()=>{save();ramadan()};el('islamicRamadanStart').onchange=()=>{save();ramadan()};
+ const dhikrSelect=el('islamicDhikr');if(dhikrSelect){dhikrSelect.value=currentDhikr;count=Number(tasbihCounts[currentDhikr]||0);el('islamicCount').textContent=count.toLocaleString(bn()?'bn-BD':'en-US');dhikrSelect.onchange=()=>{currentDhikr=dhikrSelect.value;count=Number(tasbihCounts[currentDhikr]||0);el('islamicCount').textContent=count.toLocaleString(bn()?'bn-BD':'en-US');save()}}el('islamicCountBtn').onclick=()=>{count++;tasbihCounts[currentDhikr]=count;el('islamicCount').textContent=count.toLocaleString(bn()?'bn-BD':'en-US');save()};el('islamicCountReset').onclick=()=>{if(!window.confirm(tr('এই যিকিরের গণনা শূন্য করতে চান?','Reset the count for this dhikr?')))return;count=0;tasbihCounts[currentDhikr]=0;el('islamicCount').textContent='০';save()};
+ renderDuas();window.setIslamicLanguage=language;language();prayer();quran();ramadan();
+})();
+
+ const oldApplyLanguage=applyLanguage;
+ applyLanguage=function(){oldApplyLanguage();if(window.setIslamicLanguage)window.setIslamicLanguage();const n=$('islamicNavLabel');if(n)n.textContent=currentLang==='bn'?'দৈনিক কুরআন পাঠ':'Daily Quran Reading';};
+ if($('languageSelect'))$('languageSelect').addEventListener('change',()=>setTimeout(()=>window.setIslamicLanguage(),0));
+ if($('settingsLanguageSelect'))$('settingsLanguageSelect').addEventListener('change',()=>setTimeout(()=>window.setIslamicLanguage(),0));
+ window.setIslamicLanguage();
+ </script>
+<script id="islamic-feature-navigation">
+(()=>{
+ const root=document.getElementById('islamic');if(!root)return;
+ const home=document.getElementById('islamicHome');
+ function show(name){home.classList.toggle('hidden',name!=='home');root.querySelectorAll('[id^="islamicView-"]').forEach(v=>v.classList.toggle('hidden',v.id!=='islamicView-'+name));}
+ root.querySelectorAll('[data-islamic-open]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.islamicOpen)));
+ root.querySelectorAll('[data-islamic-back]').forEach(b=>b.addEventListener('click',()=>show('home')));
+ const city=document.getElementById('islamicCity'),cityHome=document.getElementById('islamicHomeCity');
+ try{const s=JSON.parse(localStorage.getItem('amarHisab_islamic_v1')||'{}');if(city&&s.city)city.value=s.city;if(cityHome&&s.city)cityHome.textContent=s.city+', Bangladesh'}catch(e){}
+ if(city){city.addEventListener('change',()=>{if(cityHome)cityHome.textContent=city.value+', Bangladesh'});const save=document.getElementById('islamicCitySave');if(save)save.addEventListener('click',()=>{if(cityHome)cityHome.textContent=city.value+', Bangladesh'})}
+ function syncLanguage(){let bengali=true;try{bengali=currentLang==='bn'}catch(e){};root.querySelectorAll('[data-islamic-bn]').forEach(x=>x.textContent=bengali?x.dataset.islamicBn:x.dataset.islamicEn)}
+ const baseLanguage=window.setIslamicLanguage;
+ window.setIslamicLanguage=function(){if(baseLanguage)baseLanguage();syncLanguage()};
+ show('home');syncLanguage();
+})();
+</script>
+</body></html>

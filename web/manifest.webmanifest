@@ -1,0 +1,19 @@
+{
+  "name": "Hisab – Duniya & Akhirat",
+  "short_name": "Hisab",
+  "description": "হিসাব — দুনিয়া ও আখিরাত | দুনিয়ার হিসাব, আখিরাতের প্রস্তুতি",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f7f7",
+  "theme_color": "#0f766e",
+  "lang": "bn",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
