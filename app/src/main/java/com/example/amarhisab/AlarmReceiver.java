@@ -14,9 +14,15 @@ import android.os.Build;
 
 public class AlarmReceiver extends BroadcastReceiver {
   private Uri soundFor(Context context, String sound) {
-    if ("birds".equals(sound)) return RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE);
-    if ("chime".equals(sound)) return RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM);
-    return RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
+    String packageName = context.getPackageName();
+    switch (sound) {
+      case "azan1": return Uri.parse("android.resource://" + packageName + "/" + R.raw.azan1);
+      case "azan2": return Uri.parse("android.resource://" + packageName + "/" + R.raw.azan2);
+      case "azan3": return Uri.parse("android.resource://" + packageName + "/" + R.raw.azan3);
+      case "azan4": return Uri.parse("android.resource://" + packageName + "/" + R.raw.azan4);
+      case "general": return Uri.parse("android.resource://" + packageName + "/" + R.raw.general_ringtone);
+      default: return RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM);
+    }
   }
 
   @Override public void onReceive(Context context, Intent intent) {
