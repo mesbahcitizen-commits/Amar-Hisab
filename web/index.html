@@ -879,7 +879,7 @@ function renderDuas(){el('islamicDuaList').innerHTML=duas.map((d,i)=>'<div class
  const base=window.AndroidBridge?'file:///android_res/raw/':'audio/';
  const audioSources={
   azan1:base+'azan1.mp3',
-  azan2:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Beautiful_adhan.ogg',
+  azan2:window.AndroidBridge?'file:///android_res/raw/azan2.ogg':'https://commons.wikimedia.org/wiki/Special:Redirect/file/Beautiful_adhan.ogg',
   azan3:base+'azan3.mp3',
   azan4:base+'azan4.mp3',
   general:base+'general_ringtone.mp3'
