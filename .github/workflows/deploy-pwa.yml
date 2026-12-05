@@ -22,6 +22,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Prepare ringtone audio files
+        run: python3 scripts/prepare-audio-assets.py web/audio
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload PWA site
