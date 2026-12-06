@@ -798,12 +798,14 @@ async function loadSpecialReading(key){
  try{
   const [ar,bn]=await Promise.all([api('https://api.alquran.cloud/v1/surah/'+item.surah+'/quran-uthmani'),api('https://api.alquran.cloud/v1/surah/'+item.surah+'/bn.bengali')]);
   const verses=ar.ayahs.filter(v=>v.numberInSurah>=item.start&&v.numberInSurah<=item.end);
-  out.innerHTML=verses.map(v=>{const t=bn.ayahs.find(x=>x.numberInSurah===v.numberInSurah);return '<div class="islamic-ayah"><div class="islamic-arabic">'+esc(v.text)+' <small>('+v.numberInSurah+')</small></div><div class="islamic-translation">'+esc(t?.text||'')+'</div></div>'}).join('');
+  out.innerHTML='<div class="islamic-ayah"><div class="islamic-arabic" lang="ar" dir="rtl" style="font-size:1.5em;text-align:center;margin-bottom:12px">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="islamic-translation" style="text-align:center;margin-bottom:16px">পরম করুণাময়, অসীম দয়ালু আল্লাহর নামে</div></div>'+verses.map(v=>{const t=bn.ayahs.find(x=>x.numberInSurah===v.numberInSurah);return '<div class="islamic-ayah"><div class="islamic-arabic">'+esc(v.text)+' <small>('+v.numberInSurah+')</small></div><div class="islamic-translation">'+esc(t?.text||'')+'</div></div>'}).join('');
   const reciter=el('specialReadingReciter')?.value||'everyayah-alafasy';
   const isEgzon=key==='ahzab'&&reciter==='soundcloud-egzon-ahzab';
   const folder=isEgzon?specialEveryAyahFolders['everyayah-alafasy']:(specialEveryAyahFolders[reciter]||specialEveryAyahFolders['everyayah-alafasy']);
-  // Use one verified Alafasy ayah-1 clip as the dedicated Bismillah opening for every collection and reciter.
-  const basmalaAudio='https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3';
+  // Surah Al-Fatihah, ayah 1 is the standalone Bismillah clip in the matching EveryAyah reciter folder.
+  // Always play this separate clip first; do not use the full Surah Al-Fatihah audio file.
+  const basmalaFolder=isEgzon?specialEveryAyahFolders['everyayah-alafasy']:folder;
+  const basmalaAudio='https://everyayah.com/data/'+basmalaFolder+'/001001.mp3';
   if(isEgzon){
    const track='https://soundcloud.com/aakasha-jabeen-610217206/surat-al-ahzab-35-by-egzon-1';
    const widget='https://w.soundcloud.com/player/?url='+encodeURIComponent(track)+'&auto_play=false&hide_related=true&show_comments=false&visual=true';
