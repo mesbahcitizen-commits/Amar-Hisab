@@ -22,6 +22,27 @@ function createWindow() {
     ? path.join(__dirname, 'web', 'index.html')
     : path.join(__dirname, '..', 'web', 'index.html');
 
+  win.webContents.on('did-finish-load', () => {
+    // Keep the Finance / Other Accounts shortcut visible in every Windows installer build.
+    win.webContents.executeJavaScript("document.body.classList.add('windows-installer')");
+    win.webContents.insertCSS(`
+      body.windows-installer { padding-bottom: 110px !important; }
+      body.windows-installer .main-nav {
+        grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+      }
+      body.windows-installer .main-nav button[data-tab="finance"] {
+        display: flex !important;
+        visibility: visible !important;
+      }
+      @media (max-width: 700px) {
+        body.windows-installer { padding-bottom: 170px !important; }
+        body.windows-installer .main-nav {
+          grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        }
+      }
+    `);
+  });
+
   win.loadFile(indexPath).catch((error) => {
     console.error('Unable to load Hisab – Duniya & Akhirat:', error);
     dialog.showErrorBox(
