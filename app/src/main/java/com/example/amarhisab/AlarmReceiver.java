@@ -21,6 +21,7 @@ public class AlarmReceiver extends BroadcastReceiver {
       case "azan3": return Uri.parse("android.resource://" + packageName + "/" + R.raw.azan3);
       case "azan4": return Uri.parse("android.resource://" + packageName + "/" + R.raw.azan4);
       case "general": return Uri.parse("android.resource://" + packageName + "/" + R.raw.general_ringtone);
+      case "none": return null;
       default: return RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM);
     }
   }
