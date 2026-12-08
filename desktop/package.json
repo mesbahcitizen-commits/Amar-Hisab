@@ -1,0 +1,49 @@
+{
+  "name": "hisab-duniya-akhirat-desktop",
+  "version": "2.1.1",
+  "description": "Hisab – Duniya & Akhirat | হিসাব — দুনিয়া ও আখিরাত",
+  "author": "Hisab – Duniya & Akhirat",
+  "license": "UNLICENSED",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.amarhisab.desktop",
+    "productName": "Hisab – Duniya & Akhirat",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "web/**/*"
+    ],
+    "extraMetadata": {
+      "main": "main.js"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Hisab-Duniya-Akhirat-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Hisab – Duniya & Akhirat"
+    }
+  }
+}
