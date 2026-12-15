@@ -814,7 +814,7 @@ async function loadSpecialReading(key){
   // Surah Al-Fatihah, ayah 1 is the standalone Bismillah clip in the matching EveryAyah reciter folder.
   // Always play this separate clip first; do not use the full Surah Al-Fatihah audio file.
   const basmalaFolder=isEgzon?specialEveryAyahFolders['everyayah-alafasy']:folder;
-  const basmalaAudio='https://everyayah.com/data/'+basmalaFolder+'/001001.mp3';
+  const basmalaAudio='assets/bismillah.mp3';
   if(isEgzon){
    const track='https://soundcloud.com/aakasha-jabeen-610217206/surat-al-ahzab-35-by-egzon-1';
    const widget='https://w.soundcloud.com/player/?url='+encodeURIComponent(track)+'&auto_play=false&hide_related=true&show_comments=false&visual=true';
