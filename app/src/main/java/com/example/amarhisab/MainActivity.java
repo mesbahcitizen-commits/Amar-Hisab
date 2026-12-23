@@ -90,8 +90,23 @@ public class MainActivity extends Activity {
     }
 
     @JavascriptInterface
+    public String getAlarmPermissionStatus() {
+      AlarmManager manager = (AlarmManager) getSystemService(ALARM_SERVICE);
+      boolean exact = Build.VERSION.SDK_INT < 31 || (manager != null && manager.canScheduleExactAlarms());
+      boolean notifications = Build.VERSION.SDK_INT < 33 ||
+          checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
+      return exact && notifications ? "granted" : "missing";
+    }
+
+    @JavascriptInterface
     public void requestExactAlarmAccess() {
       runOnUiThread(() -> {
+        boolean launched = false;
+        if (Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+          requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 9102);
+          launched = true;
+        }
         if (Build.VERSION.SDK_INT >= 31) {
           AlarmManager manager = (AlarmManager) getSystemService(ALARM_SERVICE);
           if (manager != null && !manager.canScheduleExactAlarms()) {
@@ -99,8 +114,14 @@ public class MainActivity extends Activity {
               Intent intent = new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM);
               intent.setData(Uri.parse("package:" + getPackageName()));
               startActivity(intent);
-            } catch (Exception ignored) { }
+              launched = true;
+            } catch (Exception e) {
+              Toast.makeText(MainActivity.this, "Settings থেকে Alarms & reminders অনুমতি চালু করুন", Toast.LENGTH_LONG).show();
+            }
           }
+        }
+        if (!launched && "granted".equals(getAlarmPermissionStatus())) {
+          Toast.makeText(MainActivity.this, "অ্যালার্ম ও নোটিফিকেশন অনুমতি আগে থেকেই চালু আছে", Toast.LENGTH_LONG).show();
         }
       });
     }
@@ -181,6 +202,8 @@ public class MainActivity extends Activity {
   @Override protected void onResume() {
     super.onResume();
     AlarmScheduler.restore(this);
+    if (webView != null) webView.post(() ->
+        webView.evaluateJavascript("if(window.onAndroidAlarmResume)window.onAndroidAlarmResume();", null));
   }
 
   @Override public void onBackPressed() {
