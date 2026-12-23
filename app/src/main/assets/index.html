@@ -215,16 +215,12 @@ body.home-active .main-nav button{min-height:68px}
 .islamic-time-tabs button.active{background:#0f766e;border-color:#0f766e;color:#fff}
 .extra-prayer-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 12px}
 .extra-prayer-item{padding:12px;border:1px solid #e1eee7;border-radius:12px;background:#f7fbf8}
-.extra-prayer-item b{display:block;color:#176348;font-size:14px}
-.extra-prayer-item strong{display:block;margin-top:5px;font-size:16px;color:#163f31}
-.extra-prayer-item small{display:block;margin-top:4px;color:#647b70;line-height:1.45}
-.weather-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
-.weather-toolbar button{flex:0 0 auto}
+.extra-prayer-item b{display:block;color:#176348;font-size:14px}.extra-prayer-item strong{display:block;margin-top:5px;font-size:16px;color:#163f31}.extra-prayer-item small{display:block;margin-top:4px;color:#647b70;line-height:1.45}
+.weather-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}.weather-toolbar button{flex:0 0 auto}
 .weather-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .weather-main{grid-column:1/-1;padding:17px;border-radius:15px;background:linear-gradient(135deg,#e5f6ee,#eef6ff);text-align:center}
 .weather-main .weather-icon{font-size:34px}.weather-main strong{display:block;font-size:29px;color:#125d46}.weather-main span{font-size:13px;color:#526e63}
-.weather-metric{padding:11px;border-radius:12px;background:#f5f8f6;border:1px solid #e5eee9}
-.weather-metric small{display:block;color:#647b70}.weather-metric b{display:block;margin-top:4px;color:#174c39}
+.weather-metric{padding:11px;border-radius:12px;background:#f5f8f6;border:1px solid #e5eee9}.weather-metric small{display:block;color:#647b70}.weather-metric b{display:block;margin-top:4px;color:#174c39}
 @media(max-width:520px){.islamic-time-tabs{gap:5px}.islamic-time-tabs button{font-size:11px;padding:10px 4px}.extra-prayer-list{grid-template-columns:1fr 1fr}}
 </style></head>
 <body class="home-active">
@@ -336,18 +332,9 @@ body.home-active .main-nav button{min-height:68px}
 <button type="button" id="islamicTabExtraPrayer" data-city-time-tab="extra">অতিরিক্ত নামাজের সময়</button>
 <button type="button" id="islamicTabWeather" data-city-time-tab="weather">আজকের আবহাওয়া</button>
 </div>
-<div id="islamicCityTimePrayerPanel" class="city-time-panel">
-<div class="islamic-prayer-grid" id="islamicPrayerGrid"></div>
-<p class="muted" id="islamicSunTimes"></p>
-</div>
-<div id="islamicCityTimeExtraPanel" class="city-time-panel hidden">
-<div id="islamicExtraPrayerGrid" class="extra-prayer-list"></div>
-<p class="muted">ইশরাক ও চাশতের সময় সূর্যোদয়ের পর হিসাব করা হয়। নিষিদ্ধ সময়ে নফল নামাজ পড়বেন না। তাহিয়্যাতুল অজু ও তাহিয়্যাতুল মসজিদের নির্দিষ্ট দৈনিক সময় নেই।</p>
-</div>
-<div id="islamicCityTimeWeatherPanel" class="city-time-panel hidden">
-<div class="weather-toolbar"><span id="islamicWeatherStatus" class="muted">আবহাওয়া লোড হচ্ছে…</span><button type="button" class="secondary" id="islamicWeatherRefresh">↻ আপডেট</button></div>
-<div id="islamicWeatherContent" class="weather-content"><span class="muted">অনলাইন তথ্যের অপেক্ষায়…</span></div>
-</div></div></div>
+<div id="islamicCityTimePrayerPanel" class="city-time-panel"><div class="islamic-prayer-grid" id="islamicPrayerGrid"></div><p class="muted" id="islamicSunTimes"></p></div>
+<div id="islamicCityTimeExtraPanel" class="city-time-panel hidden"><div id="islamicExtraPrayerGrid" class="extra-prayer-list"></div><p class="muted">ইশরাক ও চাশতের সময় সূর্যোদয়ের পর হিসাব করা হয়। নিষিদ্ধ সময়ে নফল নামাজ পড়বেন না। তাহিয়্যাতুল অজু ও তাহিয়্যাতুল মসজিদের নির্দিষ্ট দৈনিক সময় নেই।</p></div>
+<div id="islamicCityTimeWeatherPanel" class="city-time-panel hidden"><div class="weather-toolbar"><span id="islamicWeatherStatus" class="muted">আবহাওয়া লোড হচ্ছে…</span><button type="button" class="secondary" id="islamicWeatherRefresh">↻ আপডেট</button></div><div id="islamicWeatherContent" class="weather-content"><span class="muted">অনলাইন তথ্যের অপেক্ষায়…</span></div></div></div></div>
 <div id="islamicView-duas" class="islamic-view hidden"><div class="islamic-view-head"><button class="islamic-back" data-islamic-back type="button">← ফিরে যান</button><h2>🤲 দোয়া ও যিকির</h2></div>
 <div class="islamic-card"><h3 id="islamicDuaTitle">দোয়া ও যিকির</h3><div id="islamicDuaList"></div></div></div>
 <div id="islamicView-tasbih" class="islamic-view hidden"><div class="islamic-view-head"><button class="islamic-back" data-islamic-back type="button">← ফিরে যান</button><h2>📿 ডিজিটাল তাসবিহ</h2></div>
@@ -889,12 +876,19 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventLis
   try{
    const now=new Date(),months=[[now.getFullYear(),now.getMonth()+1],[now.getMonth()===11?now.getFullYear()+1:now.getFullYear(),now.getMonth()===11?1:now.getMonth()+2]];
    const responses=await Promise.all(months.map(([y,m])=>api('https://api.aladhan.com/v1/calendarByCity/'+y+'/'+m+'?city='+encodeURIComponent(el('islamicCity').value.trim()||city)+'&country=Bangladesh&method=1&school=1').catch(()=>[])));
-   const rows=responses.flat(),items=[],limit=now.getTim function clockMinutes(value){const m=String(value||'').match(/(\\d{1,2}):(\\d{2})/);return m?Number(m[1])*60+Number(m[2]):null}
+   const rows=responses.flat(),items=[],limit=now.getTime()+24*86400000;
+   const add=(day,key,title,sound)=>{const t=String(day.timings[key]||'').split(' ')[0],parts=t.split(':');if(parts.length<2)return;const y=Number(day.date.gregorian.year),m=Number(day.date.gregorian.month.number)-1,d=Number(day.date.gregorian.day),at=new Date(y,m,d,Number(parts[0]),Number(parts[1])).getTime();if(at>now.getTime()+5000&&at<limit)items.push({id:key+'-'+y+'-'+m+'-'+d+'-'+title,at,title,sound})};
+   rows.forEach(day=>{if(prefs.prayer)[['Fajr','ফজরের নামাজ'],['Dhuhr','যোহরের নামাজ'],['Asr','আসরের নামাজ'],['Maghrib','মাগরিবের নামাজ'],['Isha','এশার নামাজ']].forEach(([k,t])=>add(day,k,t,sounds.prayer));if(prefs.iftar)add(day,'Maghrib','ইফতারের সময়',sounds.iftar);if(prefs.sehri)add(day,'Fajr','সেহরির শেষ সময়',sounds.sehri);});
+   if(window.AndroidBridge&&typeof window.AndroidBridge.scheduleAlarms==='function')window.AndroidBridge.scheduleAlarms(JSON.stringify(items));else scheduleBrowserAlarms(items);
+  }catch(e){if(el('islamicAlertStatus'))el('islamicAlertStatus').textContent=tr('অ্যালার্মের সময়সূচি আপডেট করা যায়নি। ইন্টারনেট ও অনুমতি পরীক্ষা করুন।','Alarm schedule could not update. Check internet and permissions.');}
+ }
+ async function api(url){const r=await fetch(url);if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();if(j.code&&j.code!==200)throw Error(j.status||'API error');return j.data}
+ function language(){set('islamicTitle','🕌 দৈনিক কুরআন পাঠ','🕌 Daily Quran Reading');set('islamicSubtitle','কুরআন, নামাজের সময়, দোয়া ও রমজান সঙ্গী','Quran, prayer times, duas and Ramadan companion');set('islamicLocationTitle','📍 শহর ও নামাজের সময়','📍 City & Prayer Times');set('islamicTabFivePrayer','পাঁচ ওয়াক্ত নামাজের সময়','Five Daily Prayer Times');set('islamicTabExtraPrayer','অতিরিক্ত নামাজের সময়','Additional Prayer Times');set('islamicTabWeather','আজকের আবহাওয়া','Today’s Weather');set('islamicWeatherRefresh','↻ আপডেট','↻ Refresh');set('islamicCitySave','সময় আপডেট','Update Times');set('islamicAlertTitle','🔔 অ্যালার্ম সেটিংস','🔔 Alert Settings');set('islamicExactAlarmAccess','Android অ্যালার্ম অনুমতি দিন','Allow Android Alarm Permission');set('islamicPrayerAlertLabel','নামাজের সময় অ্যালার্ম','Prayer-time alert');set('islamicIftarAlertLabel','ইফতারের সময় অ্যালার্ম','Iftar alert');set('islamicSehriAlertLabel','সেহরির শেষ সময়ে অ্যালার্ম','Suhoor-end alert');set('islamicTasbihTitle','📿 ডিজিটাল তাসবিহ','📿 Digital Tasbih');set('islamicCountBtn','গণনা','Count');set('islamicCountReset','রিসেট','Reset');set('islamicQuranTitle','📖 পবিত্র কুরআন','📖 Holy Quran');set('islamicDuaTitle','🤲 দোয়া ও যিকির','🤲 Duas & Dhikr');set('islamicRamadanTitle','🌙 রমজান ক্যালেন্ডার ও সেহরি-ইফতার','🌙 Ramadan Calendar & Suhoor-Iftar');set('islamicRamadanLoad','ক্যালেন্ডার দেখুন','Load Calendar');if(el('islamicRamadanMonth')&&el('islamicRamadanMonth').options.length>=2){el('islamicRamadanMonth').options[0].textContent=tr('ফেব্রুয়ারি ২০২৭','February 2027');el('islamicRamadanMonth').options[1].textContent=tr('মার্চ ২০২৭','March 2027')}document.querySelectorAll('[data-dua-bn]').forEach(x=>x.textContent=bn()?x.dataset.duaBn:x.dataset.duaEn);if(el('islamicCount'))el('islamicCount').textContent=count.toLocaleString(bn()?'bn-BD':'en-US')}
+ function clockMinutes(value){const m=String(value||'').match(/(\d{1,2}):(\d{2})/);return m?Number(m[1])*60+Number(m[2]):null}
  function clockText(total){const n=((total%1440)+1440)%1440,h=Math.floor(n/60),m=n%60;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')}
  function plusMinutes(value,amount){const n=clockMinutes(value);return n===null?'--':clockText(n+amount)}
  function renderExtraPrayers(t){
-  const x=t.timings||{},sunrise=x.Sunrise||'--',sunset=x.Sunset||'--',fajr=x.Fajr||'--',dhuhr=x.Dhuhr||'--',maghrib=x.Maghrib||'--',isha=x.Isha||'--';
-  const fm=clockMinutes(fajr),mm=clockMinutes(maghrib),im=clockMinutes(isha);
+  const x=t.timings||{},sunrise=x.Sunrise||'--',fajr=x.Fajr||'--',dhuhr=x.Dhuhr||'--',maghrib=x.Maghrib||'--',isha=x.Isha||'--',fm=clockMinutes(fajr),mm=clockMinutes(maghrib);
   let tahajjud='--';if(fm!==null&&mm!==null){const night=(fm-mm+1440)%1440;tahajjud=clockText(fm-Math.floor(night/3))+' – '+fajr}
   const rows=[
    ['ইশরাক',plusMinutes(sunrise,15),'সূর্যোদয়ের প্রায় ১৫–২০ মিনিট পর শুরু।'],
@@ -904,7 +898,7 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventLis
    ['বিতর',isha+' – '+fajr,'এশার পর থেকে ফজরের আগে। হানাফি মতে ৩ রাকাত ওয়াজিব।']
   ];
   el('islamicExtraPrayerGrid').innerHTML=rows.map(r=>'<div class="extra-prayer-item"><b>'+r[0]+'</b><strong>'+esc(r[1])+'</strong><small>'+r[2]+'</small></div>').join('')+
-   '<div class="extra-prayer-item"><b>তাহিয়্যাতুল অজু</b><strong>অজুর পর</strong><small>অজু করার পর ২ রাকাত; নির্দিষ্ট ঘড়ির সময় নেই।</small></div>'+
+   '<div class="extra-prayer-item"><b>তাহিয়্যাতুল অজু</b><strong>অজুর পর</strong><small>অজুর পর ২ রাকাত; নির্দিষ্ট ঘড়ির সময় নেই।</small></div>'+
    '<div class="extra-prayer-item"><b>তাহিয়্যাতুল মসজিদ</b><strong>মসজিদে প্রবেশের পর</strong><small>বসার আগে ২ রাকাত; নিষিদ্ধ সময়ে নয়।</small></div>';
  }
  const weatherText=code=>({0:'পরিষ্কার আকাশ',1:'প্রায় পরিষ্কার',2:'আংশিক মেঘলা',3:'মেঘলা',45:'কুয়াশা',48:'ঘন কুয়াশা',51:'হালকা গুঁড়ি গুঁড়ি বৃষ্টি',53:'মাঝারি গুঁড়ি গুঁড়ি বৃষ্টি',55:'ঘন গুঁড়ি গুঁড়ি বৃষ্টি',61:'হালকা বৃষ্টি',63:'মাঝারি বৃষ্টি',65:'ভারী বৃষ্টি',71:'হালকা তুষারপাত',80:'বিক্ষিপ্ত বৃষ্টি',81:'মাঝারি বৃষ্টি',82:'প্রবল বৃষ্টি',95:'বজ্রঝড়',96:'শিলাবৃষ্টিসহ বজ্রঝড়',99:'প্রবল শিলাবৃষ্টিসহ বজ্রঝড়'})[code]||'আবহাওয়ার তথ্য';
@@ -913,27 +907,23 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventLis
   const city=el('islamicCity').value.trim()||'Dhaka',status=el('islamicWeatherStatus'),content=el('islamicWeatherContent');
   status.textContent=tr('আবহাওয়া আপডেট হচ্ছে…','Updating weather…');
   try{
-   const geoResponse=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(city)+'&count=8&language=en&format=json');
+   const geoResponse=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(city)+'&countryCode=BD&count=8&language=en&format=json');
    if(!geoResponse.ok)throw Error('Geocoding unavailable');const geo=await geoResponse.json();
-   const place=(geo.results||[]).find(p=>p.country_code==='BD')||(geo.results||[])[0];if(!place)throw Error('City not found');
-   const url='https://api.open-meteo.com/v1/forecast?latitude='+place.latitude+'&longitude='+place.longitude+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&timezone=Asia%2FDhaka&forecast_days=1';
+   const place=(geo.results||[])[0];if(!place)throw Error('City not found');
+   const url='https://api.open-meteo.com/v1/forecast?latitude='+place.latitude+'&longitude='+place.longitude+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&timezone=Asia%2FDhaka&forecast_days=1';
    const response=await fetch(url);if(!response.ok)throw Error('Weather unavailable');const data=await response.json(),c=data.current;
-   const payload={city:place.name||city,temp:c.temperature_2m,feels:c.apparent_temperature,humidity:c.relative_humidity_2m,wind:c.wind_speed_10m,precip:c.precipitation,code:c.weather_code,time:c.time};
-   localStorage.setItem('amarHisab_weather_cache_v1',JSON.stringify({payload,updatedAt:Date.now()}));
-   renderCityWeather(payload,false);
+   const payload={city:place.name||city,temp:c.temperature_2m,feels:c.apparent_temperature,humidity:c.relative_humidity_2m,wind:c.wind_speed_10m,precip:c.precipitation,code:c.weather_code};
+   localStorage.setItem('amarHisab_weather_cache_v1',JSON.stringify({payload,updatedAt:Date.now()}));renderCityWeather(payload,false);
   }catch(err){
    try{const cached=JSON.parse(localStorage.getItem('amarHisab_weather_cache_v1')||'null');if(cached&&cached.payload){renderCityWeather(cached.payload,true,cached.updatedAt);return}}catch(e){}
-   content.innerHTML='<p class="muted">'+tr('আবহাওয়ার তথ্য পাওয়া যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।','Weather unavailable. Check your internet connection.')+'</p>';
-   status.textContent=tr('সর্বশেষ আপডেট পাওয়া যায়নি','No recent update');
+   content.innerHTML='<p class="muted">'+tr('আবহাওয়ার তথ্য পাওয়া যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।','Weather unavailable. Check your internet connection.')+'</p>';status.textContent=tr('সর্বশেষ আপডেট পাওয়া যায়নি','No recent update');
   }
  }
  function renderCityWeather(p,stale,updatedAt){
   const content=el('islamicWeatherContent'),status=el('islamicWeatherStatus');
   content.innerHTML='<div class="weather-main"><div class="weather-icon">'+weatherIcon(p.code)+'</div><strong>'+esc(p.temp)+'°C</strong><span>'+weatherText(p.code)+' • '+esc(p.city)+'</span></div>'+
-   '<div class="weather-metric"><small>অনুভূত তাপমাত্রা</small><b>'+esc(p.feels)+'°C</b></div>'+
-   '<div class="weather-metric"><small>আর্দ্রতা</small><b>'+esc(p.humidity)+'%</b></div>'+
-   '<div class="weather-metric"><small>বাতাসের গতি</small><b>'+esc(p.wind)+' km/h</b></div>'+
-   '<div class="weather-metric"><small>বৃষ্টিপাত</small><b>'+esc(p.precip)+' mm</b></div>';
+   '<div class="weather-metric"><small>অনুভূত তাপমাত্রা</small><b>'+esc(p.feels)+'°C</b></div><div class="weather-metric"><small>আর্দ্রতা</small><b>'+esc(p.humidity)+'%</b></div>'+
+   '<div class="weather-metric"><small>বাতাসের গতি</small><b>'+esc(p.wind)+' km/h</b></div><div class="weather-metric"><small>বৃষ্টিপাত</small><b>'+esc(p.precip)+' mm</b></div>';
   const stamp=updatedAt?new Date(updatedAt):new Date();
   status.textContent=(stale?tr('অফলাইন • সর্বশেষ তথ্য: ','Offline • Last update: '):tr('অনলাইন • হালনাগাদ: ','Online • Updated: '))+stamp.toLocaleString(bn()?'bn-BD':'en-GB');
  }
@@ -950,18 +940,13 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventLis
   refreshCityWeather();
  }
  function setupCityTimeTabs(){
-  const tabs=[...document.querySelectorAll('[data-city-time-tab]')];
-  const panels={prayer:'islamicCityTimePrayerPanel',extra:'islamicCityTimeExtraPanel',weather:'islamicCityTimeWeatherPanel'};
+  const tabs=[...document.querySelectorAll('[data-city-time-tab]')],panels={prayer:'islamicCityTimePrayerPanel',extra:'islamicCityTimeExtraPanel',weather:'islamicCityTimeWeatherPanel'};
   tabs.forEach(btn=>btn.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===btn));Object.entries(panels).forEach(([key,id])=>el(id).classList.toggle('hidden',key!==btn.dataset.cityTimeTab));if(btn.dataset.cityTimeTab==='weather')refreshCityWeather()}));
   if(el('islamicWeatherRefresh'))el('islamicWeatherRefresh').onclick=refreshCityWeather;
   window.addEventListener('online',()=>{prayer();refreshCityWeather()});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){prayer();refreshCityWeather()}});
   window.setInterval(()=>{if(navigator.onLine)prayer()},30*60*1000);
- });}
  }
- async function api(url){const r=await fetch(url);if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();if(j.code&&j.code!==200)throw Error(j.status||'API error');return j.data}
- function language(){set('islamicTitle','🕌 দৈনিক কুরআন পাঠ','🕌 Daily Quran Reading');set('islamicSubtitle','কুরআন, নামাজের সময়, দোয়া ও রমজান সঙ্গী','Quran, prayer times, duas and Ramadan companion');set('islamicLocationTitle','📍 শহর ও নামাজের সময়','📍 City & Prayer Times');set('islamicTabFivePrayer','পাঁচ ওয়াক্ত নামাজের সময়','Five Daily Prayer Times');set('islamicTabExtraPrayer','অতিরিক্ত নামাজের সময়','Additional Prayer Times');set('islamicTabWeather','আজকের আবহাওয়া','Today’s Weather');set('islamicWeatherRefresh','↻ আপডেট','↻ Refresh');set('islamicCitySave','সময় আপডেট','Update Times');set('islamicAlertTitle','🔔 অ্যালার্ম সেটিংস','🔔 Alert Settings');set('islamicExactAlarmAccess','Android অ্যালার্ম অনুমতি দিন','Allow Android Alarm Permission');set('islamicPrayerAlertLabel','নামাজের সময় অ্যালার্ম','Prayer-time alert');set('islamicIftarAlertLabel','ইফতারের সময় অ্যালার্ম','Iftar alert');set('islamicSehriAlertLabel','সেহরির শেষ সময়ে অ্যালার্ম','Suhoor-end alert');set('islamicTasbihTitle','📿 ডিজিটাল তাসবিহ','📿 Digital Tasbih');set('islamicCountBtn','গণনা','Count');set('islamicCountReset','রিসেট','Reset');set('islamicQuranTitle','📖 পবিত্র কুরআন','📖 Holy Quran');set('islamicDuaTitle','🤲 দোয়া ও যিকির','🤲 Duas & Dhikr');set('islamicRamadanTitle','🌙 রমজান ক্যালেন্ডার ও সেহরি-ইফতার','🌙 Ramadan Calendar & Suhoor-Iftar');set('islamicRamadanLoad','ক্যালেন্ডার দেখুন','Load Calendar');if(el('islamicRamadanMonth')&&el('islamicRamadanMonth').options.length>=2){el('islamicRamadanMonth').options[0].textContent=tr('ফেব্রুয়ারি ২০২৭','February 2027');el('islamicRamadanMonth').options[1].textContent=tr('মার্চ ২০২৭','March 2027')}document.querySelectorAll('[data-dua-bn]').forEach(x=>x.textContent=bn()?x.dataset.duaBn:x.dataset.duaEn);if(el('islamicCount'))el('islamicCount').textContent=count.toLocaleString(bn()?'bn-BD':'en-US')}
- async function prayer(){const c=el('islamicCity').value.trim()||'Dhaka';el('islamicPrayerGrid').innerHTML='<span class="muted">'+tr('সময় লোড হচ্ছে…','Loading…')+'</span>';try{const t=await api('https://api.aladhan.com/v1/timingsByCity/'+dateStr()+'?city='+encodeURIComponent(c)+'&country=Bangladesh&method=1&school=1');const names=[['Fajr','ফজর'],['Dhuhr','যোহর'],['Asr','আসর'],['Maghrib','মাগরিব'],['Isha','এশা']];el('islamicPrayerGrid').innerHTML=names.map(([k,b])=>'<div class="islamic-prayer"><small>'+tr(b,k)+'</small><strong>'+esc((t.timings[k]||'--').split(' ')[0])+'</strong></div>').join('');el('islamicPrayerDate').textContent=tr('আজকের নামাজের সময় • ','Prayer times today • ')+c+' • '+(t.date?.readable||'');el('islamicSunTimes').textContent=tr('সেহরির শেষ (ফজর): ','Suhoor ends (Fajr): ')+t.timings.Fajr+' | '+tr('ইফতার (মাগরিব): ','Iftar (Maghrib): ')+t.timings.Maghrib;el('islamicHomeCity').textContent=c+', বাংলাদেশ';save();scheduleNativeAlarms()}catch(e){el('islamicPrayerGrid').textContent=tr('সময় পাওয়া যায়নি। শহরের সঠিক ইংরেজি নাম ও ইন্টারনেট পরীক্ষা করুন।','Unable to load times. Check the English city name and internet connection.');}}
  async function quran(){
  const names=['Al-Faatiha','Al-Baqarah','Aal-i-Imraan','An-Nisaa','Al-Maaida','Al-An’aam','Al-A’raaf','Al-Anfaal','At-Tawbah','Yunus','Hud','Yusuf','Ar-Ra’d','Ibrahim','Al-Hijr','An-Nahl','Al-Israa','Al-Kahf','Maryam','Taa-Haa','Al-Anbiyaa','Al-Hajj','Al-Muminoon','An-Noor','Al-Furqaan','Ash-Shu’araa','An-Naml','Al-Qasas','Al-Ankaboot','Ar-Room','Luqman','As-Sajdah','Al-Ahzaab','Saba','Faatir','Yaseen','As-Saaffaat','Saad','Az-Zumar','Ghaafir','Fussilat','Ash-Shura','Az-Zukhruf','Ad-Dukhaan','Al-Jaathiyah','Al-Ahqaaf','Muhammad','Al-Fath','Al-Hujuraat','Qaaf','Adh-Dhaariyaat','At-Tur','An-Najm','Al-Qamar','Ar-Rahmaan','Al-Waaqi’ah','Al-Hadeed','Al-Mujaadilah','Al-Hashr','Al-Mumtahanah','As-Saff','Al-Jumu’ah','Al-Munaafiqoon','At-Taghaabun','At-Talaaq','At-Tahreem','Al-Mulk','Al-Qalam','Al-Haaqqah','Al-Ma’aarij','Nooh','Al-Jinn','Al-Muzzammil','Al-Muddaththir','Al-Qiyaamah','Al-Insaan','Al-Mursalaat','An-Naba','An-Nazi’at','Abasa','At-Takwir','Al-Infitar','Al-Mutaffifin','Al-Inshiqaq','Al-Buruj','At-Tariq','Al-A’la','Al-Ghashiyah','Al-Fajr','Al-Balad','Ash-Shams','Al-Layl','Ad-Duha','Ash-Sharh','At-Tin','Al-Alaq','Al-Qadr','Al-Bayyinah','Az-Zalzalah','Al-Adiyat','Al-Qari’ah','At-Takathur','Al-Asr','Al-Humazah','Al-Fil','Quraysh','Al-Ma’un','Al-Kawthar','Al-Kafirun','An-Nasr','Al-Masad','Al-Ikhlas','Al-Falaq','An-Naas'];
  try{const list=await api('https://api.alquran.cloud/v1/surah');if(!Array.isArray(list)||list.length<114)throw Error('Incomplete');el('islamicSurah').innerHTML=list.slice(0,114).map(s=>'<option value="'+s.number+'">'+s.number+'. '+esc(s.name)+' — '+esc(s.englishName)+'</option>').join('')}catch(e){el('islamicSurah').innerHTML=names.map((n,i)=>'<option value="'+(i+1)+'">'+(i+1)+'. '+n+'</option>').join('')}
