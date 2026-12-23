@@ -251,7 +251,7 @@ body.home-active .main-nav button{min-height:68px}
 .weather-main .weather-icon{font-size:34px}.weather-main strong{display:block;font-size:29px;color:#125d46}.weather-main span{font-size:13px;color:#526e63}
 .weather-metric{padding:11px;border-radius:12px;background:#f5f8f6;border:1px solid #e5eee9}.weather-metric small{display:block;color:#647b70}.weather-metric b{display:block;margin-top:4px;color:#174c39}
 @media(max-width:520px){.islamic-time-tabs{gap:5px}.islamic-time-tabs button{font-size:11px;padding:10px 4px}.extra-prayer-list{grid-template-columns:1fr 1fr}}
-</style></head>
+<style id="weather-nav-style">.main-nav button.weather-shortcut{background:linear-gradient(135deg,#e8f5ff,#e9f8f0);border:1px solid #b9d9ed;color:#15516c;font-weight:800}.main-nav button.weather-shortcut .nav-icon{font-size:20px}</style></style></head>
 <body class="home-active">
 <header><div class="header-row"><div class="brand-area"><label class="profile-avatar" id="profileAvatar" for="profileImageInput" title="প্রোফাইল ছবি পরিবর্তন"><img id="profileImage" alt="Profile picture"><span id="profileInitial">অ</span><span class="avatar-edit">✎</span><input id="profileImageInput" type="file" accept="image/*" aria-label="Choose profile picture"></label><div class="brand-copy"><h1 data-i18n="appTitle">হিসাব — দুনিয়া ও আখিরাত</h1><p data-i18n="tagline">দুনিয়ার হিসাব, আখিরাতের প্রস্তুতি</p></div></div><select id="languageSelect" aria-label="Language" class="language-select"><option value="bn">বাংলা</option><option value="en">English</option></select></div></header>
 
@@ -260,6 +260,7 @@ body.home-active .main-nav button{min-height:68px}
 <button data-tab="report"><span class="nav-icon" aria-hidden="true">📊</span><span data-i18n="reportBackup">রিপোর্ট ও ব্যাকআপ</span></button>
 <button data-tab="islamic"><span class="nav-icon" aria-hidden="true">🕌</span><span id="islamicNavLabel">দৈনিক কুরআন পাঠ</span></button>
 <button data-tab="about"><span class="nav-icon" aria-hidden="true">ⓘ</span><span data-i18n="about">পরিচিতি</span></button>
+<button data-tab="weather" class="weather-shortcut"><span class="nav-icon" aria-hidden="true">🌤️</span><span data-islamic-bn="আজকের আবহাওয়া" data-islamic-en="Today’s Weather">আজকের আবহাওয়া</span></button>
 <button data-tab="settings"><span class="nav-icon" aria-hidden="true">⚙</span><span data-i18n="settings">সেটিংস</span></button>
 <button class="hidden" data-tab="finance" aria-hidden="true" tabindex="-1"><span id="financeTabLabel">অন্যান্য হিসাব</span></button>
 
@@ -714,7 +715,7 @@ $('deleteCustomSubcategory').addEventListener('click',async()=>{
 });
 
 $('type').addEventListener('change',updateCats);$('category').addEventListener('change',()=>fillSubcategories($('category').value,'subcategory','subcategoryWrap'));$('subcategory').addEventListener('change',refreshCustomSubcategoryActions);updateCats();
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{const tab=b.dataset.tab,target=tab==='backup'?'report':tab;document.querySelectorAll('.main-nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.entry-nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===target));['home','entry','history','report','finance','islamic','settings','about'].forEach(id=>{const el=$(id);if(el)el.classList.toggle('hidden',id!==target)});document.body.classList.toggle('home-active',target==='home');document.body.classList.toggle('islamic-active',target==='islamic');if(tab==='entry'&&selectedHomeCategory){$('type').value='expense';updateCats();$('category').value=selectedHomeCategory;fillSubcategories(selectedHomeCategory,'subcategory','subcategoryWrap')}if(tab==='backup'){setTimeout(()=>$('backupTools').scrollIntoView({behavior:'smooth',block:'center'}),80)}render()});
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{const tab=b.dataset.tab,target=tab==='backup'?'report':(tab==='weather'?'islamic':tab);document.querySelectorAll('.main-nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.entry-nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===target));['home','entry','history','report','finance','islamic','settings','about'].forEach(id=>{const el=$(id);if(el)el.classList.toggle('hidden',id!==target)});document.body.classList.toggle('home-active',target==='home');document.body.classList.toggle('islamic-active',target==='islamic');if(tab==='entry'&&selectedHomeCategory){$('type').value='expense';updateCats();$('category').value=selectedHomeCategory;fillSubcategories(selectedHomeCategory,'subcategory','subcategoryWrap')}if(tab==='backup'){setTimeout(()=>$('backupTools').scrollIntoView({behavior:'smooth',block:'center'}),80)}render();if(tab==='weather'&&window.openWeatherPanel)window.openWeatherPanel()});
 $('entryForm').onsubmit=e=>{e.preventDefault();const amount=Number($('amount').value);if(!(amount>0))return;
 entries.push({id:Date.now().toString(),type:$('type').value,date:$('date').value,amount,category:$('category').value,subcategory:$('subcategory').value||'',note:$('note').value.trim()});
 save();$('entryForm').reset();$('date').value=today;updateCats();$('formMsg').textContent=tr('saved');};
@@ -1171,9 +1172,10 @@ function renderDuas(){el('islamicDuaList').innerHTML=duas.map((d,i)=>'<div class
  const city=document.getElementById('islamicCity'),cityHome=document.getElementById('islamicHomeCity');
  try{const s=JSON.parse(localStorage.getItem('amarHisab_islamic_v1')||'{}');if(city&&s.city)city.value=s.city;if(cityHome&&s.city)cityHome.textContent=s.city+', Bangladesh'}catch(e){}
  if(city){city.addEventListener('change',()=>{if(cityHome)cityHome.textContent=city.value+', Bangladesh'});const save=document.getElementById('islamicCitySave');if(save)save.addEventListener('click',()=>{if(cityHome)cityHome.textContent=city.value+', Bangladesh'})}
- function syncLanguage(){let bengali=true;try{bengali=currentLang==='bn'}catch(e){};root.querySelectorAll('[data-islamic-bn]').forEach(x=>x.textContent=bengali?x.dataset.islamicBn:x.dataset.islamicEn)}
+ function syncLanguage(){let bengali=true;try{bengali=currentLang==='bn'}catch(e){};document.querySelectorAll('[data-islamic-bn]').forEach(x=>x.textContent=bengali?x.dataset.islamicBn:x.dataset.islamicEn)}
  const baseLanguage=window.setIslamicLanguage;
  window.setIslamicLanguage=function(){if(baseLanguage)baseLanguage();syncLanguage()};
+ window.openWeatherPanel=function(){show('prayer');const weatherTab=document.getElementById('islamicTabWeather');if(weatherTab)weatherTab.click()};
  show('home');syncLanguage();
 })();
 </script>
