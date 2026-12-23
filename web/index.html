@@ -943,9 +943,9 @@ let citySunTimes={sunrise:'--',sunset:'--'};
   try{
    const geoResponse=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(cityName)+'&countryCode=BD&count=8&language=en&format=json');
    if(!geoResponse.ok)throw Error('Geocoding unavailable');const geo=await geoResponse.json(),place=(geo.results||[])[0];if(!place)throw Error('City not found');
-   const url='https://api.open-meteo.com/v1/forecast?latitude='+place.latitude+'&longitude='+place.longitude+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&timezone=Asia%2FDhaka&forecast_days=1';
+   const url='https://api.open-meteo.com/v1/forecast?latitude='+place.latitude+'&longitude='+place.longitude+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&hourly=temperature_2m,weather_code,precipitation_probability&daily=sunrise,sunset,weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FDhaka&forecast_days=7';
    const response=await fetch(url);if(!response.ok)throw Error('Weather unavailable');const data=await response.json(),c=data.current;
-   const payload={city:place.name||cityName,temp:c.temperature_2m,feels:c.apparent_temperature,humidity:c.relative_humidity_2m,wind:c.wind_speed_10m,precip:c.precipitation,code:c.weather_code,sunrise:citySunTimes.sunrise,sunset:citySunTimes.sunset};
+   const payload={city:place.name||cityName,temp:c.temperature_2m,feels:c.apparent_temperature,humidity:c.relative_humidity_2m,wind:c.wind_speed_10m,precip:c.precipitation,code:c.weather_code,sunrise:citySunTimes.sunrise,sunset:citySunTimes.sunset,date:data.daily?.time?.[0],hourly:data.hourly,daily:data.daily};
    localStorage.setItem('amarHisab_weather_cache_v1',JSON.stringify({payload,updatedAt:Date.now()}));renderCityWeather(payload,false);
   }catch(err){
    try{const cached=JSON.parse(localStorage.getItem('amarHisab_weather_cache_v1')||'null');if(cached&&cached.payload){renderCityWeather(cached.payload,true,cached.updatedAt);return}}catch(e){}
@@ -954,12 +954,36 @@ let citySunTimes={sunrise:'--',sunset:'--'};
  }
  function renderCityWeather(p,stale,updatedAt){
   const content=el('islamicWeatherContent'),status=el('islamicWeatherStatus');
-  content.innerHTML='<div class="weather-main"><div class="weather-icon">'+weatherIcon(p.code)+'</div><strong>'+esc(banglaDigits(p.temp))+'°C</strong><span>'+weatherText(p.code)+' • '+esc(p.city)+'</span></div>'+
-   '<div class="weather-metric"><small>সূর্যোদয়</small><b>'+formatBanglaTime(p.sunrise)+'</b></div><div class="weather-metric"><small>সূর্যাস্ত</small><b>'+formatBanglaTime(p.sunset)+'</b></div>'+
-   '<div class="weather-metric"><small>অনুভূত তাপমাত্রা</small><b>'+esc(banglaDigits(p.feels))+'°C</b></div><div class="weather-metric"><small>আর্দ্রতা</small><b>'+esc(banglaDigits(p.humidity))+'%</b></div>'+
-   '<div class="weather-metric"><small>বাতাসের গতি</small><b>'+esc(banglaDigits(p.wind))+' km/h</b></div><div class="weather-metric"><small>বৃষ্টিপাত</small><b>'+esc(banglaDigits(p.precip))+' mm</b></div>';
+  const dayName=(d)=>new Date(d+'T12:00:00').toLocaleDateString(bn()?'bn-BD':'en-GB',{weekday:'long',day:'numeric',month:'long'});
+  const timeLabel=(t)=>t?formatBanglaTime(t):'--';
+  const hourly=p.hourly||{time:[],temperature_2m:[],weather_code:[],precipitation_probability:[]};
+  const daily=p.daily||{time:[],sunrise:[],sunset:[],weather_code:[],temperature_2m_max:[],temperature_2m_min:[]};
+  const today=p.date||daily.time?.[0]||new Date().toISOString().slice(0,10);
+  const tomorrow=daily.time?.[1]||today;
+  const hourIndex=(date,hour)=>hourly.time.findIndex(t=>t.startsWith(date+'T'+String(hour).padStart(2,'0')));
+  const morningIndex=hourIndex(today,9),eveningIndex=hourIndex(today,19);
+  const tempAt=i=>i>=0?Math.round(hourly.temperature_2m[i])+'°C':'--';
+  const currentDate=dayName(today);
+  const dailyIndex=Math.max(0,daily.time.indexOf(today));
+  const forecastMarkup=(range)=>{
+   if(range==='week')return daily.time.map((d,i)=>'<div class="weather-hour"><small>'+esc(new Date(d+'T12:00:00').toLocaleDateString(bn()?'bn-BD':'en-GB',{weekday:'short'}))+'</small><div class="icon">'+weatherIcon(daily.weather_code[i])+'</div><strong>'+esc(banglaDigits(Math.round(daily.temperature_2m_max[i])))+'°</strong><small>'+esc(banglaDigits(Math.round(daily.temperature_2m_min[i])))+'°</small></div>').join('');
+   const date=range==='tomorrow'?tomorrow:today;
+   const hours=[9,12,15,18].map(h=>hourIndex(date,h)).filter(i=>i>=0);
+   return hours.map(i=>'<div class="weather-hour"><small>'+esc(formatBanglaTime(hourly.time[i].slice(11,16)))+'</small><div class="icon">'+weatherIcon(hourly.weather_code[i])+'</div><strong>'+esc(banglaDigits(Math.round(hourly.temperature_2m[i])))+'°C</strong><small>'+esc(banglaDigits(hourly.precipitation_probability?.[i]??0))+'% '+tr('বৃষ্টি','rain')+'</small></div>').join('');
+  };
+  const sunrise=daily.sunrise?.[dailyIndex]||p.sunrise,sunset=daily.sunset?.[dailyIndex]||p.sunset;
+  content.innerHTML='<div class="weather-periods"><div class="weather-period"><b>'+tr('সকাল','Morning')+'</b><strong>'+tempAt(morningIndex)+'</strong><span>☀️ '+tr('সকাল ৯টা','09:00 AM')+'</span></div><div class="weather-period evening"><b>'+tr('সন্ধ্যা','Evening')+'</b><strong>'+tempAt(eveningIndex)+'</strong><span>🌙 '+tr('সন্ধ্যা ৭টা','07:00 PM')+'</span></div></div>'+
+   '<div class="weather-location">📍 '+esc(p.city)+', '+tr('বাংলাদেশ','Bangladesh')+'</div>'+
+   '<div class="weather-main"><strong>'+esc(banglaDigits(Math.round(p.temp)))+'°C</strong><div class="weather-icon">'+weatherIcon(p.code)+'</div><span>'+weatherText(p.code)+'</span><small class="weather-date">'+esc(currentDate)+'</small></div>'+
+   '<div class="weather-sun-cards"><div class="weather-sun"><strong>'+tr('সূর্যাস্ত','Sunset')+'</strong><span>'+timeLabel(sunset)+'</span><small>'+esc(banglaDigits(Math.round(daily.temperature_2m_min?.[dailyIndex]??p.temp)))+'°C • '+weatherText(daily.weather_code?.[dailyIndex]??p.code)+'</small></div><div class="weather-sun"><strong>'+tr('সূর্যোদয়','Sunrise')+'</strong><span>'+timeLabel(sunrise)+'</span><small>'+esc(banglaDigits(Math.round(daily.temperature_2m_max?.[dailyIndex]??p.temp)))+'°C • '+weatherText(daily.weather_code?.[dailyIndex]??p.code)+'</small></div></div>'+
+   '<div class="weather-tabs"><button type="button" class="active" data-weather-range="today">'+tr('আজ','Today')+'</button><button type="button" data-weather-range="tomorrow">'+tr('আগামীকাল','Tomorrow')+'</button><button type="button" data-weather-range="week">'+tr('পরবর্তী ৭ দিন','Next 7 days')+'</button></div>'+
+   '<div class="weather-forecast" id="weatherForecastList">'+forecastMarkup('today')+'</div>';
+  content.querySelectorAll('[data-weather-range]').forEach(btn=>btn.addEventListener('click',()=>{
+   content.querySelectorAll('[data-weather-range]').forEach(x=>x.classList.toggle('active',x===btn));
+   const list=el('weatherForecastList');if(list)list.innerHTML=forecastMarkup(btn.dataset.weatherRange);
+  }));
   const stamp=updatedAt?new Date(updatedAt):new Date();
-  status.textContent=(stale?tr('অফলাইন • সর্বশেষ তথ্য: ','Offline • Last update: '):tr('অনলাইন • হালনাগাদ: ','Online • Updated: '))+stamp.toLocaleString(bn()?'bn-BD':'en-GB');
+  status.textContent=(stale?tr('অফলাইন • সর্বশেষ তথ্য: ','Offline • Last update: '):tr('সর্বশেষ আপডেট: ','Updated: '))+stamp.toLocaleString(bn()?'bn-BD':'en-GB');
  }
  async function prayer(){
   const c=el('islamicCity').value.trim()||'Dhaka';el('islamicPrayerGrid').innerHTML='<span class="muted">'+tr('সময় লোড হচ্ছে…','Loading…')+'</span>';
