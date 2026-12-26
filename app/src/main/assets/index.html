@@ -320,6 +320,14 @@ body.calendar-active .lifetime-summary,
 body.calendar-active .entry-nav,
 body.calendar-active .home-actions { display: none !important; }
 </style>
+
+<style id="compact-home-shortcuts">
+@media(max-width:520px){
+ .main-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important;padding:5px 6px calc(5px + env(safe-area-inset-bottom))!important}
+ .main-nav button{min-height:54px!important;padding:4px 3px!important;gap:2px!important;border-radius:12px!important;font-size:10px!important;line-height:1.15!important}
+ .main-nav .nav-icon{width:22px!important;height:22px!important;font-size:18px!important}
+}
+</style>
 </head>
 <body class="home-active">
 <header><div class="header-row"><div class="brand-area"><label class="profile-avatar" id="profileAvatar" for="profileImageInput" title="প্রোফাইল ছবি পরিবর্তন"><img id="profileImage" alt="Profile picture"><span id="profileInitial">অ</span><span class="avatar-edit">✎</span><input id="profileImageInput" type="file" accept="image/*" aria-label="Choose profile picture"></label><div class="brand-copy"><h1 data-i18n="appTitle">হিসাব — দুনিয়া ও আখিরাত</h1><p data-i18n="tagline">দুনিয়ার হিসাব, আখিরাতের প্রস্তুতি</p></div></div><select id="languageSelect" aria-label="Language" class="language-select"><option value="bn">বাংলা</option><option value="en">English</option></select></div></header>
@@ -328,7 +336,7 @@ body.calendar-active .home-actions { display: none !important; }
 <button class="active" data-tab="home"><span class="nav-icon" aria-hidden="true">⌂</span><span data-i18n="home">হোম</span></button>
 <button data-tab="report"><span class="nav-icon" aria-hidden="true">📊</span><span data-i18n="reportBackup">রিপোর্ট ও ব্যাকআপ</span></button>
 <button data-tab="islamic"><span class="nav-icon" aria-hidden="true">🕌</span><span id="islamicNavLabel">দৈনিক কুরআন পাঠ</span></button>
-<button data-tab="weather" class="weather-shortcut"><span class="nav-icon" aria-hidden="true">🌤️</span><span data-islamic-bn="আজকের আবহাওয়া" data-islamic-en="Today’s Weather">আজকের আবহাওয়া</span></button>
+<button data-tab="weather" class="weather-shortcut"><span class="nav-icon" aria-hidden="true">🌤️</span><span data-islamic-bn="আবহাওয়া" data-islamic-en="Weather">আবহাওয়া</span></button>
 <button data-tab="calendar"><span class="nav-icon" aria-hidden="true">📅</span><span data-i18n="calendarNav">ক্যালেন্ডার সরকারি ছুটিসহ</span></button>
 <button data-tab="settings"><span class="nav-icon" aria-hidden="true">⚙</span><span data-i18n="settings">সেটিংস</span></button>
 <button class="hidden" data-tab="finance" aria-hidden="true" tabindex="-1"><span id="financeTabLabel">অন্যান্য হিসাব</span></button>
