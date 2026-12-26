@@ -328,6 +328,35 @@ body.calendar-active .home-actions { display: none !important; }
  .main-nav .nav-icon{width:22px!important;height:22px!important;font-size:18px!important}
 }
 </style>
+
+<style id="home-options-compact-v2">
+/* Compact only the home screen so Weather and Calendar remain fully accessible. */
+body.home-active .main-nav{gap:5px!important;padding:6px!important;margin-bottom:10px!important}
+body.home-active .main-nav button{min-height:46px!important;padding:4px 3px!important;gap:2px!important;border-radius:12px!important;font-size:10px!important;line-height:1.12!important}
+body.home-active .main-nav .nav-icon{width:21px!important;height:21px!important;font-size:17px!important}
+.home-dashboard .cards{margin-bottom:9px!important}
+.home-dashboard .home-actions{gap:6px!important;margin:5px 0 9px!important}
+.home-dashboard .home-actions button{min-height:48px!important;padding:7px 6px!important;border-radius:13px!important;font-size:13px!important;gap:5px!important}
+.home-dashboard .home-category-heading{padding:9px 11px!important;margin-bottom:7px!important;border-radius:13px!important;font-size:15px!important;gap:7px!important}
+.home-dashboard .home-category-heading>span:first-child{width:25px!important;height:25px!important}
+.home-dashboard .home-category-grid{gap:6px!important}
+.home-dashboard .home-category-card{min-height:62px!important;padding:7px!important;gap:7px!important;border-radius:14px!important}
+.home-dashboard .home-category-icon{width:34px!important;height:34px!important;flex-basis:34px!important;font-size:19px!important}
+.home-dashboard .home-category-copy strong{font-size:12px!important;line-height:1.2!important}
+.home-dashboard .home-category-copy small{font-size:10px!important;margin-top:2px!important}
+.home-dashboard .home-category-arrow{font-size:17px!important}
+.home-dashboard .home-add-more-wrap{margin:7px 0 9px!important}
+.home-dashboard #homeAddMore{min-height:36px!important;padding:7px 10px!important;border-radius:11px!important;font-size:12px!important}
+.home-dashboard .home-month-card{padding:11px!important;border-radius:15px!important}
+.home-dashboard .home-month-heading{margin-bottom:8px!important;gap:7px!important}
+.home-dashboard .home-month-heading h2{font-size:14px!important}
+.home-dashboard .home-month-heading input{padding:6px!important;font-size:12px!important}
+.home-dashboard .home-month-metrics{gap:5px!important}
+.home-dashboard .home-month-metric{gap:4px!important;padding:8px 4px!important;border-radius:11px!important;font-size:11px!important}
+.home-dashboard .home-month-metric strong{font-size:13px!important}
+.home-dashboard footer{padding:9px 3px 2px!important;font-size:10px!important}
+</style>
+
 </head>
 <body class="home-active">
 <header><div class="header-row"><div class="brand-area"><label class="profile-avatar" id="profileAvatar" for="profileImageInput" title="প্রোফাইল ছবি পরিবর্তন"><img id="profileImage" alt="Profile picture"><span id="profileInitial">অ</span><span class="avatar-edit">✎</span><input id="profileImageInput" type="file" accept="image/*" aria-label="Choose profile picture"></label><div class="brand-copy"><h1 data-i18n="appTitle">হিসাব — দুনিয়া ও আখিরাত</h1><p data-i18n="tagline">দুনিয়ার হিসাব, আখিরাতের প্রস্তুতি</p></div></div><select id="languageSelect" aria-label="Language" class="language-select"><option value="bn">বাংলা</option><option value="en">English</option></select></div></header>
@@ -454,7 +483,7 @@ body.calendar-active .home-actions { display: none !important; }
 <div class="islamic-card"><h3 id="islamicAlertTitle">সাউন্ড ও অ্যালার্ম সেটিংস</h3><div class="islamic-toggle-row"><span id="islamicAutoRingtoneLabel">স্বয়ংক্রিয় অ্যালার্ম ও রিংটোন</span><input type="checkbox" id="islamicAutoRingtone"></div><div class="islamic-toggle-row"><span id="islamicPrayerAlertLabel">নামাজের সময় সাউন্ড</span><input type="checkbox" id="islamicPrayerAlert"></div><div class="islamic-toggle-row"><span id="islamicIftarAlertLabel">ইফতারের সময় সাউন্ড</span><input type="checkbox" id="islamicIftarAlert"></div><div class="islamic-toggle-row"><span id="islamicSehriAlertLabel">সেহরির শেষে সাউন্ড</span><input type="checkbox" id="islamicSehriAlert"></div><div class="islamic-controls"><label>নামাজের অ্যালার্মের রিংটোন<select id="islamicPrayerTone"><option value="azan1">আজান ১</option><option value="azan2">আজান ২</option><option value="azan3">আজান ৩</option><option value="azan4">আজান ৪</option><option value="general">সাধারণ রিংটোন</option><option value="none">No Ringtone / কোনো রিংটোন নয়</option></select></label><button type="button" class="secondary" data-preview-tone="islamicPrayerTone">▶ Play / শুনুন</button></div><div class="islamic-controls"><label>ইফতারের অ্যালার্মের রিংটোন<select id="islamicIftarTone"><option value="azan1">আজান ১</option><option value="azan2">আজান ২</option><option value="azan3">আজান ৩</option><option value="azan4">আজান ৪</option><option value="general">সাধারণ রিংটোন</option><option value="none">No Ringtone / কোনো রিংটোন নয়</option></select></label><button type="button" class="secondary" data-preview-tone="islamicIftarTone">▶ Play / শুনুন</button></div><div class="islamic-controls"><label>সেহরির অ্যালার্মের রিংটোন<select id="islamicSehriTone"><option value="azan1">আজান ১</option><option value="azan2">আজান ২</option><option value="azan3">আজান ৩</option><option value="azan4">আজান ৪</option><option value="general">সাধারণ রিংটোন</option><option value="none">No Ringtone / কোনো রিংটোন নয়</option></select></label><button type="button" class="secondary" data-preview-tone="islamicSehriTone">▶ Play / শুনুন</button></div><button type="button" class="secondary" id="islamicExactAlarmAccess">Android অ্যালার্ম অনুমতি দিন</button><p class="islamic-status" id="islamicAlertStatus">আসল অডিও নির্বাচন করে শুনে নিতে পারবেন।</p></div></div>
 </section>
 <section id="weather" class="panel hidden weather-full-page">
- <div class="weather-page-head"><h2 data-islamic-bn="আজকের আবহাওয়া" data-islamic-en="Today’s Weather">আজকের আবহাওয়া</h2><div class="weather-city-picker"><label for="weatherCityDivision" data-islamic-bn="শহর" data-islamic-en="City">শহর</label><select id="weatherCityDivision" aria-label="Change city"><option value="Dhaka">ঢাকা বিভাগ</option><option value="Chittagong">চট্টগ্রাম বিভাগ</option><option value="Rajshahi">রাজশাহী বিভাগ</option><option value="Khulna">খুলনা বিভাগ</option><option value="Barisal">বরিশাল বিভাগ</option><option value="Sylhet">সিলেট বিভাগ</option><option value="Rangpur">রংপুর বিভাগ</option><option value="Mymensingh">ময়মনসিংহ বিভাগ</option></select></div></div>
+ <div class="weather-page-head"><h2 data-islamic-bn="আবহাওয়া" data-islamic-en="Weather">আবহাওয়া</h2><div class="weather-city-picker"><label for="weatherCityDivision" data-islamic-bn="শহর" data-islamic-en="City">শহর</label><select id="weatherCityDivision" aria-label="Change city"><option value="Dhaka">ঢাকা বিভাগ</option><option value="Chittagong">চট্টগ্রাম বিভাগ</option><option value="Rajshahi">রাজশাহী বিভাগ</option><option value="Khulna">খুলনা বিভাগ</option><option value="Barisal">বরিশাল বিভাগ</option><option value="Sylhet">সিলেট বিভাগ</option><option value="Rangpur">রংপুর বিভাগ</option><option value="Mymensingh">ময়মনসিংহ বিভাগ</option></select></div></div>
  <div id="weatherStandaloneContent"><div id="islamicCityTimeWeatherPanel" class="city-time-panel"><div class="weather-toolbar"><span id="islamicWeatherStatus" class="muted">আবহাওয়া লোড হচ্ছে…</span></div><div id="islamicWeatherContent" class="weather-content"><span class="muted">অনলাইন তথ্যের অপেক্ষায়…</span></div></div></div>
  </section>
  <section id="calendar" class="panel hidden"><h2 data-i18n="calendarTitle">ক্যালেন্ডার সরকারি ছুটিসহ</h2><div class="scheduler-calendar"><div class="sc-head"><button type="button" id="scPrev">‹</button><div><strong id="scMonth"></strong><small data-i18n="calendarSub">বাংলাদেশ • বাংলা ও ইংরেজি তারিখ</small></div><button type="button" id="scNext">›</button></div><div class="sc-weekdays" id="scWeekdays"></div><div class="sc-grid" id="scGrid"></div><div class="sc-legend"><i class="sc-holiday-dot"></i><span data-i18n="govHoliday">সরকারি ছুটি</span></div><div class="sc-actions"><label for="scDatePicker" data-i18n="chooseDate">তারিখ নির্বাচন</label><input id="scDatePicker" type="date"></div><div class="sc-selected"><b data-i18n="selectedDate">নির্বাচিত তারিখ:</b> <span id="scSelected"></span></div><div class="sc-clock"><span data-i18n="currentTime">সময়:</span> <b id="scTime"></b></div><div id="scHolidayDetail" class="sc-holiday-detail hidden"></div></div></section><section id="settings" class="panel hidden">
